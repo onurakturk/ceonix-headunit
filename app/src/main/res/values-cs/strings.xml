@@ -564,6 +564,13 @@
     <string name="apps_no_launchable">Žádné aplikace</string>
     <string name="battery">Baterie</string>
     <string name="ui_size">Velikost rozhraní</string>
+    <string name="units">Jednotky</string>
+    <string name="units_auto">Automaticky</string>
+    <string name="units_metric">Metrické (km/h, m)</string>
+    <string name="units_imperial">Imperiální (mph, ft)</string>
+    <string name="time_format">Formát času</string>
+    <string name="time_format_24">24hodinový</string>
+    <string name="time_format_12">12hodinový (AM/PM)</string>
     <string name="ui_size_desc">Jak velká tlačítka Android Auto vykresluje</string>
     <string name="ui_size_small">Malá</string>
     <string name="ui_size_medium">Střední</string>
@@ -573,7 +580,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Nastavení Wi-Fi</string>
     <string name="category_wifi_setup">Nastavení Wi-Fi</string>
-    <string name="wifi_setup_intro">Android skrývá této jednotce její vlastní Wi-Fi adresu, takže je nutné jí ji jednou sdělit. Otevřete tuto obrazovku a poté spusťte v telefonu aplikaci CEONIX Setup — nebo si adresu přečtěte v libovolné aplikaci pro analýzu Wi-Fi a zadejte ji níže.\n\nTato obrazovka se může sama zavřít, zatímco se Android Auto pokouší připojit. To nevadí: jednotka naslouchá ještě asi deset minut a po doručení adresy se objeví zpráva.\n\nAdresa se změní pouze tehdy, když se na této jednotce vypne a znovu zapne Wi-Fi.</string>
+    <string name="setup_guide_title">Nastavení pomocí telefonu</string>
+    <string name="setup_guide_step_1">Naskenujte tento kód telefonem, který používáte pro Android Auto</string>
+    <string name="setup_guide_step_2">Nainstalujte %1$s — stačí jen jednou</string>
+    <string name="setup_guide_step_3">Otevřete %1$s a projděte snadným nastavením</string>
+    <string name="setup_guide_skip">Přeskočit</string>
+    <string name="setup_guide_remind">Připomenout později</string>
+    <string name="setup_guide_qr_desc">QR kód aplikace %1$s na Google Play</string>
     <string name="wifi_setup_network_name">Název sítě</string>
     <string name="wifi_setup_network_none">Zatím žádná — stiskněte jednou Android Auto na hlavní obrazovce</string>
     <string name="wifi_setup_helper">Pomocník v telefonu</string>
@@ -599,7 +612,7 @@
     <string name="category_display">Zobrazení</string>
     <string name="category_connection">Připojení</string>
     <string name="settings_hub_general_desc">Spouštěč, automatické spuštění, jazyk a údaje o vozidle</string>
-    <string name="settings_hub_display_desc">Velikost rozhraní, tmavý režim a rozvržení obrazovky</string>
+    <string name="settings_hub_display_desc">Velikost rozhraní, tmavý režim, rozvržení obrazovky, jednotky a hodiny</string>
     <string name="settings_hub_audio_desc">Kde se přehrává zvuk Android Auto</string>
     <string name="settings_hub_connection_desc">Nastavení Wi-Fi — adresa, kterou Android Auto potřebuje</string>
     <string name="settings_hub_backup_desc">Export a import nastavení</string>

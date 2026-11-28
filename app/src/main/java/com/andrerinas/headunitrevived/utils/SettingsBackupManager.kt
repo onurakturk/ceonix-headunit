@@ -53,6 +53,8 @@ object SettingsBackupManager {
         "bt-address" to ValueType.STRING,
         "aa-ui-size" to ValueType.INT,
         "stretch_to_fill" to ValueType.BOOLEAN,
+        "unit-system" to ValueType.INT,
+        "time-format" to ValueType.INT,
         "forced_scale" to ValueType.BOOLEAN,
         "mic-sample-rate" to ValueType.INT,
         "gps-navigation" to ValueType.BOOLEAN,

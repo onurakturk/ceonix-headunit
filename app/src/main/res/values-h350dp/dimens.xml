@@ -16,4 +16,7 @@
     <dimen name="exit_action_gap">20dp</dimen>
     <dimen name="exit_dialog_padding_h">20dp</dimen>
     <dimen name="exit_dialog_padding_top">20dp</dimen>
+
+    <!-- CEONIX Setup QR, full size: the dialog stays under ~300dp at this height. -->
+    <dimen name="setup_guide_qr_size">190dp</dimen>
 </resources>

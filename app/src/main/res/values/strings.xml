@@ -22,6 +22,7 @@
     <string name="home">Home</string>
     <string name="ride_lean">LEAN</string>
     <string name="ride_speed_unit" translatable="false">KM / H</string>
+    <string name="ride_speed_unit_mph" translatable="false">MPH</string>
     <string name="ride_max_left">MAX LEFT</string>
     <string name="ride_max_right">MAX RIGHT</string>
     <string name="ride_no_signal" translatable="false">––</string>
@@ -29,6 +30,7 @@
     <string name="ride_gforce">G-FORCE</string>
     <string name="ride_altitude">ALTITUDE</string>
     <string name="ride_altitude_unit" translatable="false">m</string>
+    <string name="ride_altitude_unit_ft" translatable="false">ft</string>
     <string name="ride_gforce_unit" translatable="false">G</string>
     <string name="ride_gforce_max_acc">M. ACC</string>
     <string name="ride_gforce_max_brake">M. BRAKE</string>
@@ -187,6 +189,13 @@
     <!-- Categories for SettingsFragment -->
     <string name="category_general">General</string>
     <string name="ui_size">Interface size</string>
+    <string name="units">Units</string>
+    <string name="units_auto">Automatic</string>
+    <string name="units_metric">Metric (km/h, m)</string>
+    <string name="units_imperial">Imperial (mph, ft)</string>
+    <string name="time_format">Clock format</string>
+    <string name="time_format_24">24-hour</string>
+    <string name="time_format_12">12-hour (AM/PM)</string>
     <string name="ui_size_desc">How large Android Auto draws its own buttons</string>
     <string name="ui_size_small">Small</string>
     <string name="ui_size_medium">Medium</string>
@@ -315,7 +324,14 @@
     <!-- Wi-Fi Setup (one-off: teaching the head unit its own Wi-Fi address) -->
     <string name="wifi_setup_settings">Wi-Fi Setup</string>
     <string name="category_wifi_setup">Wi-Fi Setup</string>
-    <string name="wifi_setup_intro">Android hides this head unit\'s own Wi-Fi address from it, so it has to be told once. Open this screen, then run the CEONIX Setup app on your phone — or read the address off any Wi-Fi analyser app and type it in below.\n\nThis screen may close itself while Android Auto tries to connect. That is fine: the head unit keeps listening for about ten minutes, and a message appears when the address arrives.\n\nThe address only changes if Wi-Fi is turned off and on again on this head unit.</string>
+    <string name="setup_app_name" translatable="false">CEONIX Setup</string>
+    <string name="setup_guide_title">Set up with your phone</string>
+    <string name="setup_guide_step_1">Scan this code with the phone you use for Android Auto</string>
+    <string name="setup_guide_step_2">Install %1$s — you only need it once</string>
+    <string name="setup_guide_step_3">Open %1$s and follow the easy setup</string>
+    <string name="setup_guide_skip">Skip</string>
+    <string name="setup_guide_remind">Remind me later</string>
+    <string name="setup_guide_qr_desc">QR code for %1$s on Google Play</string>
     <string name="wifi_setup_network_name">Network name</string>
     <string name="wifi_setup_network_none">None yet — press Android Auto on the home screen once</string>
     <string name="wifi_setup_helper">Phone helper</string>
@@ -349,7 +365,7 @@
     <string name="category_display">Display</string>
     <string name="category_connection">Connection</string>
     <string name="settings_hub_general_desc">Launcher, auto-start, language and vehicle info</string>
-    <string name="settings_hub_display_desc">Interface size, dark mode and screen layout</string>
+    <string name="settings_hub_display_desc">Interface size, dark mode, screen layout, units and clock</string>
     <string name="settings_hub_audio_desc">Where Android Auto sound is played</string>
     <string name="settings_hub_connection_desc">Wi-Fi Setup — the address Android Auto needs</string>
     <string name="settings_hub_backup_desc">Export and import your settings</string>
@@ -705,8 +721,8 @@
     <string name="drive_heading">HEADING</string>
     <string name="drive_attitude_learning">Learning the mount — drive on, or long-press while level</string>
     <string name="drive_level_set">Level set</string>
-    <string name="drive_demo" translatable="false">Drive demo</string>
-    <string name="drive_demo_description" translatable="false">Debug builds only. The Drive dashboard plays a synthetic drive instead of measuring, to check how the gauges look and move.</string>
+    <string name="drive_demo" translatable="false">Dashboard demo</string>
+    <string name="drive_demo_description" translatable="false">Debug builds only. The Ride and Drive dashboards play a synthetic ride instead of measuring, to check how the gauges look and move. Nothing is stored.</string>
     <string name="drive_demo_badge" translatable="false">DEMO</string>
     <string name="drive_gforce_max_left">M. LEFT</string>
     <string name="drive_gforce_max_right">M. RIGHT</string>

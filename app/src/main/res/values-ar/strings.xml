@@ -564,6 +564,13 @@
     <string name="apps_no_launchable">لا توجد تطبيقات</string>
     <string name="battery">البطارية</string>
     <string name="ui_size">حجم الواجهة</string>
+    <string name="units">الوحدات</string>
+    <string name="units_auto">تلقائي</string>
+    <string name="units_metric">متري (km/h, m)</string>
+    <string name="units_imperial">إمبراطوري (mph, ft)</string>
+    <string name="time_format">تنسيق الساعة</string>
+    <string name="time_format_24">24 ساعة</string>
+    <string name="time_format_12">12 ساعة (ص/م)</string>
     <string name="ui_size_desc">حجم أزرار أندرويد أوتو</string>
     <string name="ui_size_small">صغير</string>
     <string name="ui_size_medium">متوسط</string>
@@ -573,7 +580,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">إعداد Wi-Fi</string>
     <string name="category_wifi_setup">إعداد Wi-Fi</string>
-    <string name="wifi_setup_intro">يُخفي Android عن هذه الوحدة عنوان Wi-Fi الخاص بها، لذا يجب إخبارها به مرة واحدة. افتح هذه الشاشة ثم شغّل تطبيق CEONIX Setup على هاتفك — أو اقرأ العنوان من أي تطبيق لتحليل Wi-Fi واكتبه بالأسفل.\n\nقد تُغلق هذه الشاشة من تلقاء نفسها أثناء محاولة Android Auto الاتصال. لا بأس بذلك: تظل الوحدة تستمع نحو عشر دقائق، وتظهر رسالة عند وصول العنوان.\n\nلا يتغير العنوان إلا إذا أُطفئ Wi-Fi في هذه الوحدة ثم أُعيد تشغيله.</string>
+    <string name="setup_guide_title">الإعداد عبر هاتفك</string>
+    <string name="setup_guide_step_1">امسح هذا الرمز بالهاتف الذي تستخدمه مع Android Auto</string>
+    <string name="setup_guide_step_2">ثبّت %1$s — تحتاج إليه مرة واحدة فقط</string>
+    <string name="setup_guide_step_3">افتح %1$s واتبع الإعداد السهل</string>
+    <string name="setup_guide_skip">تخطي</string>
+    <string name="setup_guide_remind">ذكّرني لاحقًا</string>
+    <string name="setup_guide_qr_desc">رمز QR لتطبيق %1$s على Google Play</string>
     <string name="wifi_setup_network_name">اسم الشبكة</string>
     <string name="wifi_setup_network_none">لا توجد بعد — اضغط Android Auto في الشاشة الرئيسية مرة واحدة</string>
     <string name="wifi_setup_helper">مساعد الهاتف</string>
@@ -599,7 +612,7 @@
     <string name="category_display">العرض</string>
     <string name="category_connection">الاتصال</string>
     <string name="settings_hub_general_desc">المشغّل، البدء التلقائي، اللغة ومعلومات المركبة</string>
-    <string name="settings_hub_display_desc">حجم الواجهة، الوضع الداكن وتخطيط الشاشة</string>
+    <string name="settings_hub_display_desc">حجم الواجهة، الوضع الداكن، تخطيط الشاشة، الوحدات والساعة</string>
     <string name="settings_hub_audio_desc">أين يُشغَّل صوت Android Auto</string>
     <string name="settings_hub_connection_desc">إعداد Wi-Fi — العنوان الذي يحتاجه Android Auto</string>
     <string name="settings_hub_backup_desc">تصدير الإعدادات واستيرادها</string>

@@ -30,6 +30,21 @@ class RideTelemetry {
 
     /** Seconds since the previous frame, for cards that ease their own values. */
     var frameDtSec = 0f
+
+    /** Show readouts in mph / ft. Set by the fragment on resume; the values above stay metric. */
+    var imperial = false
+
+    /** 24-hour clock for times shown on cards (the sunset time). Set with [imperial] on resume. */
+    var clock24h = true
+
+    /**
+     * Debug builds only: the dashboard demo is running. Cards that would read an estimator read the
+     * demo values below instead (see RideDemo); nothing is measured or stored.
+     */
+    var demo = false
+    var demoLongG = 0f
+    var demoMaxAccG = 0f
+    var demoMaxBrakeG = 0f
 }
 
 /** Frame-rate independent critical damping toward [target]. Shared by the fragment and the cards. */

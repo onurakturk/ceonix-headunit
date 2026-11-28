@@ -32,6 +32,7 @@ import com.andrerinas.headunitrevived.aap.AapService
 import com.andrerinas.headunitrevived.connection.CommManager
 import com.andrerinas.headunitrevived.license.LicenseGuard
 import com.andrerinas.headunitrevived.main.ride.RideCardsController
+import com.andrerinas.headunitrevived.main.ride.RideDemo
 import com.andrerinas.headunitrevived.main.ride.RideTelemetry
 import com.andrerinas.headunitrevived.main.ride.ease
 import com.andrerinas.headunitrevived.sensors.LeanEstimator
@@ -67,6 +68,12 @@ class RideFragment : Fragment() {
     private lateinit var statusBar: StatusBarController
     private lateinit var leanGauge: LeanGaugeView
     private lateinit var tvSpeed: TextView
+    private lateinit var tvSpeedUnit: TextView
+    private lateinit var tvDemo: TextView
+    /** Debug builds: the synthetic ride, non-null while Dashboard demo is on. */
+    private var rideDemo: RideDemo? = null
+    /** mph / ft on screen; read on resume. Everything underneath stays km/h and metres. */
+    private var imperial = false
     private lateinit var tvLean: TextView
     private lateinit var tvMaxLeft: TextView
     private lateinit var tvMaxRight: TextView
@@ -113,6 +120,8 @@ class RideFragment : Fragment() {
         statusBar = StatusBarController(view).also { it.attach() }
         leanGauge = view.findViewById(R.id.lean_gauge)
         tvSpeed = view.findViewById(R.id.tv_speed)
+        tvSpeedUnit = view.findViewById(R.id.tv_speed_unit)
+        tvDemo = view.findViewById(R.id.tv_ride_demo)
         tvLean = view.findViewById(R.id.tv_lean)
         tvMaxLeft = view.findViewById(R.id.tv_max_left)
         tvMaxRight = view.findViewById(R.id.tv_max_right)
@@ -219,11 +228,43 @@ class RideFragment : Fragment() {
             return
         }
         statusBar.start()
+        applyUnits()
         LeanEstimator.acquire("ride", requireContext())
         rideCards.start(requireContext())
         ensureLocation()
         lastFrameNanos = 0L
         Choreographer.getInstance().postFrameCallback(frameCallback)
+    }
+
+    /** Units are a display choice made in Settings; picked up each time this screen comes back. */
+    private fun applyUnits() {
+        imperial = App.provide(requireContext()).settings.usesImperial()
+        telemetry.imperial = imperial
+        telemetry.clock24h = App.provide(requireContext()).settings.uses24HourClock()
+        tvSpeedUnit.setText(if (imperial) R.string.ride_speed_unit_mph else R.string.ride_speed_unit)
+        applyDemo()
+    }
+
+    /**
+     * Debug builds only: Developer › Debug › Dashboard demo plays a synthetic ride here (and on
+     * Drive). Read on resume like the units; turning it off hands the screen back to the real
+     * estimator values at once.
+     */
+    private fun applyDemo() {
+        val on = com.andrerinas.headunitrevived.BuildConfig.DEBUG &&
+                App.provide(requireContext()).settings.driveDemo
+        if (on && rideDemo == null) rideDemo = RideDemo()
+        if (!on && rideDemo != null) {
+            rideDemo = null
+            targetSpeed = 0f
+            val s = LeanEstimator.state.value
+            targetLean = s.leanDeg
+            maxLeft = s.maxLeftDeg
+            maxRight = s.maxRightDeg
+        }
+        rideDemo?.restart()
+        telemetry.demo = on
+        tvDemo.visibility = if (on) View.VISIBLE else View.GONE
     }
 
     override fun onPause() {
@@ -254,6 +295,18 @@ class RideFragment : Fragment() {
             val dt = if (lastFrameNanos == 0L) 0.016f else ((frameTimeNanos - lastFrameNanos) / 1e9f).coerceIn(0f, 0.1f)
             lastFrameNanos = frameTimeNanos
 
+            // Dashboard demo: the synthetic ride replaces the targets; the easing below is unchanged.
+            rideDemo?.let { d ->
+                d.update()
+                targetSpeed = d.speedKmh
+                targetLean = d.leanDeg
+                maxLeft = d.maxLeftDeg
+                maxRight = d.maxRightDeg
+                telemetry.demoLongG = d.longG
+                telemetry.demoMaxAccG = d.maxAccG
+                telemetry.demoMaxBrakeG = d.maxBrakeG
+            }
+
             dispSpeed = ease(dispSpeed, targetSpeed, dt, TAU_SPEED)
             dispLean = ease(dispLean, targetLean, dt, TAU_LEAN)
             telemetry.frameDtSec = dt
@@ -264,7 +317,7 @@ class RideFragment : Fragment() {
     }
 
     private fun render() {
-        tvSpeed.text = dispSpeed.roundToInt().coerceAtLeast(0).toString()
+        tvSpeed.text = (if (imperial) dispSpeed * KMH_TO_MPH else dispSpeed).roundToInt().coerceAtLeast(0).toString()
 
         leanGauge.lean = dispLean
         leanGauge.maxLeft = maxLeft
@@ -481,6 +534,7 @@ class RideFragment : Fragment() {
 
     companion object {
         private const val TAU_SPEED = 0.35f
+        private const val KMH_TO_MPH = 0.621371f
         private const val TAU_LEAN = 0.22f
 
         /**

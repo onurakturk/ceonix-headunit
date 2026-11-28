@@ -4,6 +4,34 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## 1.3.20 (2026-11-28)
+
+- Settings › Display › Units: Automatic, Metric (km/h, m) or Imperial (mph, ft) for the speed and
+  altitude shown on the Ride and Drive dashboards. Automatic picks Imperial when the device region
+  is the US, Liberia or Myanmar. Display only: measurements, thresholds and telemetry stay metric.
+  The altitude figure still steps one unit at a time, with about a metre of hysteresis in either
+  unit.
+- Settings › Display › Clock format: Automatic (follows Android's 24-hour setting), 24-hour or
+  12-hour for the status bar clock and the Ride sunset time. 12-hour shows the AM/PM marker at half
+  size so the time still fits the sunset card.
+- The Display card in Settings now mentions units and clock.
+- Settings › Advanced no longer lists Navigation, Graphic, Video, Input Settings and Audio (nor the
+  Microphone, Keymap and Loading screen pages behind them). Only the menu entries were removed;
+  the settings keep their stored values and effect.
+- Debug builds: the dashboard demo (formerly Drive demo) now animates the Ride dashboard too —
+  speed, lean, g-force and maxima on the screen only, with a DEMO badge. Nothing is measured or
+  stored.
+
+## 1.3.16 (2026-11-22)
+
+- First-run setup guide: once the licence, permissions and safety notice are done, the home screen
+  shows a QR code for CEONIX Setup on Google Play with three short steps. On Android 10 and later
+  the head unit cannot read its own Wi-Fi Direct address and Android Auto does not connect without
+  it; CEONIX Setup provides it. The guide returns on each start until the address is set; "Skip"
+  stops it after three times, "Remind me later" does not count. Not shown on Android 9 and older,
+  where the address is read automatically.
+- Settings › Connection › Wi-Fi Setup opens with the same QR card instead of the long explanation.
+
 ## 1.3.15 (2026-11-13)
 
 - Drive: a dashboard for cars. Settings › General › Vehicle type › Car turns the home screen's Ride

@@ -205,6 +205,7 @@
                             tools:text="92" />
 
                         <TextView
+                            android:id="@+id/tv_speed_unit"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
@@ -352,6 +353,7 @@
                                     tools:text="842" />
 
                                 <TextView
+                                    android:id="@+id/tv_altitude_unit"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="3dp"

@@ -563,6 +563,13 @@
     <string name="apps_no_launchable">Nincs alkalmazás</string>
     <string name="battery">Akkumulátor</string>
     <string name="ui_size">Felület mérete</string>
+    <string name="units">Mértékegységek</string>
+    <string name="units_auto">Automatikus</string>
+    <string name="units_metric">Metrikus (km/h, m)</string>
+    <string name="units_imperial">Angolszász (mph, ft)</string>
+    <string name="time_format">Időformátum</string>
+    <string name="time_format_24">24 órás</string>
+    <string name="time_format_12">12 órás (de./du.)</string>
     <string name="ui_size_desc">Mekkorára rajzolja az Android Auto a saját gombjait</string>
     <string name="ui_size_small">Kicsi</string>
     <string name="ui_size_medium">Közepes</string>
@@ -572,7 +579,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wi-Fi beállítás</string>
     <string name="category_wifi_setup">Wi-Fi beállítás</string>
-    <string name="wifi_setup_intro">Az Android elrejti ez elől az egység elől a saját Wi-Fi-címét, ezért egyszer meg kell adni neki. Nyisd meg ezt a képernyőt, majd indítsd el a telefonon a CEONIX Setup alkalmazást — vagy olvasd ki a címet bármelyik Wi-Fi-elemző alkalmazásból, és írd be alább.\n\nEz a képernyő magától bezáródhat, amíg az Android Auto csatlakozni próbál. Ez nem baj: az egység még körülbelül tíz percig figyel, és a cím megérkezésekor üzenet jelenik meg.\n\nA cím csak akkor változik, ha ezen az egységen ki-, majd bekapcsolod a Wi-Fi-t.</string>
+    <string name="setup_guide_title">Beállítás a telefonnal</string>
+    <string name="setup_guide_step_1">Olvassa be ezt a kódot azzal a telefonnal, amelyet az Android Autóhoz használ</string>
+    <string name="setup_guide_step_2">Telepítse a(z) %1$s alkalmazást — csak egyszer kell</string>
+    <string name="setup_guide_step_3">Nyissa meg a(z) %1$s alkalmazást, és kövesse az egyszerű beállítást</string>
+    <string name="setup_guide_skip">Kihagyás</string>
+    <string name="setup_guide_remind">Emlékeztessen később</string>
+    <string name="setup_guide_qr_desc">QR-kód: %1$s a Google Playen</string>
     <string name="wifi_setup_network_name">Hálózat neve</string>
     <string name="wifi_setup_network_none">Még nincs — nyomd meg egyszer az Android Autót a főképernyőn</string>
     <string name="wifi_setup_helper">Telefonos segéd</string>
@@ -598,7 +611,7 @@
     <string name="category_display">Kijelző</string>
     <string name="category_connection">Kapcsolat</string>
     <string name="settings_hub_general_desc">Indító, automatikus indítás, nyelv és járműadatok</string>
-    <string name="settings_hub_display_desc">Felületméret, sötét mód és képernyőelrendezés</string>
+    <string name="settings_hub_display_desc">Felületméret, sötét mód, képernyőelrendezés, mértékegységek és óra</string>
     <string name="settings_hub_audio_desc">Hol szól az Android Auto hangja</string>
     <string name="settings_hub_connection_desc">Wi-Fi beállítás — a cím, amire az Android Autónak szüksége van</string>
     <string name="settings_hub_backup_desc">Beállítások exportálása és importálása</string>

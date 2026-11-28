@@ -570,6 +570,13 @@
     <string name="apps_no_launchable">Không tìm thấy ứng dụng</string>
     <string name="battery">Pin</string>
     <string name="ui_size">Kích thước giao diện</string>
+    <string name="units">Đơn vị</string>
+    <string name="units_auto">Tự động</string>
+    <string name="units_metric">Hệ mét (km/h, m)</string>
+    <string name="units_imperial">Hệ Anh (mph, ft)</string>
+    <string name="time_format">Định dạng giờ</string>
+    <string name="time_format_24">24 giờ</string>
+    <string name="time_format_12">12 giờ (SA/CH)</string>
     <string name="ui_size_desc">Android Auto vẽ các nút của nó lớn đến mức nào</string>
     <string name="ui_size_small">Nhỏ</string>
     <string name="ui_size_medium">Vừa</string>
@@ -579,7 +586,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Thiết lập Wi-Fi</string>
     <string name="category_wifi_setup">Thiết lập Wi-Fi</string>
-    <string name="wifi_setup_intro">Android che giấu địa chỉ Wi-Fi của chính đầu máy này, nên phải cho nó biết một lần. Mở màn hình này, rồi chạy ứng dụng CEONIX Setup trên điện thoại — hoặc đọc địa chỉ bằng bất kỳ ứng dụng phân tích Wi-Fi nào và nhập vào bên dưới.\n\nMàn hình này có thể tự đóng trong khi Android Auto đang thử kết nối. Không sao cả: đầu máy vẫn tiếp tục lắng nghe khoảng mười phút, và sẽ có thông báo khi địa chỉ tới nơi.\n\nĐịa chỉ chỉ thay đổi nếu tắt rồi bật lại Wi-Fi trên đầu máy này.</string>
+    <string name="setup_guide_title">Thiết lập bằng điện thoại</string>
+    <string name="setup_guide_step_1">Quét mã này bằng điện thoại bạn dùng cho Android Auto</string>
+    <string name="setup_guide_step_2">Cài đặt %1$s — chỉ cần một lần</string>
+    <string name="setup_guide_step_3">Mở %1$s và làm theo hướng dẫn thiết lập đơn giản</string>
+    <string name="setup_guide_skip">Bỏ qua</string>
+    <string name="setup_guide_remind">Nhắc tôi sau</string>
+    <string name="setup_guide_qr_desc">Mã QR của %1$s trên Google Play</string>
     <string name="wifi_setup_network_name">Tên mạng</string>
     <string name="wifi_setup_network_none">Chưa có — hãy nhấn Android Auto trên màn hình chính một lần</string>
     <string name="wifi_setup_helper">Trợ thủ trên điện thoại</string>
@@ -605,7 +618,7 @@
     <string name="category_display">Màn hình</string>
     <string name="category_connection">Kết nối</string>
     <string name="settings_hub_general_desc">Trình khởi chạy, tự khởi động, ngôn ngữ và thông tin xe</string>
-    <string name="settings_hub_display_desc">Cỡ giao diện, chế độ tối và bố cục màn hình</string>
+    <string name="settings_hub_display_desc">Cỡ giao diện, chế độ tối, bố cục màn hình, đơn vị và đồng hồ</string>
     <string name="settings_hub_audio_desc">Nơi phát âm thanh Android Auto</string>
     <string name="settings_hub_connection_desc">Thiết lập Wi-Fi — địa chỉ mà Android Auto cần</string>
     <string name="settings_hub_backup_desc">Xuất và nhập cài đặt</string>

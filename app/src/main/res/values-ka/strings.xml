@@ -551,6 +551,13 @@
     <string name="apps_no_launchable">აპები ვერ მოიძებნა</string>
     <string name="battery">ბატარეა</string>
     <string name="ui_size">ინტერფეისის ზომა</string>
+    <string name="units">ერთეულები</string>
+    <string name="units_auto">ავტომატური</string>
+    <string name="units_metric">მეტრული (km/h, m)</string>
+    <string name="units_imperial">იმპერიული (mph, ft)</string>
+    <string name="time_format">დროის ფორმატი</string>
+    <string name="time_format_24">24-საათიანი</string>
+    <string name="time_format_12">12-საათიანი (AM/PM)</string>
     <string name="ui_size_desc">რამდენად დიდად ხატავს Android Auto თავის ღილაკებს</string>
     <string name="ui_size_small">პატარა</string>
     <string name="ui_size_medium">საშუალო</string>
@@ -560,7 +567,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wi-Fi კონფიგურაცია</string>
     <string name="category_wifi_setup">Wi-Fi კონფიგურაცია</string>
-    <string name="wifi_setup_intro">Android მალავს ამ მოწყობილობისგან მის საკუთარ Wi-Fi მისამართს, ამიტომ ის ერთხელ უნდა მიეთითოს. გახსენით ეს ეკრანი და შემდეგ ტელეფონზე გაუშვით აპლიკაცია CEONIX Setup — ან წაიკითხეთ მისამართი ნებისმიერ Wi-Fi ანალიზატორში და შეიყვანეთ ქვემოთ.\n\nეს ეკრანი შეიძლება თავისით დაიხუროს, სანამ Android Auto შეერთებას ცდილობს. ეს ნორმალურია: მოწყობილობა კიდევ დაახლოებით ათი წუთი აგრძელებს მოსმენას და მისამართის მიღებისას გამოჩნდება შეტყობინება.\n\nმისამართი იცვლება მხოლოდ მაშინ, თუ ამ მოწყობილობაზე Wi-Fi გამოირთვება და ისევ ჩაირთვება.</string>
+    <string name="setup_guide_title">დაყენება ტელეფონით</string>
+    <string name="setup_guide_step_1">დაასკანერეთ ეს კოდი იმ ტელეფონით, რომელსაც Android Auto-სთვის იყენებთ</string>
+    <string name="setup_guide_step_2">დააინსტალირეთ %1$s — საჭიროა მხოლოდ ერთხელ</string>
+    <string name="setup_guide_step_3">გახსენით %1$s და მიჰყევით მარტივ დაყენებას</string>
+    <string name="setup_guide_skip">გამოტოვება</string>
+    <string name="setup_guide_remind">შემახსენე მოგვიანებით</string>
+    <string name="setup_guide_qr_desc">%1$s-ის QR კოდი Google Play-ზე</string>
     <string name="wifi_setup_network_name">ქსელის სახელი</string>
     <string name="wifi_setup_network_none">ჯერ არ არის — მთავარ ეკრანზე ერთხელ დააჭირეთ Android Auto-ს</string>
     <string name="wifi_setup_helper">ტელეფონის დამხმარე</string>
@@ -586,7 +599,7 @@
     <string name="category_display">ეკრანი</string>
     <string name="category_connection">კავშირი</string>
     <string name="settings_hub_general_desc">გამშვები, ავტოგაშვება, ენა და მანქანის მონაცემები</string>
-    <string name="settings_hub_display_desc">ინტერფეისის ზომა, მუქი რეჟიმი და ეკრანის განლაგება</string>
+    <string name="settings_hub_display_desc">ინტერფეისის ზომა, მუქი რეჟიმი, ეკრანის განლაგება, ერთეულები და საათი</string>
     <string name="settings_hub_audio_desc">სად უკრავს Android Auto-ს ხმა</string>
     <string name="settings_hub_connection_desc">Wi-Fi კონფიგურაცია — მისამართი, რომელიც Android Auto-ს სჭირდება</string>
     <string name="settings_hub_backup_desc">პარამეტრების ექსპორტი და იმპორტი</string>

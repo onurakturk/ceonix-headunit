@@ -564,6 +564,13 @@
     <string name="apps_no_launchable">Geen apps gevonden</string>
     <string name="battery">Batterij</string>
     <string name="ui_size">Interfacegrootte</string>
+    <string name="units">Eenheden</string>
+    <string name="units_auto">Automatisch</string>
+    <string name="units_metric">Metrisch (km/h, m)</string>
+    <string name="units_imperial">Imperiaal (mph, ft)</string>
+    <string name="time_format">Tijdnotatie</string>
+    <string name="time_format_24">24 uur</string>
+    <string name="time_format_12">12 uur (AM/PM)</string>
     <string name="ui_size_desc">Hoe groot Android Auto zijn knoppen tekent</string>
     <string name="ui_size_small">Klein</string>
     <string name="ui_size_medium">Gemiddeld</string>
@@ -573,7 +580,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wifi-installatie</string>
     <string name="category_wifi_setup">Wifi-installatie</string>
-    <string name="wifi_setup_intro">Android verbergt het eigen wifi-adres van deze unit, dus het moet één keer worden ingevoerd. Open dit scherm en start daarna de app CEONIX Setup op je telefoon — of lees het adres af in een wifi-analyse-app en typ het hieronder in.\n\nDit scherm kan vanzelf sluiten terwijl Android Auto probeert te verbinden. Dat is geen probleem: de unit blijft ongeveer tien minuten luisteren en er verschijnt een melding zodra het adres binnenkomt.\n\nHet adres verandert alleen als wifi op deze unit uit- en weer aangezet wordt.</string>
+    <string name="setup_guide_title">Instellen met je telefoon</string>
+    <string name="setup_guide_step_1">Scan deze code met de telefoon die je voor Android Auto gebruikt</string>
+    <string name="setup_guide_step_2">Installeer %1$s — je hebt het maar één keer nodig</string>
+    <string name="setup_guide_step_3">Open %1$s en volg de eenvoudige installatie</string>
+    <string name="setup_guide_skip">Overslaan</string>
+    <string name="setup_guide_remind">Later herinneren</string>
+    <string name="setup_guide_qr_desc">QR-code voor %1$s in Google Play</string>
     <string name="wifi_setup_network_name">Netwerknaam</string>
     <string name="wifi_setup_network_none">Nog geen — druk één keer op Android Auto op het startscherm</string>
     <string name="wifi_setup_helper">Telefoonhulp</string>
@@ -599,7 +612,7 @@
     <string name="category_display">Weergave</string>
     <string name="category_connection">Verbinding</string>
     <string name="settings_hub_general_desc">Launcher, automatisch starten, taal en voertuiginfo</string>
-    <string name="settings_hub_display_desc">Interfacegrootte, donkere modus en schermindeling</string>
+    <string name="settings_hub_display_desc">Interfacegrootte, donkere modus, schermindeling, eenheden en klok</string>
     <string name="settings_hub_audio_desc">Waar het geluid van Android Auto wordt afgespeeld</string>
     <string name="settings_hub_connection_desc">Wifi-instelling — het adres dat Android Auto nodig heeft</string>
     <string name="settings_hub_backup_desc">Instellingen exporteren en importeren</string>

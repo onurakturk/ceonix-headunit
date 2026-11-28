@@ -564,6 +564,13 @@
     <string name="apps_no_launchable">找不到應用程式</string>
     <string name="battery">電池</string>
     <string name="ui_size">介面大小</string>
+    <string name="units">單位</string>
+    <string name="units_auto">自動</string>
+    <string name="units_metric">公制 (km/h, m)</string>
+    <string name="units_imperial">英制 (mph, ft)</string>
+    <string name="time_format">時間格式</string>
+    <string name="time_format_24">24 小時制</string>
+    <string name="time_format_12">12 小時制（上午/下午）</string>
     <string name="ui_size_desc">Android Auto 繪製自身按鈕的大小</string>
     <string name="ui_size_small">小</string>
     <string name="ui_size_medium">中</string>
@@ -573,7 +580,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wi-Fi 設定</string>
     <string name="category_wifi_setup">Wi-Fi 設定</string>
-    <string name="wifi_setup_intro">Android 會對這台主機隱藏它自己的 Wi-Fi 位址，因此必須告訴它一次。開啟這個畫面，然後在手機上執行 CEONIX Setup 應用程式，或用任何 Wi-Fi 分析程式讀出位址並輸入到下方。\n\n當 Android Auto 嘗試連線時，這個畫面可能會自行關閉。這沒有問題：主機會繼續等待約十分鐘，位址送達時會顯示訊息。\n\n只有在這台主機上關閉再開啟 Wi-Fi 時，位址才會改變。</string>
+    <string name="setup_guide_title">用手機設定</string>
+    <string name="setup_guide_step_1">用你搭配 Android Auto 的手機掃描此條碼</string>
+    <string name="setup_guide_step_2">安裝 %1$s（只需一次）</string>
+    <string name="setup_guide_step_3">開啟 %1$s 並完成簡易設定</string>
+    <string name="setup_guide_skip">略過</string>
+    <string name="setup_guide_remind">稍後提醒</string>
+    <string name="setup_guide_qr_desc">Google Play 上 %1$s 的 QR 碼</string>
     <string name="wifi_setup_network_name">網路名稱</string>
     <string name="wifi_setup_network_none">尚未建立 — 請在主畫面按一次 Android Auto</string>
     <string name="wifi_setup_helper">手機小幫手</string>
@@ -599,7 +612,7 @@
     <string name="category_display">顯示</string>
     <string name="category_connection">連線</string>
     <string name="settings_hub_general_desc">啟動器、自動啟動、語言與車輛資訊</string>
-    <string name="settings_hub_display_desc">介面大小、深色模式與畫面配置</string>
+    <string name="settings_hub_display_desc">介面大小、深色模式、畫面配置、單位與時鐘</string>
     <string name="settings_hub_audio_desc">Android Auto 音訊的播放位置</string>
     <string name="settings_hub_connection_desc">Wi-Fi 設定 — Android Auto 所需的位址</string>
     <string name="settings_hub_backup_desc">匯出與匯入設定</string>

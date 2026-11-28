@@ -372,8 +372,9 @@ class HomeFragment : Fragment() {
     }
 
     private fun updateClock() {
-        val fmt = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-        tvClock.text = fmt.format(java.util.Date())
+        val ctx = context ?: return
+        tvClock.text = com.andrerinas.headunitrevived.utils.ClockText.format(
+            System.currentTimeMillis(), App.provide(ctx).settings.uses24HourClock())
     }
 
     /** Pill battery: the glyph is primary, switching to the error colour at ≤20%. */

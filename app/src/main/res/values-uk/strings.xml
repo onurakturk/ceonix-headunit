@@ -565,6 +565,13 @@
     <string name="apps_no_launchable">Додатків не знайдено</string>
     <string name="battery">Батарея</string>
     <string name="ui_size">Розмір інтерфейсу</string>
+    <string name="units">Одиниці виміру</string>
+    <string name="units_auto">Автоматично</string>
+    <string name="units_metric">Метричні (km/h, m)</string>
+    <string name="units_imperial">Імперські (mph, ft)</string>
+    <string name="time_format">Формат часу</string>
+    <string name="time_format_24">24 години</string>
+    <string name="time_format_12">12 годин (AM/PM)</string>
     <string name="ui_size_desc">Наскільки великими Android Auto малює свої кнопки</string>
     <string name="ui_size_small">Малий</string>
     <string name="ui_size_medium">Середній</string>
@@ -574,7 +581,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Налаштування Wi-Fi</string>
     <string name="category_wifi_setup">Налаштування Wi-Fi</string>
-    <string name="wifi_setup_intro">Android приховує від цього пристрою його власну адресу Wi-Fi, тому її потрібно вказати один раз. Відкрийте цей екран, а потім запустіть на телефоні застосунок CEONIX Setup — або подивіться адресу в будь-якому аналізаторі Wi-Fi і введіть її нижче.\n\nЦей екран може закритися сам, поки Android Auto намагається підключитися. Це нормально: пристрій продовжує слухати ще близько десяти хвилин, і коли адреса надійде, з\'явиться повідомлення.\n\nАдреса змінюється лише тоді, коли на цьому пристрої вимкнути й знову увімкнути Wi-Fi.</string>
+    <string name="setup_guide_title">Налаштування з телефона</string>
+    <string name="setup_guide_step_1">Відскануйте цей код телефоном, який ви використовуєте для Android Auto</string>
+    <string name="setup_guide_step_2">Установіть %1$s — це потрібно лише один раз</string>
+    <string name="setup_guide_step_3">Відкрийте %1$s і пройдіть просте налаштування</string>
+    <string name="setup_guide_skip">Пропустити</string>
+    <string name="setup_guide_remind">Нагадати пізніше</string>
+    <string name="setup_guide_qr_desc">QR-код %1$s у Google Play</string>
     <string name="wifi_setup_network_name">Назва мережі</string>
     <string name="wifi_setup_network_none">Ще немає — натисніть Android Auto на головному екрані один раз</string>
     <string name="wifi_setup_helper">Помічник на телефоні</string>
@@ -600,7 +613,7 @@
     <string name="category_display">Екран</string>
     <string name="category_connection">Підключення</string>
     <string name="settings_hub_general_desc">Лаунчер, автозапуск, мова та дані транспорту</string>
-    <string name="settings_hub_display_desc">Розмір інтерфейсу, темна тема та компонування екрана</string>
+    <string name="settings_hub_display_desc">Розмір інтерфейсу, темна тема, компонування екрана, одиниці та годинник</string>
     <string name="settings_hub_audio_desc">Де відтворюється звук Android Auto</string>
     <string name="settings_hub_connection_desc">Налаштування Wi-Fi — адреса, потрібна Android Auto</string>
     <string name="settings_hub_backup_desc">Експорт та імпорт налаштувань</string>

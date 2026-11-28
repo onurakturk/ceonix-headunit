@@ -74,7 +74,11 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
 
     override fun render(t: RideTelemetry) {
         val s = GForceEstimator.state.value
-        disp = ease(disp, s.currentG, t.frameDtSec, TAU_G)
+        // Dashboard demo (debug builds): the synthetic ride stands in for the estimator on screen.
+        val currentG = if (t.demo) t.demoLongG else s.currentG
+        val maxAccG = if (t.demo) t.demoMaxAccG else s.maxAccG
+        val maxBrakeG = if (t.demo) t.demoMaxBrakeG else s.maxBrakeG
+        disp = ease(disp, currentG, t.frameDtSec, TAU_G)
 
         // Below this the reading is GPS and sensor noise rather than the bike doing anything, and
         // drawing it made the last digit flicker at a steady cruise. Squelched only on the way to
@@ -83,8 +87,8 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
 
         gauge?.let {
             it.value = shown
-            it.maxAcc = s.maxAccG
-            it.maxBrake = s.maxBrakeG
+            it.maxAcc = maxAccG
+            it.maxBrake = maxBrakeG
         }
 
         val tv = tvValue ?: return
@@ -94,12 +98,12 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
             tv.text = format(centi)
         }
 
-        val accCenti = (s.maxAccG * 100f).roundToInt()
+        val accCenti = (maxAccG * 100f).roundToInt()
         if (accCenti != lastMaxAccCenti) {
             lastMaxAccCenti = accCenti
             tvMaxAcc?.text = format(accCenti)
         }
-        val brakeCenti = (s.maxBrakeG * 100f).roundToInt()
+        val brakeCenti = (maxBrakeG * 100f).roundToInt()
         if (brakeCenti != lastMaxBrakeCenti) {
             lastMaxBrakeCenti = brakeCenti
             tvMaxBrake?.text = format(brakeCenti)

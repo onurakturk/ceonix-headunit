@@ -6,11 +6,9 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.R
 import com.andrerinas.headunitrevived.sensors.AltitudeTracker
+import com.andrerinas.headunitrevived.utils.ClockText
 import com.andrerinas.headunitrevived.utils.SunTimes
-import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 /**
  * ALTITUDE + SUNSET card - two readouts sharing the slot, separated by a rule.
@@ -41,13 +39,17 @@ class SunsetCard : RideCard(ID, R.layout.item_ride_card_sunset) {
     private var lastLon = 0.0
     private var sunsetMillis: Long? = null
     private var sunriseMillis: Long? = null
-    private val timeFmt = SimpleDateFormat("HH:mm", Locale.getDefault())  // 24-hour
+    // The formatted sunset time, rebuilt only when the time or the clock style changes - render runs
+    // at 60 Hz and the 12-hour form carries a span.
+    private var sunsetText: CharSequence = ""
+    private var sunsetTextKey = Long.MIN_VALUE
+    private var sunsetText24: Boolean? = null
 
     override fun onBind(v: View) {
         tvSunsetTime = v.findViewById(R.id.tv_sunset_time)
         tvSunsetSub = v.findViewById(R.id.tv_sunset_sub)
         ivHeadlight = v.findViewById(R.id.iv_headlight)
-        altitude.bind(v.findViewById(R.id.tv_altitude), v.findViewById(R.id.altitude_spark))
+        altitude.bind(v.findViewById(R.id.tv_altitude), v.findViewById(R.id.tv_altitude_unit), v.findViewById(R.id.altitude_spark))
     }
 
     override fun onUnbind() {
@@ -70,7 +72,7 @@ class SunsetCard : RideCard(ID, R.layout.item_ride_card_sunset) {
     }
 
     override fun render(t: RideTelemetry) {
-        altitude.render(t.frameDtSec, t.speedKmh)
+        altitude.render(t.frameDtSec, t.speedKmh, t.imperial)
 
         val tvTime = tvSunsetTime ?: return
         val tvSub = tvSunsetSub ?: return
@@ -98,7 +100,12 @@ class SunsetCard : RideCard(ID, R.layout.item_ride_card_sunset) {
             return
         }
 
-        tvTime.text = timeFmt.format(Date(ss))
+        if (ss != sunsetTextKey || t.clock24h != sunsetText24) {
+            sunsetTextKey = ss
+            sunsetText24 = t.clock24h
+            sunsetText = ClockText.format(ss, t.clock24h)
+        }
+        tvTime.text = sunsetText
         val now = t.nowMillis
         val diffMin = ((ss - now) / 60000L).toInt()
         // Daytime = between today's sunrise and today's sunset (sun is up). Everything else is night,

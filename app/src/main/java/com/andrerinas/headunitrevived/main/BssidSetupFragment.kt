@@ -128,7 +128,8 @@ class BssidSetupFragment : Fragment() {
         val items = mutableListOf<SettingItem>()
 
         items.add(SettingItem.CategoryHeader("wifiSetup", R.string.category_wifi_setup))
-        items.add(SettingItem.InfoBanner("wifiSetupIntro", R.string.wifi_setup_intro))
+        // The CEONIX Setup QR and its three steps — the same card the first-run dialog shows.
+        items.add(SettingItem.SetupGuideCard("wifiSetupGuide"))
 
         items.add(SettingItem.SettingEntry(
             stableId = "wifiSetupSsid",

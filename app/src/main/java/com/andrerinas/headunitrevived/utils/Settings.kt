@@ -110,6 +110,33 @@ class Settings(private val context: Context) {
         get() = UiSize.fromId(prefs.getInt("aa-ui-size", UiSize.LARGE.id))
         set(value) { prefs.edit().putInt("aa-ui-size", value.id).apply() }
 
+    /**
+     * Units for the figures this app draws itself (Ride / Drive speed and altitude). Display only:
+     * every estimator, threshold and telemetry column stays metric. Defaults to AUTO, which follows
+     * the device region so a US buyer sees mph without touching anything.
+     */
+    var unitSystem: UnitSystem
+        get() = UnitSystem.fromId(prefs.getInt("unit-system", UnitSystem.AUTO.id))
+        set(value) { prefs.edit().putInt("unit-system", value.id).apply() }
+
+    /** Whether readouts should be shown in mph / ft. Read once per screen resume, not per frame. */
+    fun usesImperial(): Boolean = when (unitSystem) {
+        UnitSystem.METRIC -> false
+        UnitSystem.IMPERIAL -> true
+        UnitSystem.AUTO -> UnitSystem.regionUsesImperial()
+    }
+
+    /** Clock style for the status bar and the sunset time. AUTO follows Android's own 24-hour setting. */
+    var timeFormat: TimeFormat
+        get() = TimeFormat.fromId(prefs.getInt("time-format", TimeFormat.AUTO.id))
+        set(value) { prefs.edit().putInt("time-format", value.id).apply() }
+
+    fun uses24HourClock(): Boolean = when (timeFormat) {
+        TimeFormat.H24 -> true
+        TimeFormat.H12 -> false
+        TimeFormat.AUTO -> android.text.format.DateFormat.is24HourFormat(context)
+    }
+
     // Flag to determine if the projection should stretch and ignore aspect ratio to fill the screen
     var stretchToFill: Boolean
         get() = prefs.getBoolean("stretch_to_fill", true)
@@ -396,6 +423,15 @@ class Settings(private val context: Context) {
     var hasDismissedPermissionSetup: Boolean
         get() = prefs.getBoolean("has-dismissed-permission-setup", false)
         set(value) { prefs.edit().putBoolean("has-dismissed-permission-setup", value).apply() }
+
+    /**
+     * How many times the rider pressed Skip on the CEONIX Setup guide. The guide stops for good at
+     * [com.andrerinas.headunitrevived.main.SetupGuide.MAX_SKIPS]; "Remind me later" does not count.
+     * Device state, not a preference: deliberately left out of the settings backup.
+     */
+    var setupGuideSkipCount: Int
+        get() = prefs.getInt("setup-guide-skip-count", 0)
+        set(value) { prefs.edit().putInt("setup-guide-skip-count", value).apply() }
 
     /**
      * Every runtime permission we have ever put a system dialog in front of.
@@ -805,6 +841,42 @@ class Settings(private val context: Context) {
         companion object {
             private val map = values().associateBy(UiSize::id)
             fun fromId(id: Int) = map[id] ?: LARGE
+        }
+    }
+
+    enum class UnitSystem(val id: Int, val labelRes: Int) {
+        AUTO(0, R.string.units_auto),
+        METRIC(1, R.string.units_metric),
+        IMPERIAL(2, R.string.units_imperial);
+
+        companion object {
+            private val map = values().associateBy(UnitSystem::id)
+            fun fromId(id: Int) = map[id] ?: AUTO
+
+            /** Countries whose roads are signed in mph and whose maps use feet. */
+            private val IMPERIAL_COUNTRIES = setOf("US", "LR", "MM")
+
+            /**
+             * The *system* region, not the app's own language override: someone in the US running
+             * the app in Turkish still rides on mph roads.
+             */
+            fun regionUsesImperial(): Boolean {
+                val config = android.content.res.Resources.getSystem().configuration
+                val locale = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) config.locales[0]
+                             else @Suppress("DEPRECATION") config.locale
+                return locale?.country?.uppercase() in IMPERIAL_COUNTRIES
+            }
+        }
+    }
+
+    enum class TimeFormat(val id: Int, val labelRes: Int) {
+        AUTO(0, R.string.units_auto),
+        H24(1, R.string.time_format_24),
+        H12(2, R.string.time_format_12);
+
+        companion object {
+            private val map = values().associateBy(TimeFormat::id)
+            fun fromId(id: Int) = map[id] ?: AUTO
         }
     }
 

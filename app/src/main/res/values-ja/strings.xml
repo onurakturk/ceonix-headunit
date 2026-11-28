@@ -572,6 +572,13 @@
     <string name="apps_no_launchable">アプリが見つかりません</string>
     <string name="battery">バッテリー</string>
     <string name="ui_size">インターフェースのサイズ</string>
+    <string name="units">単位</string>
+    <string name="units_auto">自動</string>
+    <string name="units_metric">メートル法 (km/h, m)</string>
+    <string name="units_imperial">ヤード・ポンド法 (mph, ft)</string>
+    <string name="time_format">時刻の表示形式</string>
+    <string name="time_format_24">24時間表示</string>
+    <string name="time_format_12">12時間表示（午前/午後）</string>
     <string name="ui_size_desc">Android Auto がボタンを描画する大きさ</string>
     <string name="ui_size_small">小</string>
     <string name="ui_size_medium">中</string>
@@ -581,7 +588,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wi-Fi セットアップ</string>
     <string name="category_wifi_setup">Wi-Fi セットアップ</string>
-    <string name="wifi_setup_intro">Android はこのヘッドユニット自身の Wi-Fi アドレスを隠すため、一度だけ教える必要があります。この画面を開いたまま、スマートフォンで CEONIX Setup アプリを実行してください。または任意の Wi-Fi 解析アプリでアドレスを確認し、下に入力してください。\n\nAndroid Auto が接続を試みる間、この画面が自動的に閉じることがあります。問題ありません。ヘッドユニットは約 10 分間待ち受けを続け、アドレスが届くとメッセージが表示されます。\n\nアドレスが変わるのは、このヘッドユニットで Wi-Fi をオフにして再びオンにしたときだけです。</string>
+    <string name="setup_guide_title">スマートフォンで設定</string>
+    <string name="setup_guide_step_1">Android Auto で使うスマートフォンでこのコードを読み取ってください</string>
+    <string name="setup_guide_step_2">%1$s をインストール（一度だけ必要です）</string>
+    <string name="setup_guide_step_3">%1$s を開いて簡単な設定を完了してください</string>
+    <string name="setup_guide_skip">スキップ</string>
+    <string name="setup_guide_remind">後で通知</string>
+    <string name="setup_guide_qr_desc">Google Play の %1$s の QR コード</string>
     <string name="wifi_setup_network_name">ネットワーク名</string>
     <string name="wifi_setup_network_none">まだありません。ホーム画面で Android Auto を一度押してください</string>
     <string name="wifi_setup_helper">スマートフォンのヘルパー</string>
@@ -607,7 +620,7 @@
     <string name="category_display">画面</string>
     <string name="category_connection">接続</string>
     <string name="settings_hub_general_desc">ランチャー、自動起動、言語、車両情報</string>
-    <string name="settings_hub_display_desc">インターフェースのサイズ、ダークモード、画面レイアウト</string>
+    <string name="settings_hub_display_desc">インターフェースのサイズ、ダークモード、画面レイアウト、単位、時刻</string>
     <string name="settings_hub_audio_desc">Android Auto の音声を再生する場所</string>
     <string name="settings_hub_connection_desc">Wi-Fi セットアップ — Android Auto に必要なアドレス</string>
     <string name="settings_hub_backup_desc">設定のエクスポートとインポート</string>

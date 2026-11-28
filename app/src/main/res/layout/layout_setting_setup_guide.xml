@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    The CEONIX Setup card as a row of the Wi-Fi Setup list (SettingItem.SetupGuideCard). Replaced
+    the long wifi_setup_intro text that used to open this screen.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_setting_single"
+    android:padding="16dp"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_setup_guide_content" />
+
+</LinearLayout>

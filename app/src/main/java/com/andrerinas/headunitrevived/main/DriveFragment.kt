@@ -62,6 +62,9 @@ class DriveFragment : Fragment() {
 
     private lateinit var statusBar: StatusBarController
     private lateinit var tvSpeed: TextView
+    private lateinit var tvSpeedUnit: TextView
+    /** mph / ft on screen; read on resume. Everything underneath stays km/h and metres. */
+    private var imperial = false
     private lateinit var tvHeading: TextView
     private lateinit var tvCardinal: TextView
     private lateinit var headingArrow: HeadingArrowView
@@ -99,11 +102,12 @@ class DriveFragment : Fragment() {
 
         statusBar = StatusBarController(view).also { it.attach() }
         tvSpeed = view.findViewById(R.id.tv_speed)
+        tvSpeedUnit = view.findViewById(R.id.tv_speed_unit)
         tvHeading = view.findViewById(R.id.tv_heading)
         tvCardinal = view.findViewById(R.id.tv_heading_cardinal)
         headingArrow = view.findViewById(R.id.heading_arrow)
         tvDemo = view.findViewById(R.id.tv_drive_demo)
-        altitude.bind(view.findViewById(R.id.tv_altitude), view.findViewById(R.id.altitude_spark))
+        altitude.bind(view.findViewById(R.id.tv_altitude), view.findViewById(R.id.tv_altitude_unit), view.findViewById(R.id.altitude_spark))
 
         val settings = App.provide(requireContext()).settings
         driveCards = RideCardsController(
@@ -171,11 +175,18 @@ class DriveFragment : Fragment() {
             return
         }
         statusBar.start()
+        applyUnits()
         DriveEstimator.acquire(OWNER, requireContext())
         driveCards.start(requireContext())
         ensureLocation()
         lastFrameNanos = 0L
         Choreographer.getInstance().postFrameCallback(frameCallback)
+    }
+
+    /** Units are a display choice made in Settings; picked up each time this screen comes back. */
+    private fun applyUnits() {
+        imperial = App.provide(requireContext()).settings.usesImperial()
+        tvSpeedUnit.setText(if (imperial) R.string.ride_speed_unit_mph else R.string.ride_speed_unit)
     }
 
     override fun onPause() {
@@ -217,12 +228,12 @@ class DriveFragment : Fragment() {
         }
         if (s.demo) targetSpeed = s.demoSpeedKmh
 
-        tvSpeed.text = dispSpeed.roundToInt().coerceAtLeast(0).toString()
+        tvSpeed.text = (if (imperial) dispSpeed * KMH_TO_MPH else dispSpeed).roundToInt().coerceAtLeast(0).toString()
 
         telemetry.speedKmh = dispSpeed
         telemetry.nowMillis = System.currentTimeMillis()
         driveCards.render(telemetry)
-        altitude.render(dt, dispSpeed)
+        altitude.render(dt, dispSpeed, imperial)
         renderHeading(dt)
     }
 
@@ -378,6 +389,7 @@ class DriveFragment : Fragment() {
     companion object {
         private const val OWNER = "drive"
         private const val TAU_SPEED = 0.35f
+        private const val KMH_TO_MPH = 0.621371f
         private const val TAU_HEADING = 0.30f
         private const val NO_HEADING = Int.MIN_VALUE + 1
     }

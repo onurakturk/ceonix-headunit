@@ -225,6 +225,7 @@ class MainActivity : BaseActivity() {
         // non-null there, the same test onCreate's ignition forward already relies on).
         if (savedInstanceState == null) {
             permissionSetupNavigatedThisRun = false
+            setupGuideShownThisRun = false
         }
         viewModel.register()
         handleLaunchIntent(intent)
@@ -745,6 +746,7 @@ class MainActivity : BaseActivity() {
             !intent.hasCategory(Intent.CATEGORY_HOME)
         ) {
             permissionSetupNavigatedThisRun = false
+            setupGuideShownThisRun = false
         }
         handleLaunchIntent(intent)
     }
@@ -893,7 +895,37 @@ class MainActivity : BaseActivity() {
 
         if (!appSettings.hasAcceptedDisclaimer) {
             SafetyDisclaimerDialog.show(supportFragmentManager)
+            return
         }
+
+        showSetupGuideIfNeeded(appSettings)
+    }
+
+    /**
+     * Last link of the first-run chain: the "set up with your phone" card with the CEONIX Setup QR.
+     *
+     * On Android 10+ the head unit cannot read its own Wi-Fi Direct address and Android Auto never
+     * connects without it — silently. The address comes from CEONIX Setup on the phone, and people
+     * were not installing it, so the card comes back on each run until the address is there:
+     *
+     *  - Skip counts; after [SetupGuide.MAX_SKIPS] the card stops for good.
+     *  - Remind me later (or backing out) does not count.
+     *  - Once a Static BSSID is stored, by the helper or by hand, it never shows again.
+     *
+     * Only on Home, like every other step of the chain, and never over a live session.
+     */
+    private fun showSetupGuideIfNeeded(appSettings: Settings) {
+        if (setupGuideShownThisRun) return
+        if (!SetupGuide.shouldOffer(appSettings)) return
+        if (App.provide(this).commManager.isConnected) return
+        val nav = navController ?: return
+        if (nav.currentDestination?.id != R.id.homeFragment) return
+        if (supportFragmentManager.isStateSaved) return
+
+        setupGuideShownThisRun = true
+        findViewById<View>(R.id.splash_overlay)?.visibility = View.GONE
+        AppLog.i("SETUP: offering the CEONIX Setup guide (skips so far ${appSettings.setupGuideSkipCount})")
+        SetupGuideDialog.show(supportFragmentManager)
     }
 
     /**
@@ -1023,6 +1055,13 @@ class MainActivity : BaseActivity() {
          */
         @Volatile
         var permissionSetupNavigatedThisRun = false
+
+        /**
+         * True once the CEONIX Setup guide has been offered in this app run. Same lifetime and the
+         * same two reset points as [permissionSetupNavigatedThisRun], for the same reasons.
+         */
+        @Volatile
+        var setupGuideShownThisRun = false
 
         /**
          * True while the user has paused the projection from the exit menu

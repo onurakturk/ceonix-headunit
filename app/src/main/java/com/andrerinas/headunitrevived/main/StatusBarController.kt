@@ -122,8 +122,8 @@ class StatusBarController(private val root: View) {
     }
 
     private fun updateClock() {
-        val fmt = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-        tvClock.text = fmt.format(java.util.Date())
+        tvClock.text = com.andrerinas.headunitrevived.utils.ClockText.format(
+            System.currentTimeMillis(), App.provide(ctx).settings.uses24HourClock())
     }
 
     private fun updateBattery(percent: Int) {

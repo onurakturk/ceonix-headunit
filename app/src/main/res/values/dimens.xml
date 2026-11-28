@@ -19,4 +19,8 @@
     <dimen name="exit_action_gap">12dp</dimen>
     <dimen name="exit_dialog_padding_h">12dp</dimen>
     <dimen name="exit_dialog_padding_top">12dp</dimen>
+
+    <!-- CEONIX Setup QR (SetupGuide). Compact size for short landscape screens (Mi A3: 316dp of
+         usable height); values-h350dp has the larger one. -->
+    <dimen name="setup_guide_qr_size">150dp</dimen>
 </resources>

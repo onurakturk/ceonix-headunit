@@ -63,6 +63,9 @@ sealed class SettingItem {
 
     data class InfoBanner(override val stableId: String, @StringRes val textResId: Int) : SettingItem()
 
+    /** The CEONIX Setup QR card ([com.andrerinas.headunitrevived.main.SetupGuide]); static content. */
+    data class SetupGuideCard(override val stableId: String) : SettingItem()
+
     data class ActionButton(
         override val stableId: String,
         @StringRes val textResId: Int,
@@ -91,6 +94,7 @@ class SettingsAdapter : ListAdapter<SettingItem, RecyclerView.ViewHolder>(Settin
         private const val VIEW_TYPE_INFO_BANNER = 5
         private const val VIEW_TYPE_ACTION_BUTTON = 6
         private const val VIEW_TYPE_SEGMENTED = 7
+        private const val VIEW_TYPE_SETUP_GUIDE = 8
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -103,6 +107,7 @@ class SettingsAdapter : ListAdapter<SettingItem, RecyclerView.ViewHolder>(Settin
             is SettingItem.InfoBanner -> VIEW_TYPE_INFO_BANNER
             is SettingItem.ActionButton -> VIEW_TYPE_ACTION_BUTTON
             is SettingItem.SegmentedButtonSettingEntry -> VIEW_TYPE_SEGMENTED
+            is SettingItem.SetupGuideCard -> VIEW_TYPE_SETUP_GUIDE
         }
     }
 
@@ -117,6 +122,7 @@ class SettingsAdapter : ListAdapter<SettingItem, RecyclerView.ViewHolder>(Settin
             VIEW_TYPE_INFO_BANNER -> InfoBannerViewHolder(inflater.inflate(R.layout.layout_setting_info_banner, parent, false))
             VIEW_TYPE_ACTION_BUTTON -> ActionButtonViewHolder(inflater.inflate(R.layout.layout_setting_action_button, parent, false))
             VIEW_TYPE_SEGMENTED -> SegmentedButtonViewHolder(inflater.inflate(R.layout.layout_setting_item_segmented, parent, false))
+            VIEW_TYPE_SETUP_GUIDE -> SetupGuideViewHolder(inflater.inflate(R.layout.layout_setting_setup_guide, parent, false))
             else -> throw IllegalArgumentException("Unknown view type: $viewType")
         }
     }
@@ -137,6 +143,7 @@ class SettingsAdapter : ListAdapter<SettingItem, RecyclerView.ViewHolder>(Settin
             is SettingItem.InfoBanner -> (holder as InfoBannerViewHolder).bind(item)
             is SettingItem.ActionButton -> (holder as ActionButtonViewHolder).bind(item)
             is SettingItem.SegmentedButtonSettingEntry -> (holder as SegmentedButtonViewHolder).bind(item)
+            is SettingItem.SetupGuideCard -> (holder as SetupGuideViewHolder).bind()
         }
     }
 
@@ -216,6 +223,12 @@ class SettingsAdapter : ListAdapter<SettingItem, RecyclerView.ViewHolder>(Settin
         private val infoText: TextView = itemView.findViewById(R.id.infoText)
         fun bind(item: SettingItem.InfoBanner) {
             infoText.setText(item.textResId)
+        }
+    }
+
+    class SetupGuideViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        fun bind() {
+            com.andrerinas.headunitrevived.main.SetupGuide.bind(itemView.findViewById(R.id.setup_guide_content))
         }
     }
 
@@ -350,6 +363,9 @@ class SettingsAdapter : ListAdapter<SettingItem, RecyclerView.ViewHolder>(Settin
                     oldItem.titleResId == newItem.titleResId
                 oldItem is SettingItem.InfoBanner && newItem is SettingItem.InfoBanner ->
                     oldItem.textResId == newItem.textResId
+                // Static content: equal ids are equal rows, so the screen's one-second tick never
+                // rebinds (and re-renders the QR of) this card.
+                oldItem is SettingItem.SetupGuideCard && newItem is SettingItem.SetupGuideCard -> true
                 oldItem is SettingItem.ActionButton && newItem is SettingItem.ActionButton ->
                     oldItem.textResId == newItem.textResId && oldItem.isEnabled == newItem.isEnabled
                 oldItem is SettingItem.SegmentedButtonSettingEntry && newItem is SettingItem.SegmentedButtonSettingEntry ->

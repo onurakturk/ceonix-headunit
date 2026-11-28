@@ -565,6 +565,13 @@
     <string name="apps_no_launchable">Nenhum app encontrado</string>
     <string name="battery">Bateria</string>
     <string name="ui_size">Tamanho da interface</string>
+    <string name="units">Unidades</string>
+    <string name="units_auto">Automático</string>
+    <string name="units_metric">Métrico (km/h, m)</string>
+    <string name="units_imperial">Imperial (mph, ft)</string>
+    <string name="time_format">Formato de hora</string>
+    <string name="time_format_24">24 horas</string>
+    <string name="time_format_12">12 horas (AM/PM)</string>
     <string name="ui_size_desc">O quão grandes o Android Auto desenha seus botões</string>
     <string name="ui_size_small">Pequeno</string>
     <string name="ui_size_medium">Médio</string>
@@ -574,7 +581,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Configuração de Wi-Fi</string>
     <string name="category_wifi_setup">Configuração de Wi-Fi</string>
-    <string name="wifi_setup_intro">O Android esconde desta central o próprio endereço Wi-Fi dela, então é preciso informá-lo uma vez. Abra esta tela e depois execute o app CEONIX Setup no seu telefone — ou leia o endereço em qualquer app analisador de Wi-Fi e digite-o abaixo.\n\nEsta tela pode se fechar sozinha enquanto o Android Auto tenta conectar. Tudo bem: a central continua ouvindo por cerca de dez minutos e aparece uma mensagem quando o endereço chega.\n\nO endereço só muda se o Wi-Fi desta central for desligado e ligado novamente.</string>
+    <string name="setup_guide_title">Configure com seu celular</string>
+    <string name="setup_guide_step_1">Escaneie este código com o celular que você usa no Android Auto</string>
+    <string name="setup_guide_step_2">Instale o %1$s — você só precisa dele uma vez</string>
+    <string name="setup_guide_step_3">Abra o %1$s e siga a configuração fácil</string>
+    <string name="setup_guide_skip">Pular</string>
+    <string name="setup_guide_remind">Lembrar mais tarde</string>
+    <string name="setup_guide_qr_desc">Código QR do %1$s no Google Play</string>
     <string name="wifi_setup_network_name">Nome da rede</string>
     <string name="wifi_setup_network_none">Ainda nenhuma — toque em Android Auto na tela inicial uma vez</string>
     <string name="wifi_setup_helper">Assistente do telefone</string>
@@ -600,7 +613,7 @@
     <string name="category_display">Tela</string>
     <string name="category_connection">Conexão</string>
     <string name="settings_hub_general_desc">Inicializador, início automático, idioma e dados do veículo</string>
-    <string name="settings_hub_display_desc">Tamanho da interface, modo escuro e layout da tela</string>
+    <string name="settings_hub_display_desc">Tamanho da interface, modo escuro, layout da tela, unidades e relógio</string>
     <string name="settings_hub_audio_desc">Onde o som do Android Auto é reproduzido</string>
     <string name="settings_hub_connection_desc">Configuração de Wi-Fi — o endereço que o Android Auto precisa</string>
     <string name="settings_hub_backup_desc">Exportar e importar suas configurações</string>

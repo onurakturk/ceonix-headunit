@@ -156,6 +156,13 @@
 
     <string name="category_general">Genel</string>
     <string name="ui_size">Arayüz boyutu</string>
+    <string name="units">Birimler</string>
+    <string name="units_auto">Otomatik</string>
+    <string name="units_metric">Metrik (km/h, m)</string>
+    <string name="units_imperial">Emperyal (mph, ft)</string>
+    <string name="time_format">Saat biçimi</string>
+    <string name="time_format_24">24 saat</string>
+    <string name="time_format_12">12 saat (ÖÖ/ÖS)</string>
     <string name="ui_size_desc">Android Auto kendi butonlarını ne kadar büyük çizsin</string>
     <string name="ui_size_small">Küçük</string>
     <string name="ui_size_medium">Orta</string>
@@ -577,7 +584,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wi-Fi Kurulumu</string>
     <string name="category_wifi_setup">Wi-Fi Kurulumu</string>
-    <string name="wifi_setup_intro">Android, bu kafa ünitesinin kendi Wi-Fi adresini ondan gizliyor; bu yüzden adresin bir kez girilmesi gerekiyor. Bu ekranı açın, sonra telefonunuzda CEONIX Setup uygulamasını çalıştırın — ya da herhangi bir Wi-Fi analiz uygulamasından adresi okuyup aşağıya yazın.\n\nAndroid Auto bağlanmayı denerken bu ekran kendiliğinden kapanabilir. Sorun değil: kafa ünitesi yaklaşık on dakika dinlemeye devam eder ve adres geldiğinde bir bildirim çıkar.\n\nAdres yalnızca bu kafa ünitesinde Wi-Fi kapatılıp açılırsa değişir.</string>
+    <string name="setup_guide_title">Telefonunuzla kurun</string>
+    <string name="setup_guide_step_1">Bu kodu Android Auto\'yu kullandığınız telefonla okutun</string>
+    <string name="setup_guide_step_2">%1$s uygulamasını yükleyin — yalnızca bir kez gerekir</string>
+    <string name="setup_guide_step_3">%1$s uygulamasını açın ve kolay kurulumu tamamlayın</string>
+    <string name="setup_guide_skip">Atla</string>
+    <string name="setup_guide_remind">Sonra hatırlat</string>
+    <string name="setup_guide_qr_desc">Google Play\'de %1$s için QR kod</string>
     <string name="wifi_setup_network_name">Ağ adı</string>
     <string name="wifi_setup_network_none">Henüz yok — ana ekranda bir kez Android Auto\'ya basın</string>
     <string name="wifi_setup_helper">Telefon yardımcısı</string>
@@ -603,7 +616,7 @@
     <string name="category_display">Ekran</string>
     <string name="category_connection">Bağlantı</string>
     <string name="settings_hub_general_desc">Başlatıcı, otomatik başlatma, dil ve araç bilgisi</string>
-    <string name="settings_hub_display_desc">Arayüz boyutu, koyu tema ve ekran düzeni</string>
+    <string name="settings_hub_display_desc">Arayüz boyutu, koyu tema, ekran düzeni, birimler ve saat</string>
     <string name="settings_hub_audio_desc">Android Auto sesinin nereden çalınacağı</string>
     <string name="settings_hub_connection_desc">Wi-Fi Kurulumu — Android Auto\'nun ihtiyaç duyduğu adres</string>
     <string name="settings_hub_backup_desc">Ayarlarınızı dışa ve içe aktarın</string>

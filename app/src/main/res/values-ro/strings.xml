@@ -565,6 +565,13 @@
     <string name="apps_no_launchable">Nicio aplicație găsită</string>
     <string name="battery">Baterie</string>
     <string name="ui_size">Dimensiunea interfeței</string>
+    <string name="units">Unități de măsură</string>
+    <string name="units_auto">Automat</string>
+    <string name="units_metric">Metric (km/h, m)</string>
+    <string name="units_imperial">Imperial (mph, ft)</string>
+    <string name="time_format">Format oră</string>
+    <string name="time_format_24">24 de ore</string>
+    <string name="time_format_12">12 ore (AM/PM)</string>
     <string name="ui_size_desc">Cât de mari desenează Android Auto butoanele sale</string>
     <string name="ui_size_small">Mic</string>
     <string name="ui_size_medium">Mediu</string>
@@ -574,7 +581,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Configurare Wi-Fi</string>
     <string name="category_wifi_setup">Configurare Wi-Fi</string>
-    <string name="wifi_setup_intro">Android ascunde de această unitate propria ei adresă Wi-Fi, așa că trebuie comunicată o singură dată. Deschide acest ecran, apoi rulează aplicația CEONIX Setup pe telefon — sau citește adresa în orice aplicație de analiză Wi-Fi și scrie-o mai jos.\n\nAcest ecran se poate închide singur în timp ce Android Auto încearcă să se conecteze. Nu e o problemă: unitatea continuă să asculte aproximativ zece minute și apare un mesaj când sosește adresa.\n\nAdresa se schimbă doar dacă Wi-Fi-ul acestei unități este oprit și pornit din nou.</string>
+    <string name="setup_guide_title">Configurează cu telefonul</string>
+    <string name="setup_guide_step_1">Scanează acest cod cu telefonul pe care îl folosești pentru Android Auto</string>
+    <string name="setup_guide_step_2">Instalează %1$s — e nevoie doar o dată</string>
+    <string name="setup_guide_step_3">Deschide %1$s și urmează configurarea simplă</string>
+    <string name="setup_guide_skip">Omite</string>
+    <string name="setup_guide_remind">Amintește-mi mai târziu</string>
+    <string name="setup_guide_qr_desc">Cod QR pentru %1$s pe Google Play</string>
     <string name="wifi_setup_network_name">Nume rețea</string>
     <string name="wifi_setup_network_none">Încă niciuna — apasă o dată Android Auto pe ecranul principal</string>
     <string name="wifi_setup_helper">Asistent telefon</string>
@@ -600,7 +613,7 @@
     <string name="category_display">Afișaj</string>
     <string name="category_connection">Conexiune</string>
     <string name="settings_hub_general_desc">Lansator, pornire automată, limbă și informații despre vehicul</string>
-    <string name="settings_hub_display_desc">Dimensiunea interfeței, modul întunecat și aspectul ecranului</string>
+    <string name="settings_hub_display_desc">Dimensiunea interfeței, modul întunecat, aspectul ecranului, unități și ceas</string>
     <string name="settings_hub_audio_desc">Unde se redă sunetul Android Auto</string>
     <string name="settings_hub_connection_desc">Configurare Wi-Fi — adresa de care are nevoie Android Auto</string>
     <string name="settings_hub_backup_desc">Exportă și importă setările</string>

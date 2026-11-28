@@ -571,6 +571,13 @@
     <string name="apps_no_launchable">앱을 찾을 수 없음</string>
     <string name="battery">배터리</string>
     <string name="ui_size">인터페이스 크기</string>
+    <string name="units">단위</string>
+    <string name="units_auto">자동</string>
+    <string name="units_metric">미터법 (km/h, m)</string>
+    <string name="units_imperial">야드파운드법 (mph, ft)</string>
+    <string name="time_format">시간 형식</string>
+    <string name="time_format_24">24시간</string>
+    <string name="time_format_12">12시간(오전/오후)</string>
     <string name="ui_size_desc">Android Auto가 버튼을 얼마나 크게 그릴지</string>
     <string name="ui_size_small">작게</string>
     <string name="ui_size_medium">보통</string>
@@ -580,7 +587,13 @@
     <!-- Wi-Fi Setup -->
     <string name="wifi_setup_settings">Wi-Fi 설정</string>
     <string name="category_wifi_setup">Wi-Fi 설정</string>
-    <string name="wifi_setup_intro">Android는 이 헤드유닛의 자체 Wi-Fi 주소를 숨기므로 한 번은 직접 알려 주어야 합니다. 이 화면을 연 다음 휴대전화에서 CEONIX Setup 앱을 실행하세요. 또는 아무 Wi-Fi 분석 앱에서 주소를 확인해 아래에 입력하세요.\n\nAndroid Auto가 연결을 시도하는 동안 이 화면이 저절로 닫힐 수 있습니다. 문제 없습니다. 헤드유닛은 약 10분 동안 계속 대기하며, 주소가 도착하면 메시지가 표시됩니다.\n\n주소는 이 헤드유닛에서 Wi-Fi를 껐다가 다시 켤 때만 바뀝니다.</string>
+    <string name="setup_guide_title">휴대전화로 설정</string>
+    <string name="setup_guide_step_1">Android Auto에 사용하는 휴대전화로 이 코드를 스캔하세요</string>
+    <string name="setup_guide_step_2">%1$s 설치 — 한 번만 필요합니다</string>
+    <string name="setup_guide_step_3">%1$s을(를) 열고 간편 설정을 완료하세요</string>
+    <string name="setup_guide_skip">건너뛰기</string>
+    <string name="setup_guide_remind">나중에 알림</string>
+    <string name="setup_guide_qr_desc">Google Play의 %1$s QR 코드</string>
     <string name="wifi_setup_network_name">네트워크 이름</string>
     <string name="wifi_setup_network_none">아직 없음 — 홈 화면에서 Android Auto를 한 번 누르세요</string>
     <string name="wifi_setup_helper">휴대전화 도우미</string>
@@ -606,7 +619,7 @@
     <string name="category_display">화면</string>
     <string name="category_connection">연결</string>
     <string name="settings_hub_general_desc">런처, 자동 시작, 언어 및 차량 정보</string>
-    <string name="settings_hub_display_desc">인터페이스 크기, 다크 모드, 화면 레이아웃</string>
+    <string name="settings_hub_display_desc">인터페이스 크기, 다크 모드, 화면 레이아웃, 단위, 시계</string>
     <string name="settings_hub_audio_desc">Android Auto 소리를 재생할 위치</string>
     <string name="settings_hub_connection_desc">Wi-Fi 설정 — Android Auto에 필요한 주소</string>
     <string name="settings_hub_backup_desc">설정 내보내기 및 가져오기</string>

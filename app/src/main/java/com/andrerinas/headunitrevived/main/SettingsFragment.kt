@@ -471,6 +471,61 @@ class SettingsFragment : Fragment() {
                 updateSettingsList()
             }
         ))
+
+        // Units — speed and altitude on the Ride / Drive screens. Display only, read when those
+        // screens resume, so no session restart. AUTO shows what the region resolved to.
+        val unitSystem = settings.unitSystem
+        val unitsValue = if (unitSystem == Settings.UnitSystem.AUTO) {
+            val resolved = if (Settings.UnitSystem.regionUsesImperial()) Settings.UnitSystem.IMPERIAL
+                           else Settings.UnitSystem.METRIC
+            "${getString(R.string.units_auto)} · ${getString(resolved.labelRes)}"
+        } else getString(unitSystem.labelRes)
+        items.add(SettingItem.SettingEntry(
+            stableId = "unitSystem",
+            nameResId = R.string.units,
+            value = unitsValue,
+            onClick = { _ ->
+                val options = Settings.UnitSystem.values()
+                val labels = options.map { getString(it.labelRes) }.toTypedArray()
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.units)
+                    .setSingleChoiceItems(labels, options.indexOf(settings.unitSystem)) { dialog, which ->
+                        settings.unitSystem = options[which]
+                        applyChange()
+                        dialog.dismiss()
+                        updateSettingsList()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        ))
+
+        // Clock format — the status bar clock and the sunset time. AUTO follows Android's 24-hour
+        // setting and shows what it resolved to; read when those screens resume.
+        val timeFormat = settings.timeFormat
+        val timeFormatValue = if (timeFormat == Settings.TimeFormat.AUTO) {
+            val resolved = if (settings.uses24HourClock()) R.string.time_format_24 else R.string.time_format_12
+            "${getString(R.string.units_auto)} · ${getString(resolved)}"
+        } else getString(timeFormat.labelRes)
+        items.add(SettingItem.SettingEntry(
+            stableId = "timeFormat",
+            nameResId = R.string.time_format,
+            value = timeFormatValue,
+            onClick = { _ ->
+                val options = Settings.TimeFormat.values()
+                val labels = options.map { getString(it.labelRes) }.toTypedArray()
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.time_format)
+                    .setSingleChoiceItems(labels, options.indexOf(settings.timeFormat)) { dialog, which ->
+                        settings.timeFormat = options[which]
+                        applyChange()
+                        dialog.dismiss()
+                        updateSettingsList()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        ))
     }
 
     /** Audio: where Android Auto's sound comes out. The rest lives in Developer Settings. */
@@ -772,6 +827,10 @@ class SettingsFragment : Fragment() {
         ))
 
 
+        // Navigation, Graphic, Video, Input and Audio: hidden from the menu since v1.3.20 - too
+        // easy to break a working setup and meaningless to most riders. Only the shortcuts are
+        // gone; every setting keeps its value and effect. Flip the flag to bring them back.
+        if (SHOW_LEGACY_DEVELOPER_CATEGORIES) {
         // --- Navigation Settings ---
         items.add(SettingItem.CategoryHeader("navigation", R.string.category_navigation))
 
@@ -1121,6 +1180,8 @@ class SettingsFragment : Fragment() {
                 findNavController().navigate(R.id.action_settingsFragment_to_micSettingsFragment)
             }
         ))
+
+        } // end SHOW_LEGACY_DEVELOPER_CATEGORIES
 
         // --- Vehicle ---
         // Only the identifier lives here. The rest of the vehicle information (name, make, model,
@@ -2137,6 +2198,13 @@ class SettingsFragment : Fragment() {
     }
 
     companion object {
+        /**
+         * Shows Advanced › Navigation, Graphic, Video, Input Settings and Audio (with Microphone
+         * Settings and Keymap behind them). Hidden in v1.3.20 by product decision; code and stored
+         * values are untouched, so turning this back on restores the rows exactly as they were.
+         */
+        private const val SHOW_LEGACY_DEVELOPER_CATEGORIES = false
+
         /** Nav argument key: which slice of the settings tree this instance renders. */
         const val ARG_SECTION = "section"
 
