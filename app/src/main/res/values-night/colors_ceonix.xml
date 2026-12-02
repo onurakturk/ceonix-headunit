@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Interface style palettes - DARK values. See values/colors_ceonix.xml. -->
+<resources>
+    <color name="tm_gold">#F4C21B</color>
+    <color name="tm_on_gold">#111111</color>
+    <color name="tm_gold_text">#F4C21B</color>
+    <color name="tm_gold_stroke">#F4C21B</color>
+    <color name="tm_brake">#F08A5D</color>
+    <color name="tm_ride">#8FB0F0</color>
+    <color name="tm_apps">#6FD9AE</color>
+    <color name="tm_error">#FFB4AB</color>
+    <color name="tm_warn">#FF5A4E</color>
+    <color name="tm_headlight">#6FE38A</color>
+    <color name="tm_on_gold_text">#111111</color>
+    <color name="tm_gold_tint">#2A2411</color>
+
+    <!-- Hairline -->
+    <color name="hl_bg">#09090A</color>
+    <color name="hl_card">#0F0F11</color>
+    <color name="hl_card_border">#1E1E22</color>
+    <color name="hl_button_border">#232327</color>
+    <color name="hl_track">#1F1F23</color>
+    <color name="hl_tick">#34353A</color>
+    <color name="hl_text">#EDEDED</color>
+    <color name="hl_text2">#8A8B91</color>
+    <color name="hl_text3">#6B6C72</color>
+    <color name="hl_icon">#B4B6BE</color>
+
+    <!-- Soft Depth -->
+    <color name="sd_bg">#0D0E11</color>
+    <color name="sd_bg_glow">#1A1709</color>
+    <color name="sd_card_top">#1C1E23</color>
+    <color name="sd_card_bottom">#141519</color>
+    <color name="sd_card">#18191E</color>
+    <color name="sd_card_highlight">#0FFFFFFF</color>
+    <color name="sd_button">#1B1D22</color>
+    <color name="sd_inner">#0F1013</color>
+    <color name="sd_track">#26282E</color>
+    <color name="sd_tick">#3A3C43</color>
+    <color name="sd_divider">#25272D</color>
+    <color name="sd_text">#F2F2F3</color>
+    <color name="sd_text2">#8A8B91</color>
+    <color name="sd_icon">#C9CBD2</color>
+    <color name="sd_gold_glow">#59F4C21B</color>
+    <color name="sd_gold_area">#1FF4C21B</color>
+    <color name="sd_sunset_circle">#24F08A5D</color>
+    <color name="sd_aa_top">#3A3113</color>
+    <color name="sd_aa_bottom">#1A170D</color>
+    <color name="sd_aa_icon">#F4C21B</color>
+    <color name="sd_aa_circle">#24F4C21B</color>
+    <color name="sd_aa_label">#F7DE85</color>
+    <color name="sd_ride_top">#1A2A45</color>
+    <color name="sd_ride_bottom">#10141D</color>
+    <color name="sd_ride_icon">#A9C4F7</color>
+    <color name="sd_ride_circle">#248FB0F0</color>
+    <color name="sd_ride_label">#C9DAFA</color>
+    <color name="sd_apps_top">#123A2C</color>
+    <color name="sd_apps_bottom">#0D1713</color>
+    <color name="sd_apps_icon">#7EE3BA</color>
+    <color name="sd_apps_circle">#246FD9AE</color>
+    <color name="sd_apps_label">#A8EDD0</color>
+    <color name="sd_set_top">#272A31</color>
+    <color name="sd_set_bottom">#141518</color>
+    <color name="sd_set_icon">#C9CBD2</color>
+    <color name="sd_set_circle">#12FFFFFF</color>
+    <color name="sd_set_label">#DCDDE2</color>
+
+    <!-- Instrument -->
+    <color name="in_bg">#08090A</color>
+    <color name="in_card">#101113</color>
+    <color name="in_card_border">#1C1E22</color>
+    <color name="in_button_border">#23252A</color>
+    <color name="in_segment_off">#2A2C31</color>
+    <color name="in_alt_bar_off">#24262B</color>
+    <color name="in_speed_track">#1E2024</color>
+    <color name="in_g_segment_off">#1C1D21</color>
+    <color name="in_tick_major">#3A3C42</color>
+    <color name="in_tick_center">#6B6D74</color>
+    <color name="in_text">#EEEFF1</color>
+    <color name="in_label">#5F6168</color>
+    <color name="in_text2">#7D7F86</color>
+    <color name="in_icon">#B4B6BE</color>
+    <!-- Drive car figures (Pitch & Roll), Soft Depth / Instrument extras. DARK. -->
+    <color name="sd_car_window">#1C1E23</color>
+    <color name="sd_car_wheel">#0F1013</color>
+    <color name="sd_car_ring">#1A1C20</color>
+    <color name="in_car_window">#23252A</color>
+    <color name="sd_compass_disc">#1AF4C21B</color>
+</resources>

@@ -1,5 +1,7 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -127,7 +129,10 @@ class HomeFragment : Fragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        return inflater.inflate(ThemeStyles.layout(requireContext(), R.layout.fragment_home,
+            hairline = R.layout.fragment_home_hairline,
+            softDepth = R.layout.fragment_home_softdepth,
+            instrument = R.layout.fragment_home_instrument), container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -402,9 +407,7 @@ class HomeFragment : Fragment() {
         val ctx = context ?: return
         btIndicator.visibility = if (btOn) View.GONE else View.VISIBLE
         if (btOn) return
-        btIndicator.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.m3_surface_container))
-        btIndicator.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.m3_error))
+        ChipStyler.paint(btIndicator, active = false, glyph = R.attr.cx_error, idleBg = R.attr.cx_surface_container)
         btIndicator.contentDescription = getString(R.string.bt_not_enabled)
     }
 
@@ -415,14 +418,12 @@ class HomeFragment : Fragment() {
      */
     private fun applyGpsIndicator(fix: GpsFixMonitor.GpsFix) {
         val ctx = context ?: return
-        val bg = if (fix == GpsFixMonitor.GpsFix.ACQUIRED) R.color.m3_primary else R.color.m3_surface_container
         val fg = when (fix) {
-            GpsFixMonitor.GpsFix.ACQUIRED -> R.color.m3_on_primary
-            GpsFixMonitor.GpsFix.SEARCHING -> R.color.m3_primary
-            GpsFixMonitor.GpsFix.UNAVAILABLE -> R.color.m3_error
+            GpsFixMonitor.GpsFix.ACQUIRED -> R.attr.cx_on_primary
+            GpsFixMonitor.GpsFix.SEARCHING -> R.attr.cx_primary
+            GpsFixMonitor.GpsFix.UNAVAILABLE -> R.attr.cx_error
         }
-        gpsIndicator.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
-        gpsIndicator.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, fg))
+        ChipStyler.paint(gpsIndicator, active = fix == GpsFixMonitor.GpsFix.ACQUIRED, glyph = fg, idleBg = R.attr.cx_surface_container)
         // Only breathe while the screen is actually showing; onResume restarts it.
         gpsPulse?.setSearching(fix == GpsFixMonitor.GpsFix.SEARCHING && isResumed)
     }
@@ -431,31 +432,26 @@ class HomeFragment : Fragment() {
         val ctx = context ?: return
         val theme = App.provide(ctx).settings.appTheme
         val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        val isAuto = theme == Settings.AppTheme.AUTOMATIC
+        val isAuto = AppThemeManager.isAutoTheme(theme)
         // Auto has nothing the icon alone can say, so it borrows the "active" look the
         // GPS/BT indicators use: accent fill, on-accent glyph.
-        val bg = if (isAuto) R.color.m3_primary else R.color.m3_surface_container
-        val fg = if (isAuto) R.color.m3_on_primary else R.color.m3_on_surface_variant
-        themeToggle.setImageResource(AppThemeManager.toggleIconRes(theme, isNight))
-        themeToggle.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, fg))
-        themeToggle.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
+        themeToggle.setImageResource(ChipStyler.toggleIcon(themeToggle, AppThemeManager.toggleIconRes(theme, isNight)))
+        ChipStyler.paint(themeToggle, active = isAuto, glyph = R.attr.cx_on_surface_variant, idleBg = R.attr.cx_surface_container)
     }
 
-    /** Cycle the whole app through dark (DARK), light (CLEAR) and auto (AUTOMATIC); recreates activities. */
+    /** Cycle the whole app Light -> Dark -> Auto (the automatic mode last picked in Dark Mode Settings). */
     private fun toggleTheme() {
         val appSettings = App.provide(requireContext()).settings
         val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        val next = AppThemeManager.nextToggleTheme(appSettings.appTheme, isNight)
+        val next = AppThemeManager.nextToggleTheme(appSettings.appTheme, isNight, appSettings.appThemeAutoChoice)
         appSettings.appTheme = next
         // The same reset DarkModeFragment does when a pinned mode is picked: coming from a
         // dynamic mode this flag could stay on and leave the Settings screens extra dark.
         if (next == Settings.AppTheme.CLEAR || next == Settings.AppTheme.DARK) {
             appSettings.useExtremeDarkMode = false
         }
-        App.appThemeManager?.stop()
-        App.appThemeManager = null
-        AppThemeManager.applyStaticTheme(appSettings)
-        AppThemeManager.signalVisualChange()
+        // Sunrise/Sunset and Sensor need the app-scoped manager running; the helper starts it.
+        AppThemeManager.applyConfiguredTheme(requireContext(), appSettings)
     }
 
     private fun openSystemSettings(action: String) {
@@ -659,7 +655,14 @@ class HomeFragment : Fragment() {
         val label = getString(if (car) R.string.drive else R.string.ride)
         view.findViewById<TextView>(R.id.ride_label)?.text = label
         view.findViewById<ImageView>(R.id.ride_icon)?.let {
-            it.setImageResource(if (car) R.drawable.ic_m3_car else R.drawable.ic_m3_motorcycle)
+            // The style-specific layouts tag their icon with the stroke set they use.
+            it.setImageResource(when {
+                it.tag == "hl_icon" -> if (car) R.drawable.ic_hl_car else R.drawable.ic_hl_motorcycle
+                it.tag == "sd_icon" -> if (car) R.drawable.ic_sd_car else R.drawable.ic_sd_motorcycle
+                it.tag == "in_icon" -> if (car) R.drawable.ic_in_car else R.drawable.ic_in_motorcycle
+                car -> R.drawable.ic_m3_car
+                else -> R.drawable.ic_m3_motorcycle
+            })
             it.contentDescription = label
         }
     }
@@ -768,7 +771,7 @@ class HomeFragment : Fragment() {
         val connectionProgress = dialogView.findViewById<ProgressBar>(R.id.connectionProgress)
 
         // Ensure the loading spinner is visible in both Light and Dark modes by forcing our brand color.
-        val brandTeal = ContextCompat.getColor(requireContext(), R.color.brand_accent)
+        val brandTeal = ContextCompat.getColor(requireContext(), R.attr.cx_primary)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             connectionProgress.indeterminateTintList = ColorStateList.valueOf(brandTeal)
             connectionProgress.indeterminateTintMode = android.graphics.PorterDuff.Mode.SRC_IN

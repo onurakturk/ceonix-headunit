@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hairline style sizes, SHORT screens (Mi A3: ~316-332dp tall). values-h350dp holds the full
+     sizes (Mi9T). Reference: the handoff is drawn at 1170x540 = half of 2340x1080; on the Mi9T one
+     reference px is ~0.73dp. -->
+<resources>
+    <dimen name="hl_home_icon">28dp</dimen>
+    <dimen name="hl_home_label">17sp</dimen>
+    <dimen name="hl_speed_text">84sp</dimen>
+    <dimen name="hl_lean_text">46sp</dimen>
+    <dimen name="hl_degree_text">24sp</dimen>
+    <dimen name="hl_max_text">18sp</dimen>
+    <dimen name="hl_value_text">32sp</dimen>
+    <dimen name="hl_sunset_text">26sp</dimen>
+    <dimen name="hl_label_text">10sp</dimen>
+    <dimen name="hl_unit_text">11sp</dimen>
+    <dimen name="hl_small_text">12sp</dimen>
+    <dimen name="hl_card_pad">16dp</dimen>
+    <dimen name="hl_unit_gap">-14dp</dimen>
+    <dimen name="hl_deg_offset">5dp</dimen>
+    <dimen name="drive_compass">44dp</dimen>
+</resources>

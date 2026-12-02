@@ -220,8 +220,9 @@
     <string name="forced_scale_description">Corrige problemas de escalado en algunos dispositivos antiguos que usan SurfaceView. Usar solo si la imagen se ve distorsionada o desplazada.</string>
 
     <string name="category_audio">Audio</string>
-    <string name="enable_audio_sink">Activar receptor de audio</string>
-    <string name="enable_audio_sink_description">Si está desactivado, el audio se reproducirá en el teléfono conectado.</string>
+    <string name="audio_output">Salida de audio</string>
+    <string name="audio_output_phone">Teléfono</string>
+    <string name="audio_output_headunit">Unidad principal – el sonido sale de este dispositivo</string>
     <string name="separate_audio_streams">Separar flujos de audio</string>
     <string name="separate_audio_streams_description">Separar los canales de audio para música, llamadas y notificaciones en lugar de un único flujo multimedia (puede no funcionar correctamente en algunos dispositivos).</string>
     <string name="use_aac_audio">Usar audio AAC</string>
@@ -431,10 +432,14 @@
     <string name="connecting_to_nearby">Conectando a %s…</string>
 
     <string name="exit_dialog_title">Salir de Android Auto</string>
+    <string name="exit_hint_title">Cómo salir de Android Auto</string>
+    <string name="exit_hint_gesture">Desliza desde el borde izquierdo o derecho de la pantalla. Se abre el menú Salir, donde puedes salir de Android Auto o pausarlo.</string>
+    <string name="exit_hint_nav_bar">Desliza desde el borde marcado para mostrar los botones de navegación y toca Atrás. Se abre el menú Salir, donde puedes salir de Android Auto o pausarlo.</string>
+    <string name="exit_hint_key">Pulsa la tecla Atrás. Se abre el menú Salir, donde puedes salir de Android Auto o pausarlo.</string>
+    <string name="exit_hint_ok">Entendido</string>
     <string name="exit_dialog_stop">Detener conexión</string>
     <string name="exit_dialog_pip">Imagen en imagen (PiP)</string>
     <string name="exit_dialog_background">Mover a segundo plano</string>
-    <string name="gesture_hint">Consejo: Deslice desde el borde izquierdo con 2 dedos para abrir el menú de salida.</string>
     <string name="audio_latency_multiplier">Multiplicador de latencia de audio</string>
     <string name="audio_latency_multiplier_description">Ajusta el tamaño del búfer de audio (Menor = menos lag, Mayor = menos entrecortado)</string>
     <string name="audio_queue_capacity">Capacidad de la cola de audio (Backpressure)</string>
@@ -571,7 +576,7 @@
     <string name="apps_drawer_title">Apps</string>
     <string name="apps_no_launchable">No se encontraron apps</string>
     <string name="battery">Batería</string>
-    <string name="ui_size">Tamaño de la interfaz</string>
+    <string name="ui_size">Tamaño de la interfaz de Android Auto</string>
     <string name="units">Unidades</string>
     <string name="units_auto">Automático</string>
     <string name="units_metric">Métrico (km/h, m)</string>
@@ -618,13 +623,20 @@
     <string name="wifi_setup_listen">Escuchar al teléfono</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Pantalla</string>
+    <string name="screen_settings">Ajustes de pantalla</string>
+    <string name="screen_settings_description">Modo oscuro, bloqueo de pantalla, tamaño de Android Auto y diseño</string>
     <string name="category_connection">Conexión</string>
+    <string name="connection_settings">Ajustes de conexión</string>
+    <string name="connection_settings_description">Mantener conectado, inicio y conexión automáticos</string>
     <string name="settings_hub_general_desc">Lanzador, inicio automático, idioma e información del vehículo</string>
-    <string name="settings_hub_display_desc">Tamaño de la interfaz, modo oscuro, diseño de pantalla, unidades y hora</string>
+    <string name="settings_hub_display_desc">Tema, tamaño de la interfaz, modo oscuro, diseño de pantalla, unidades y hora</string>
     <string name="settings_hub_audio_desc">Dónde se reproduce el sonido de Android Auto</string>
     <string name="settings_hub_connection_desc">Configuración de Wi-Fi: la dirección que necesita Android Auto</string>
     <string name="settings_hub_backup_desc">Exporta e importa tus ajustes</string>
     <string name="settings_hub_advanced_desc">Ajustes avanzados, diagnóstico y restablecimiento</string>
+    <string name="advanced_unlock_steps_left">Pasos restantes para desbloquear los ajustes avanzados: %1$d</string>
+    <string name="advanced_unlocked">Ajustes avanzados desbloqueados</string>
+    <string name="advanced_already_unlocked">Los ajustes avanzados ya están desbloqueados</string>
     <string name="settings_hub_info_desc">Versión de la aplicación</string>
     <string name="settings_session_restart_notice">Android Auto se desconectó para aplicar este cambio. Vuelve a conectar desde la pantalla de inicio.</string>
     <string name="static_bssid_title">BSSID estático</string>
@@ -699,4 +711,28 @@
     <string name="drive_reset_max">Restablecer máximos</string>
     <string name="drive_set_level">Fijar nivel aquí</string>
     <string name="drive_max_reset_done">Máximos restablecidos</string>
+    <string name="ui_style_title">Tema</string>
+    <string name="ui_style_material_desc">Tarjetas tonales y formas redondeadas</string>
+    <string name="ui_style_hairline_desc">Líneas finas y números ligeros</string>
+    <string name="ui_style_soft_depth_desc">Tarjetas con capas y números marcados</string>
+    <string name="ui_style_instrument_desc">Indicadores técnicos con números monoespaciados</string>
+    <string name="ui_style_mode_hint">El aspecto oscuro o claro se ajusta en Ajustes del modo oscuro.</string>
+    <string name="ride_lean_side_left">◀ IZQ.</string>
+    <string name="ride_lean_side_right">DER. ▶</string>
+    <string name="ride_lean_side_level">NIVEL</string>
+    <string name="ride_gforce_dir_acc">ACEL.</string>
+    <string name="ride_gforce_dir_brake">FRENO</string>
+    <string name="drive_gforce_total">TOTAL</string>
+    <string name="update_title">Nueva versión disponible</string>
+    <string name="update_message">Hay una versión más reciente de CEONIX Headunit en Google Play. Actualiza ahora para obtener las últimas mejoras y correcciones.</string>
+    <string name="update_now">Actualizar</string>
+    <string name="ride_lock">Bloqueo de pantalla en marcha</string>
+    <string name="ride_lock_off">Desactivado</string>
+    <string name="ride_lock_hint">ignora los toques en marcha, incluida la lluvia</string>
+    <string name="ride_lock_seconds">%1$d segundos</string>
+    <string name="ride_lock_value">Se bloquea tras %1$d segundos sin tocar, desde %2$s</string>
+    <string name="ride_lock_locked">Pantalla bloqueada</string>
+    <string name="ride_lock_hold">Mantén pulsado para desbloquear</string>
+    <string name="glove_mode">Modo guantes</string>
+    <string name="glove_mode_description">Botones más grandes en la parte inferior de la pantalla Conducción</string>
 </resources>

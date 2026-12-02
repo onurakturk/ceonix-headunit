@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Drive, Soft Depth style (design handoff 1b / 2b). Same view ids as fragment_drive.xml.
+    Speed (+ DEMO pill) | middle pager (Pitch & Roll / G-Force) | Altitude and Heading inner panels.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drive_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_sd_screen">
+
+    <!-- ===== STATUS BAR (Soft Depth) - same ids as the Material layouts ===== -->
+    <LinearLayout
+        android:id="@+id/status_bar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/bar_status_h"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/bar_status_pad"
+        android:paddingEnd="@dimen/bar_status_pad"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/status_logo"
+            android:layout_width="@dimen/bar_logo"
+            android:layout_height="@dimen/bar_logo"
+            android:src="@drawable/ic_ceonix_mark_mono"
+            android:contentDescription="@string/app_name"
+            app:tint="?attr/cx_gold_stroke" />
+
+        <TextView
+            android:id="@+id/tv_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/bar_clock_gap"
+            android:fontFamily="@font/saira_semibold"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/sd_text"
+            android:textSize="@dimen/bar_clock_text"
+            tools:text="12:45" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/gps_indicator"
+            android:tag="sd_fill"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_m3_chip"
+            android:backgroundTint="@color/sd_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="GPS"
+            android:src="@drawable/ic_sd_gps"
+            tools:ignore="HardcodedText" />
+
+        <ImageView
+            android:id="@+id/bt_indicator"
+            android:tag="sd_fill"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_m3_chip"
+            android:backgroundTint="@color/sd_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/ic_sd_bt" />
+
+        <ImageView
+            android:id="@+id/theme_toggle"
+            android:tag="sd_fill"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_m3_chip"
+            android:backgroundTint="@color/sd_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/change_app_theme"
+            android:src="@drawable/ic_sd_auto" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="@dimen/bar_divider_h"
+            android:layout_marginStart="@dimen/bar_divider_start"
+            android:layout_marginEnd="@dimen/bar_divider_end"
+            android:background="@color/sd_divider" />
+
+        <LinearLayout
+            android:id="@+id/battery_pill"
+            android:layout_width="@dimen/bar_battery_pill_w"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/bg_sd_pill">
+
+            <com.andrerinas.headunitrevived.main.BatteryView
+                android:id="@+id/battery_view"
+                android:layout_width="@dimen/bar_battery_w_icon"
+                android:layout_height="@dimen/bar_battery_h"
+                android:contentDescription="@string/battery" />
+
+            <TextView
+                android:id="@+id/tv_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/bar_battery_gap"
+                android:fontFamily="@font/saira_semibold"
+                android:textColor="@color/sd_text"
+                android:textSize="@dimen/bar_battery_text"
+                tools:text="82%" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/drive_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="@dimen/bar_content_top"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/status_bar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:clipChildren="false">
+
+            <!-- SPEED -->
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_sd_card"
+                android:elevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/tv_speed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:fontFamily="@font/saira_bold"
+                        android:fontFeatureSettings="tnum"
+                        android:letterSpacing="-0.02"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/sd_text"
+                        android:textSize="@dimen/sd_speed_text"
+                        tools:text="50" />
+
+                    <TextView
+                        android:id="@+id/tv_speed_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sd_unit_gap"
+                        android:fontFamily="@font/saira_semibold"
+                        android:letterSpacing="0.18"
+                        android:text="@string/ride_speed_unit"
+                        android:textColor="?attr/cx_primary"
+                        android:textSize="@dimen/sd_unit_text" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_drive_demo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="14dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp"
+                    android:background="@drawable/bg_sd_chip_inner"
+                    android:fontFamily="@font/saira_semibold"
+                    android:letterSpacing="0.16"
+                    android:text="@string/drive_demo_badge"
+                    android:textColor="?attr/cx_primary"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+            <!-- MIDDLE PAGER -->
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.5"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_sd_card"
+                android:elevation="3dp">
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/ride_card_pager"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:saveEnabled="false" />
+
+                <com.andrerinas.headunitrevived.main.ride.RideCardDotsView
+                    android:id="@+id/ride_card_dots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="@dimen/sd_card_pad"
+                    android:layout_marginEnd="@dimen/sd_card_pad"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+            <!-- ALTITUDE + HEADING: two inner panels -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:layout_marginStart="6dp"
+                android:orientation="vertical"
+                android:padding="@dimen/sd_card_pad"
+                android:background="@drawable/bg_sd_card"
+                android:elevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="6dp"
+                    android:background="@drawable/bg_sd_inner">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/saira_semibold"
+                        android:letterSpacing="0.16"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/ride_altitude"
+                        android:textColor="?attr/cx_primary"
+                        android:textSize="@dimen/sd_label_text" />
+
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+                    <!-- The trace is level with the figure and keeps a fixed share of the row, pinned right, so a changing
+                         figure never pushes it. The unit stands under the figure, which leaves both room for four digits. -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sd_alt_gap">
+
+                        <TextView
+                            android:id="@+id/tv_altitude"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/saira_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:textColor="@color/sd_text"
+                            android:textSize="@dimen/sd_alt_text"
+                            tools:text="857" />
+
+                        <com.andrerinas.headunitrevived.main.ride.AltitudeSparkView
+                            android:id="@+id/altitude_spark"
+                            android:layout_width="0dp"
+                            android:layout_height="29dp"
+                            app:layout_constraintWidth_percent="0.42"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="@id/tv_altitude"
+                            app:layout_constraintBottom_toBottomOf="@id/tv_altitude" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/tv_altitude_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/sd_alt_unit_gap"
+                        android:fontFamily="@font/saira_semibold"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="@string/ride_altitude_unit"
+                        android:textColor="?attr/cx_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginTop="7dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:background="@drawable/bg_sd_inner">
+
+                    <TextView
+                        android:id="@+id/heading_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/saira_semibold"
+                        android:letterSpacing="0.16"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/drive_heading"
+                        android:includeFontPadding="false"
+                        android:textColor="?attr/cx_primary"
+                        android:textSize="@dimen/sd_label_text"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/tv_heading"
+                        app:layout_constraintVertical_chainStyle="packed" />
+
+                    <TextView
+                        android:id="@+id/tv_heading"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/saira_bold"
+                        android:fontFeatureSettings="tnum"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/sd_text"
+                        android:textSize="@dimen/sd_sunset_text"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/heading_label"
+                        app:layout_constraintBottom_toTopOf="@id/tv_heading_cardinal"
+                        tools:text="321°" />
+
+                    <TextView
+                        android:id="@+id/tv_heading_cardinal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/saira_semibold"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/sd_text2"
+                        android:textSize="@dimen/sd_small_text"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_heading"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        tools:text="NW" />
+
+                    <com.andrerinas.headunitrevived.main.drive.HeadingArrowView
+                        android:id="@+id/heading_arrow"
+                        android:layout_width="@dimen/drive_compass"
+                        android:layout_height="@dimen/drive_compass"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/tv_heading"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_heading" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- bottom row: four separate round buttons -->
+        <LinearLayout
+            android:id="@+id/quick_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/bar_nav_bottom"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/bar_nav_top"
+            android:orientation="horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <ImageView
+                android:id="@+id/quick_home"
+                android:layout_width="@dimen/bar_nav"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginStart="@dimen/bar_nav_margin"
+                android:layout_marginEnd="@dimen/bar_nav_margin"
+                android:background="@drawable/bg_m3_chip"
+                android:backgroundTint="@color/sd_button"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_sd_home"
+                android:contentDescription="@string/home"
+                app:tint="@color/sd_icon" />
+
+            <ImageView
+                android:id="@+id/quick_android_auto"
+                android:tag="sd_fill"
+                android:layout_width="@dimen/bar_nav"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginEnd="@dimen/bar_nav_margin"
+                android:layout_marginStart="@dimen/bar_nav_margin"
+                android:background="@drawable/bg_m3_chip"
+                android:backgroundTint="@color/sd_button"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_sd_nav"
+                android:contentDescription="@string/android_auto"
+                app:tint="@color/sd_icon" />
+
+            <ImageView
+                android:id="@+id/quick_apps"
+                android:layout_width="@dimen/bar_nav"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginEnd="@dimen/bar_nav_margin"
+                android:layout_marginStart="@dimen/bar_nav_margin"
+                android:background="@drawable/bg_m3_chip"
+                android:backgroundTint="@color/sd_button"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_sd_grid"
+                android:contentDescription="@string/apps"
+                app:tint="@color/sd_icon" />
+
+            <ImageView
+                android:id="@+id/quick_settings"
+                android:layout_width="@dimen/bar_nav"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginEnd="@dimen/bar_nav_margin"
+                android:layout_marginStart="@dimen/bar_nav_margin"
+                android:background="@drawable/bg_m3_chip"
+                android:backgroundTint="@color/sd_button"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_sd_sliders"
+                android:contentDescription="@string/settings"
+                app:tint="@color/sd_icon" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

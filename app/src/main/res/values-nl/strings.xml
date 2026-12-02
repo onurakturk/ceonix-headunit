@@ -219,8 +219,9 @@
     <string name="forced_scale_description">Corrigeert schalingsproblemen op sommige oudere apparaten die SurfaceView gebruiken. Alleen gebruiken als het beeld vervormd of verschoven is.</string>
 
     <string name="category_audio">Audio</string>
-    <string name="enable_audio_sink">Audio-sink inschakelen</string>
-    <string name="enable_audio_sink_description">Indien uitgeschakeld, fungeert de autoradio niet als audio-uitgang. Het geluid wordt dan vanaf de telefoon afgespeeld.</string>
+    <string name="audio_output">Audio-uitvoer</string>
+    <string name="audio_output_phone">Telefoon</string>
+    <string name="audio_output_headunit">Headunit – geluid komt uit dit apparaat</string>
     <string name="separate_audio_streams">Afzonderlijke audiostreams</string>
     <string name="separate_audio_streams_description">Scheid audiokanalen voor muziek, oproepen en meldingen in plaats van één multimediastroom (werkt mogelijk niet correct op sommige apparaten).</string>
     <string name="use_aac_audio">Gebruik AAC Audio</string>
@@ -431,10 +432,14 @@
     <string name="connecting_to_nearby">Verbinden met %s…</string>
 
     <string name="exit_dialog_title">Android Auto afsluiten</string>
+    <string name="exit_hint_title">Android Auto verlaten</string>
+    <string name="exit_hint_gesture">Veeg vanaf de linker- of rechterrand van het scherm naar binnen. Het menu Afsluiten opent; daar kunt u Android Auto afsluiten of pauzeren.</string>
+    <string name="exit_hint_nav_bar">Veeg vanaf de aangegeven rand naar binnen om de navigatieknoppen te tonen en tik op Terug. Het menu Afsluiten opent; daar kunt u Android Auto afsluiten of pauzeren.</string>
+    <string name="exit_hint_key">Druk op de Terug-toets. Het menu Afsluiten opent; daar kunt u Android Auto afsluiten of pauzeren.</string>
+    <string name="exit_hint_ok">Begrepen</string>
     <string name="exit_dialog_stop">Verbinding stoppen</string>
     <string name="exit_dialog_pip">Beeld-in-beeld (PiP)</string>
     <string name="exit_dialog_background">Verplaats naar achtergrond</string>
-    <string name="gesture_hint">Tip: Veeg met 2 vingers vanaf de linkerrand om het afsluitmenu te openen.</string>
     <string name="audio_latency_multiplier">Audiovertraging vermenigvuldiger</string>
     <string name="audio_latency_multiplier_description">Audio-buffergrootte aanpassen (Lager = minder vertraging, Hoger = minder stotteren)</string>
     <string name="audio_queue_capacity">Audio-wachtrijcapaciteit (Backpressure)</string>
@@ -563,7 +568,7 @@
     <string name="apps_drawer_title">Apps</string>
     <string name="apps_no_launchable">Geen apps gevonden</string>
     <string name="battery">Batterij</string>
-    <string name="ui_size">Interfacegrootte</string>
+    <string name="ui_size">Interfacegrootte van Android Auto</string>
     <string name="units">Eenheden</string>
     <string name="units_auto">Automatisch</string>
     <string name="units_metric">Metrisch (km/h, m)</string>
@@ -610,13 +615,20 @@
     <string name="wifi_setup_listen">Luisteren naar de telefoon</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Weergave</string>
+    <string name="screen_settings">Scherminstellingen</string>
+    <string name="screen_settings_description">Donkere modus, schermvergrendeling, Android Auto-grootte en indeling</string>
     <string name="category_connection">Verbinding</string>
+    <string name="connection_settings">Verbindingsinstellingen</string>
+    <string name="connection_settings_description">Verbonden blijven, automatisch starten en verbinden</string>
     <string name="settings_hub_general_desc">Launcher, automatisch starten, taal en voertuiginfo</string>
-    <string name="settings_hub_display_desc">Interfacegrootte, donkere modus, schermindeling, eenheden en klok</string>
+    <string name="settings_hub_display_desc">Thema, interfacegrootte, donkere modus, schermindeling, eenheden en klok</string>
     <string name="settings_hub_audio_desc">Waar het geluid van Android Auto wordt afgespeeld</string>
     <string name="settings_hub_connection_desc">Wifi-instelling — het adres dat Android Auto nodig heeft</string>
     <string name="settings_hub_backup_desc">Instellingen exporteren en importeren</string>
     <string name="settings_hub_advanced_desc">Geavanceerde instellingen, diagnose en resetten</string>
+    <string name="advanced_unlock_steps_left">Nog %1$d stappen tot de geavanceerde instellingen</string>
+    <string name="advanced_unlocked">Geavanceerde instellingen ontgrendeld</string>
+    <string name="advanced_already_unlocked">Geavanceerde instellingen zijn al ontgrendeld</string>
     <string name="settings_hub_info_desc">App-versie</string>
     <string name="settings_session_restart_notice">Android Auto is verbroken zodat dit van kracht wordt. Maak opnieuw verbinding via het startscherm.</string>
     <string name="static_bssid_title">Statische BSSID</string>
@@ -691,4 +703,28 @@
     <string name="drive_reset_max">Maxima resetten</string>
     <string name="drive_set_level">Hier waterpas instellen</string>
     <string name="drive_max_reset_done">Maxima gereset</string>
+    <string name="ui_style_title">Thema</string>
+    <string name="ui_style_material_desc">Tonale kaarten en ronde vormen</string>
+    <string name="ui_style_hairline_desc">Dunne lijnen en lichte cijfers</string>
+    <string name="ui_style_soft_depth_desc">Gelaagde kaarten en krachtige cijfers</string>
+    <string name="ui_style_instrument_desc">Technische meters met monospace-cijfers</string>
+    <string name="ui_style_mode_hint">Donkere of lichte weergave stel je in bij Instellingen donkere modus.</string>
+    <string name="ride_lean_side_left">◀ LINKS</string>
+    <string name="ride_lean_side_right">RECHTS ▶</string>
+    <string name="ride_lean_side_level">RECHT</string>
+    <string name="ride_gforce_dir_acc">ACCEL.</string>
+    <string name="ride_gforce_dir_brake">REMMEN</string>
+    <string name="drive_gforce_total">TOTAAL</string>
+    <string name="update_title">Nieuwe versie beschikbaar</string>
+    <string name="update_message">Er staat een nieuwere versie van CEONIX Headunit op Google Play. Werk nu bij voor de nieuwste verbeteringen en oplossingen.</string>
+    <string name="update_now">Bijwerken</string>
+    <string name="ride_lock">Schermvergrendeling tijdens het rijden</string>
+    <string name="ride_lock_off">Uit</string>
+    <string name="ride_lock_hint">negeert aanrakingen tijdens het rijden, ook regen</string>
+    <string name="ride_lock_seconds">%1$d seconden</string>
+    <string name="ride_lock_value">Vergrendelt na %1$d seconden zonder aanraking, vanaf %2$s</string>
+    <string name="ride_lock_locked">Scherm vergrendeld</string>
+    <string name="ride_lock_hold">Houd vast om te ontgrendelen</string>
+    <string name="glove_mode">Handschoenmodus</string>
+    <string name="glove_mode_description">Grotere knoppen onder aan het Rit-scherm</string>
 </resources>

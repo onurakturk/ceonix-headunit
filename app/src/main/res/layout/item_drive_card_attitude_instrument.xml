@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drive middle-card page (attitude), Instrument style (design handoff). Same ids as item_drive_card_attitude.xml;
+     the gauge view draws the whole page under the title. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.andrerinas.headunitrevived.main.drive.PitchRollGaugeView
+        android:id="@+id/pitch_roll_gauge"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="@dimen/in_card_pad"
+        android:layout_marginTop="@dimen/in_card_pad"
+        android:fontFamily="@font/jbmono_regular"
+        android:letterSpacing="0"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/drive_attitude"
+        android:textColor="@color/in_label"
+        android:textSize="@dimen/in_tech_text" />
+
+    <TextView
+        android:id="@+id/tv_attitude_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:maxWidth="150dp"
+        android:gravity="center_horizontal"
+        android:text="@string/drive_attitude_learning"
+        android:textColor="?attr/cx_on_surface_variant"
+        android:textSize="10sp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:visibility="gone" />
+</FrameLayout>

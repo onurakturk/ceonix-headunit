@@ -12,6 +12,7 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings as SystemSettings
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.contract.LocationUpdateIntent
@@ -37,6 +38,11 @@ class NightModeManager(
     private var isCarSignalObserverRegistered = false
     
     private val handler = Handler(Looper.getMainLooper())
+
+    // Automatic (Sensor): same fixed-threshold decider as the app theme (v1.3.59). The re-check
+    // runnable covers readings that stop changing (an on-change sensor in a steady tunnel).
+    private val lightDecider = AmbientLightDecider()
+    private val lightCheckRunnable = Runnable { evaluateLight() }
 
     // Debouncing
     private var pendingValue: Boolean? = null
@@ -83,6 +89,9 @@ class NightModeManager(
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(LocationUpdateIntent.action)
+            // Automatic (System), v1.3.61: Android's dark theme flipping is a configuration
+            // change, so react to it instead of waiting for the next minute tick.
+            addAction(Intent.ACTION_CONFIGURATION_CHANGED)
         }
         
         ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
@@ -111,6 +120,7 @@ class NightModeManager(
             isCarSignalObserverRegistered = false
         }
         handler.removeCallbacks(debounceRunnable)
+        handler.removeCallbacks(lightCheckRunnable)
     }
 
     fun resendCurrentState() {
@@ -183,22 +193,19 @@ class NightModeManager(
     // Made public so Service can force an update
     fun update(debounce: Boolean = true) {
         var isNight = false
-        val threshold = settings.nightModeThresholdLux
         val thresholdBrightness = settings.nightModeThresholdBrightness
 
         when (settings.nightMode) {
             Settings.NightMode.LIGHT_SENSOR -> {
-                if (currentLux >= 0) {
-                    // Hysteresis Logic
-                    val hyst = 10.0f // 5 Lux buffer
-                    val currentIsNight = lastEmittedValue ?: false
-                    
-                    isNight = if (currentIsNight) {
-                        currentLux < (threshold + hyst)
-                    } else {
-                        currentLux < threshold
-                    }
+                if (lightSensor != null) {
+                    // Decided and sent on its own schedule (hold time), not the 2 s debounce.
+                    // A resend (new connection) clears lastEmittedValue, so the current
+                    // decision goes out again without re-deciding.
+                    evaluateLight()
+                    return
                 }
+                // No light sensor on this device: behave like Sunrise/Sunset.
+                isNight = nightModeCalculator.isSunriseSunsetNight
             }
             Settings.NightMode.SCREEN_BRIGHTNESS -> {
                 currentBrightness = readBrightness()
@@ -253,6 +260,22 @@ class NightModeManager(
                 onUpdate(isNight)
             }
         }
+    }
+
+    private fun evaluateLight() {
+        handler.removeCallbacks(lightCheckRunnable)
+        if (currentLux < 0) return
+        val now = SystemClock.elapsedRealtime()
+        val changed = lightDecider.evaluate(currentLux, now)
+        if (changed != null) {
+            AppLog.i("THEME: Android Auto night mode -> ${if (changed) "night" else "day"} (sensor, lux=$currentLux)")
+        }
+        val decided = changed ?: lightDecider.isNight
+        if (decided != null && lastEmittedValue != decided) {
+            lastEmittedValue = decided
+            onUpdate(decided)
+        }
+        lightDecider.msUntilDecision(now)?.let { handler.postDelayed(lightCheckRunnable, it + 50) }
     }
 
     override fun onSensorChanged(event: SensorEvent) {

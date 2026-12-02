@@ -220,8 +220,9 @@
     <string name="forced_scale_description">Opravuje problémy s měřítkem u některých starších zařízení používajících SurfaceView. Používejte pouze v případě, že obraz vypadá zkresleně nebo posunutě.</string>
 
     <string name="category_audio">Audio</string>
-    <string name="enable_audio_sink">Povolit audio výstup (Sink)</string>
-    <string name="enable_audio_sink_description">Pokud je zakázáno, hlavní jednotka nebude přijímat zvuk. Zvuk se bude přehrávat z telefonu.</string>
+    <string name="audio_output">Výstup zvuku</string>
+    <string name="audio_output_phone">Telefon</string>
+    <string name="audio_output_headunit">Jednotka – zvuk vychází z tohoto zařízení</string>
     <string name="separate_audio_streams">Oddělit zvukové streamy</string>
     <string name="separate_audio_streams_description">Odděluje zvukové kanály pro hudbu, hovory a oznámení místo jednoho multimediálního streamu (nemusí na některých zařízeních fungovat správně).</string>
     <string name="use_aac_audio">Použít AAC audio</string>
@@ -431,10 +432,14 @@
     <string name="connecting_to_nearby">Připojování k %s…</string>
 
     <string name="exit_dialog_title">Ukončit Android Auto</string>
+    <string name="exit_hint_title">Jak opustit Android Auto</string>
+    <string name="exit_hint_gesture">Přejeďte prstem od levého nebo pravého okraje obrazovky. Otevře se nabídka Ukončit, kde můžete Android Auto ukončit nebo pozastavit.</string>
+    <string name="exit_hint_nav_bar">Přejeďte od vyznačeného okraje, aby se zobrazila navigační tlačítka, a klepněte na Zpět. Otevře se nabídka Ukončit, kde můžete Android Auto ukončit nebo pozastavit.</string>
+    <string name="exit_hint_key">Stiskněte tlačítko Zpět. Otevře se nabídka Ukončit, kde můžete Android Auto ukončit nebo pozastavit.</string>
+    <string name="exit_hint_ok">Rozumím</string>
     <string name="exit_dialog_stop">Zastavit připojení</string>
     <string name="exit_dialog_pip">Obraz v obraze (PiP)</string>
     <string name="exit_dialog_background">Přesunout na pozadí</string>
-    <string name="gesture_hint">Tip: Přejetím 2 prsty od levého okraje otevřete nabídku ukončení.</string>
     <string name="audio_latency_multiplier">Násobitel latence zvuku</string>
     <string name="audio_latency_multiplier_description">Úprava velikosti zvukové vyrovnávací paměti (Nižší = menší zpoždění, Vyšší = méně sekání)</string>
     <string name="audio_queue_capacity">Kapacita zvukové fronty (Backpressure)</string>
@@ -563,7 +568,7 @@
     <string name="apps_drawer_title">Aplikace</string>
     <string name="apps_no_launchable">Žádné aplikace</string>
     <string name="battery">Baterie</string>
-    <string name="ui_size">Velikost rozhraní</string>
+    <string name="ui_size">Velikost rozhraní Android Auto</string>
     <string name="units">Jednotky</string>
     <string name="units_auto">Automaticky</string>
     <string name="units_metric">Metrické (km/h, m)</string>
@@ -610,13 +615,20 @@
     <string name="wifi_setup_listen">Naslouchat telefonu</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Zobrazení</string>
+    <string name="screen_settings">Nastavení obrazovky</string>
+    <string name="screen_settings_description">Tmavý režim, zámek obrazovky, velikost Android Auto a rozvržení</string>
     <string name="category_connection">Připojení</string>
+    <string name="connection_settings">Nastavení připojení</string>
+    <string name="connection_settings_description">Trvalé připojení, automatické spuštění a připojení</string>
     <string name="settings_hub_general_desc">Spouštěč, automatické spuštění, jazyk a údaje o vozidle</string>
-    <string name="settings_hub_display_desc">Velikost rozhraní, tmavý režim, rozvržení obrazovky, jednotky a hodiny</string>
+    <string name="settings_hub_display_desc">Motiv, velikost rozhraní, tmavý režim, rozvržení obrazovky, jednotky a hodiny</string>
     <string name="settings_hub_audio_desc">Kde se přehrává zvuk Android Auto</string>
     <string name="settings_hub_connection_desc">Nastavení Wi-Fi — adresa, kterou Android Auto potřebuje</string>
     <string name="settings_hub_backup_desc">Export a import nastavení</string>
     <string name="settings_hub_advanced_desc">Pokročilá nastavení, diagnostika a reset</string>
+    <string name="advanced_unlock_steps_left">Zbývající kroky k odemčení rozšířených nastavení: %1$d</string>
+    <string name="advanced_unlocked">Rozšířená nastavení odemčena</string>
+    <string name="advanced_already_unlocked">Rozšířená nastavení jsou již odemčena</string>
     <string name="settings_hub_info_desc">Verze aplikace</string>
     <string name="settings_session_restart_notice">Android Auto bylo odpojeno, aby se změna projevila. Připoj se znovu z domovské obrazovky.</string>
     <string name="static_bssid_title">Statické BSSID</string>
@@ -691,4 +703,28 @@
     <string name="drive_reset_max">Vynulovat maxima</string>
     <string name="drive_set_level">Nastavit vodorovnou polohu zde</string>
     <string name="drive_max_reset_done">Maxima vynulována</string>
+    <string name="ui_style_title">Motiv</string>
+    <string name="ui_style_material_desc">Tónové karty a zaoblené tvary</string>
+    <string name="ui_style_hairline_desc">Tenké linky a lehké číslice</string>
+    <string name="ui_style_soft_depth_desc">Vrstvené karty a výrazné číslice</string>
+    <string name="ui_style_instrument_desc">Technické ukazatele s neproporcionálními číslicemi</string>
+    <string name="ui_style_mode_hint">Tmavý nebo světlý vzhled se nastavuje v Nastavení tmavého režimu.</string>
+    <string name="ride_lean_side_left">◀ VLEVO</string>
+    <string name="ride_lean_side_right">VPRAVO ▶</string>
+    <string name="ride_lean_side_level">ROVNĚ</string>
+    <string name="ride_gforce_dir_acc">ZRYCHL.</string>
+    <string name="ride_gforce_dir_brake">BRZDA</string>
+    <string name="drive_gforce_total">CELKEM</string>
+    <string name="update_title">Je k dispozici nová verze</string>
+    <string name="update_message">Na Google Play je novější verze aplikace CEONIX Headunit. Aktualizujte a získejte nejnovější vylepšení a opravy.</string>
+    <string name="update_now">Aktualizovat</string>
+    <string name="ride_lock">Zámek obrazovky za jízdy</string>
+    <string name="ride_lock_off">Vypnuto</string>
+    <string name="ride_lock_hint">za jízdy ignoruje dotyky včetně deště</string>
+    <string name="ride_lock_seconds">%1$d sekund</string>
+    <string name="ride_lock_value">Zamkne po %1$d sekundách bez dotyku, od %2$s</string>
+    <string name="ride_lock_locked">Obrazovka zamčena</string>
+    <string name="ride_lock_hold">Podržením odemknete</string>
+    <string name="glove_mode">Režim rukavic</string>
+    <string name="glove_mode_description">Větší tlačítka ve spodní části obrazovky Jízda</string>
 </resources>

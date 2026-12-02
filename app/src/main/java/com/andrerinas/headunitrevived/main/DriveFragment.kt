@@ -1,5 +1,7 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColorList
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -62,6 +64,8 @@ class DriveFragment : Fragment() {
 
     private lateinit var statusBar: StatusBarController
     private lateinit var tvSpeed: TextView
+    /** Shrinks a three-digit speed to fit narrow cards in the styles that do not autosize. */
+    private var speedFit: com.andrerinas.headunitrevived.utils.WidthFit? = null
     private lateinit var tvSpeedUnit: TextView
     /** mph / ft on screen; read on resume. Everything underneath stays km/h and metres. */
     private var imperial = false
@@ -70,6 +74,8 @@ class DriveFragment : Fragment() {
     private lateinit var headingArrow: HeadingArrowView
     private lateinit var quickAndroidAuto: ImageView
     private lateinit var tvDemo: View
+    /** Instrument only: the 0-200 bar under the speed (absent from the other layouts). */
+    private var speedBar: View? = null
     private var shownDemo = false
 
     private lateinit var driveCards: RideCardsController
@@ -95,18 +101,23 @@ class DriveFragment : Fragment() {
         }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
-        inflater.inflate(R.layout.fragment_drive, container, false)
+        inflater.inflate(ThemeStyles.layout(requireContext(), R.layout.fragment_drive,
+            hairline = R.layout.fragment_drive_hairline,
+            softDepth = R.layout.fragment_drive_softdepth,
+            instrument = R.layout.fragment_drive_instrument), container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         statusBar = StatusBarController(view).also { it.attach() }
         tvSpeed = view.findViewById(R.id.tv_speed)
+        speedFit = com.andrerinas.headunitrevived.utils.WidthFit(tvSpeed)
         tvSpeedUnit = view.findViewById(R.id.tv_speed_unit)
         tvHeading = view.findViewById(R.id.tv_heading)
         tvCardinal = view.findViewById(R.id.tv_heading_cardinal)
         headingArrow = view.findViewById(R.id.heading_arrow)
         tvDemo = view.findViewById(R.id.tv_drive_demo)
+        speedBar = view.findViewById(R.id.speed_bar_fill)
         altitude.bind(view.findViewById(R.id.tv_altitude), view.findViewById(R.id.tv_altitude_unit), view.findViewById(R.id.altitude_spark))
 
         val settings = App.provide(requireContext()).settings
@@ -152,17 +163,16 @@ class DriveFragment : Fragment() {
         val alpha: Float
         when {
             commManager.isConnected -> {
-                background = R.color.m3_primary; icon = R.color.m3_on_primary; alpha = 1.0f
+                background = R.attr.cx_primary; icon = R.attr.cx_on_primary; alpha = 1.0f
             }
             connecting -> {
-                background = R.color.m3_surface_container_high; icon = R.color.m3_primary; alpha = 0.6f
+                background = R.attr.cx_surface_container_high; icon = R.attr.cx_primary; alpha = 0.6f
             }
             else -> {
-                background = R.color.m3_surface_container_high; icon = R.color.m3_on_surface; alpha = 1.0f
+                background = R.attr.cx_surface_container_high; icon = R.attr.cx_on_surface; alpha = 1.0f
             }
         }
-        quickAndroidAuto.backgroundTintList = ContextCompat.getColorStateList(ctx, background)
-        ImageViewCompat.setImageTintList(quickAndroidAuto, ContextCompat.getColorStateList(ctx, icon))
+        ChipStyler.paint(quickAndroidAuto, active = commManager.isConnected, glyph = icon, idleBg = background)
         quickAndroidAuto.alpha = alpha
     }
 
@@ -174,6 +184,7 @@ class DriveFragment : Fragment() {
             (activity as? MainActivity)?.checkSetupFlow()
             return
         }
+        if (handOverIfWrongDashboard()) return
         statusBar.start()
         applyUnits()
         DriveEstimator.acquire(OWNER, requireContext())
@@ -228,12 +239,15 @@ class DriveFragment : Fragment() {
         }
         if (s.demo) targetSpeed = s.demoSpeedKmh
 
-        tvSpeed.text = (if (imperial) dispSpeed * KMH_TO_MPH else dispSpeed).roundToInt().coerceAtLeast(0).toString()
+        val shownSpeed = (if (imperial) dispSpeed * KMH_TO_MPH else dispSpeed).coerceAtLeast(0f)
+        tvSpeed.text = shownSpeed.roundToInt().toString()
+        speedFit?.apply()
+        speedBar?.scaleX = (shownSpeed / 200f).coerceIn(0f, 1f)
 
         telemetry.speedKmh = dispSpeed
         telemetry.nowMillis = System.currentTimeMillis()
         driveCards.render(telemetry)
-        altitude.render(dt, dispSpeed, imperial)
+        altitude.render(dt, dispSpeed, imperial, s.demo)
         renderHeading(dt)
     }
 

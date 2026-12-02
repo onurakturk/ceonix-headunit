@@ -5,7 +5,7 @@
         <item>ライト</item>
         <item>ダーク</item>
         <item>時刻指定</item>
-        <item>照度センサー</item>
+        <item>自動（照度センサー）</item>
         <item>画面の明るさ</item>
         <item>車のヘッドライト信号 (ILL+)</item>
     </string-array>
@@ -17,7 +17,7 @@
         <item>極ダーク</item>
         <item>自動（日の出/日の入り）</item>
         <item>時刻指定</item>
-        <item>照度センサー</item>
+        <item>自動（照度センサー）</item>
         <item>画面の明るさ</item>
         <item>車のヘッドライト信号 (ILL+)</item>
     </string-array>

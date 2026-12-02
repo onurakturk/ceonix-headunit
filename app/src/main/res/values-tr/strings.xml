@@ -155,7 +155,7 @@
     <string name="change_language">Dili Değiştir</string>
 
     <string name="category_general">Genel</string>
-    <string name="ui_size">Arayüz boyutu</string>
+    <string name="ui_size">Android Auto Arayüz Boyutu</string>
     <string name="units">Birimler</string>
     <string name="units_auto">Otomatik</string>
     <string name="units_metric">Metrik (km/h, m)</string>
@@ -249,8 +249,9 @@
 
 
     <string name="category_audio">Ses</string>
-    <string name="enable_audio_sink">Dahili Ses Çıkışı</string>
-    <string name="enable_audio_sink_description">Devre dışı bırakılırsa multimedya sistemi ses almaz; ses doğrudan telefondan çalmaya devam eder.</string>
+    <string name="audio_output">Ses çıkışı</string>
+    <string name="audio_output_phone">Telefon</string>
+    <string name="audio_output_headunit">Headunit – Ses bu cihazdan gelir</string>
     <string name="separate_audio_streams">Ayrı Ses Akışları</string>
     <string name="separate_audio_streams_description">Tek bir multimedya akışının yerine müzik, aramalar ve bildirimler için ses kanallarını ayırın (bazı cihazlarda düzgün çalışmayabilir).</string>
     <string name="use_aac_audio">AAC Ses Kullan</string>
@@ -448,10 +449,14 @@
     <string name="connecting_to_nearby">%s cihazına bağlanılıyor…</string>
 
     <string name="exit_dialog_title">Android Auto\'dan Çık</string>
+    <string name="exit_hint_title">Android Auto’dan nasıl çıkılır</string>
+    <string name="exit_hint_gesture">Ekranın sol ya da sağ kenarından içeri doğru kaydırın. Çıkış menüsü açılır; oradan Android Auto’dan çıkabilir ya da duraklatabilirsiniz.</string>
+    <string name="exit_hint_nav_bar">Gezinme tuşlarını göstermek için işaretli kenardan içeri kaydırın, ardından Geri’ye dokunun. Çıkış menüsü açılır; oradan Android Auto’dan çıkabilir ya da duraklatabilirsiniz.</string>
+    <string name="exit_hint_key">Geri tuşuna basın. Çıkış menüsü açılır; oradan Android Auto’dan çıkabilir ya da duraklatabilirsiniz.</string>
+    <string name="exit_hint_ok">Anladım</string>
     <string name="exit_dialog_stop">Bağlantıyı Durdur</string>
     <string name="exit_dialog_pip">Resim içinde Resim (PiP)</string>
     <string name="exit_dialog_background">Arka Plana Al</string>
-    <string name="gesture_hint">İpucu: Çıkış menüsünü açmak için sol kenardan 2 parmağınızla kaydırın.</string>
     <string name="audio_latency_multiplier">Ses Gecikme Çarpanı</string>
     <string name="audio_latency_multiplier_description">Ses tampon boyutunu ayarlar (Düşük = Daha az gecikme, Yüksek = Daha az takılma)</string>
     <string name="audio_queue_capacity">Ses Kuyruğu Kapasitesi (Backpressure)</string>
@@ -614,13 +619,20 @@
     <string name="wifi_setup_listen">Telefonu dinle</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Ekran</string>
+    <string name="screen_settings">Ekran Ayarları</string>
+    <string name="screen_settings_description">Koyu tema, ekran kilidi, Android Auto boyutu ve düzen</string>
     <string name="category_connection">Bağlantı</string>
+    <string name="connection_settings">Bağlantı Ayarları</string>
+    <string name="connection_settings_description">Sürekli bağlı kal, otomatik başlatma ve bağlanma</string>
     <string name="settings_hub_general_desc">Başlatıcı, otomatik başlatma, dil ve araç bilgisi</string>
-    <string name="settings_hub_display_desc">Arayüz boyutu, koyu tema, ekran düzeni, birimler ve saat</string>
+    <string name="settings_hub_display_desc">Tema, arayüz boyutu, koyu tema, ekran düzeni, birimler ve saat</string>
     <string name="settings_hub_audio_desc">Android Auto sesinin nereden çalınacağı</string>
     <string name="settings_hub_connection_desc">Wi-Fi Kurulumu — Android Auto\'nun ihtiyaç duyduğu adres</string>
     <string name="settings_hub_backup_desc">Ayarlarınızı dışa ve içe aktarın</string>
     <string name="settings_hub_advanced_desc">Uzman ayarları, teşhis ve sıfırlama</string>
+    <string name="advanced_unlock_steps_left">Gelişmiş ayarların açılmasına kalan adım: %1$d</string>
+    <string name="advanced_unlocked">Gelişmiş ayarlar açıldı</string>
+    <string name="advanced_already_unlocked">Gelişmiş ayarlar zaten açık</string>
     <string name="settings_hub_info_desc">Uygulama sürümü</string>
     <string name="settings_session_restart_notice">Bu ayarın geçerli olması için Android Auto bağlantısı kesildi. Ana ekrandan yeniden bağlan.</string>
     <string name="static_bssid_title">Statik BSSID</string>
@@ -689,4 +701,28 @@
     <string name="drive_reset_max">Maksimumları sıfırla</string>
     <string name="drive_set_level">Burayı düz kabul et</string>
     <string name="drive_max_reset_done">Maksimumlar sıfırlandı</string>
+    <string name="ui_style_title">Tema</string>
+    <string name="ui_style_material_desc">Tonlu kartlar ve yuvarlak hatlar</string>
+    <string name="ui_style_hairline_desc">İnce çizgiler ve hafif rakamlar</string>
+    <string name="ui_style_soft_depth_desc">Katmanlı kartlar ve güçlü rakamlar</string>
+    <string name="ui_style_instrument_desc">Sabit genişlikli rakamlarla teknik göstergeler</string>
+    <string name="ui_style_mode_hint">Koyu ya da açık görünüm Koyu Mod Ayarları\'ndan seçilir.</string>
+    <string name="ride_lean_side_left">◀ SOL</string>
+    <string name="ride_lean_side_right">SAĞ ▶</string>
+    <string name="ride_lean_side_level">DÜZ</string>
+    <string name="ride_gforce_dir_acc">İVME</string>
+    <string name="ride_gforce_dir_brake">FREN</string>
+    <string name="drive_gforce_total">TOPLAM</string>
+    <string name="update_title">Yeni sürüm mevcut</string>
+    <string name="update_message">Google Play\'de CEONIX Headunit uygulamasının daha yeni bir sürümü var. En son iyileştirmeler ve düzeltmeler için şimdi güncelleyin.</string>
+    <string name="update_now">Güncelle</string>
+    <string name="ride_lock">Hareket halinde ekran kilidi</string>
+    <string name="ride_lock_off">Kapalı</string>
+    <string name="ride_lock_hint">hareket halindeyken dokunuşları ve yağmur damlalarını yok sayar</string>
+    <string name="ride_lock_seconds">%1$d saniye</string>
+    <string name="ride_lock_value">%2$s üzerinde, %1$d saniye dokunulmazsa kilitlenir</string>
+    <string name="ride_lock_locked">Ekran kilitli</string>
+    <string name="ride_lock_hold">Açmak için basılı tutun</string>
+    <string name="glove_mode">Eldiven modu</string>
+    <string name="glove_mode_description">Sürüş ekranının altındaki butonlar büyür</string>
 </resources>

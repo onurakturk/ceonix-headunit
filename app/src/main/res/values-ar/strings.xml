@@ -220,8 +220,9 @@
     <string name="forced_scale_description">يصحح مشاكل القياس على بعض الأجهزة القديمة التي تستخدم SurfaceView. استخدمه فقط إذا كانت الصورة تبدو مشوهة أو مزاحة.</string>
 
     <string name="category_audio">الصوت</string>
-    <string name="enable_audio_sink">مخرج الصوت</string>
-    <string name="enable_audio_sink_description">إذا كان معطلا، لن تستقبل وحدة الرأس الصوت. سيشغل الصوت من الهاتف.</string>
+    <string name="audio_output">مخرج الصوت</string>
+    <string name="audio_output_phone">الهاتف</string>
+    <string name="audio_output_headunit">الوحدة الرئيسية – يصدر الصوت من هذا الجهاز</string>
     <string name="separate_audio_streams">فصل تيارات الصوت</string>
     <string name="separate_audio_streams_description">فصل قنوات الصوت للموسيقى والمكالمات والإشعارات بدلاً من تيار وسائط واحد (قد لا يعمل بشكل صحيح على بعض الأجهزة).</string>
     <string name="use_aac_audio">استخدام ترميز AAC للصوت</string>
@@ -431,10 +432,14 @@
     <string name="connecting_to_nearby">جاري الاتصال بـ %s…</string>
 
     <string name="exit_dialog_title">خروج من Android Auto</string>
+    <string name="exit_hint_title">كيفية الخروج من Android Auto</string>
+    <string name="exit_hint_gesture">اسحب من الحافة اليسرى أو اليمنى للشاشة إلى الداخل. تفتح قائمة الخروج، حيث يمكنك إنهاء Android Auto أو إيقافه مؤقتًا.</string>
+    <string name="exit_hint_nav_bar">اسحب من الحافة المحددة لإظهار أزرار التنقل، ثم اضغط على رجوع. تفتح قائمة الخروج، حيث يمكنك إنهاء Android Auto أو إيقافه مؤقتًا.</string>
+    <string name="exit_hint_key">اضغط على زر الرجوع. تفتح قائمة الخروج، حيث يمكنك إنهاء Android Auto أو إيقافه مؤقتًا.</string>
+    <string name="exit_hint_ok">فهمت</string>
     <string name="exit_dialog_stop">إيقاف الاتصال</string>
     <string name="exit_dialog_pip">صورة داخل صورة (PiP)</string>
     <string name="exit_dialog_background">نقل إلى الخلفية</string>
-    <string name="gesture_hint">نصيحة: اسحب بإصبعين من الحافة اليسرى لفتح قائمة الخروج.</string>
     <string name="audio_latency_multiplier">مضاعف زمن انتقال الصوت</string>
     <string name="audio_latency_multiplier_description">ضبط حجم مخزن الصوت (أقل = تأخير أقل، أعلى = تقطع أقل)</string>
     <string name="audio_queue_capacity">سعة قائمة انتظار الصوت (Backpressure)</string>
@@ -563,7 +568,7 @@
     <string name="apps_drawer_title">التطبيقات</string>
     <string name="apps_no_launchable">لا توجد تطبيقات</string>
     <string name="battery">البطارية</string>
-    <string name="ui_size">حجم الواجهة</string>
+    <string name="ui_size">حجم واجهة Android Auto</string>
     <string name="units">الوحدات</string>
     <string name="units_auto">تلقائي</string>
     <string name="units_metric">متري (km/h, m)</string>
@@ -610,13 +615,20 @@
     <string name="wifi_setup_listen">الاستماع إلى الهاتف</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">العرض</string>
+    <string name="screen_settings">إعدادات الشاشة</string>
+    <string name="screen_settings_description">الوضع الداكن وقفل الشاشة وحجم Android Auto والتخطيط</string>
     <string name="category_connection">الاتصال</string>
+    <string name="connection_settings">إعدادات الاتصال</string>
+    <string name="connection_settings_description">البقاء متصلاً والتشغيل التلقائي والاتصال التلقائي</string>
     <string name="settings_hub_general_desc">المشغّل، البدء التلقائي، اللغة ومعلومات المركبة</string>
-    <string name="settings_hub_display_desc">حجم الواجهة، الوضع الداكن، تخطيط الشاشة، الوحدات والساعة</string>
+    <string name="settings_hub_display_desc">السمة، حجم الواجهة، الوضع الداكن، تخطيط الشاشة، الوحدات والساعة</string>
     <string name="settings_hub_audio_desc">أين يُشغَّل صوت Android Auto</string>
     <string name="settings_hub_connection_desc">إعداد Wi-Fi — العنوان الذي يحتاجه Android Auto</string>
     <string name="settings_hub_backup_desc">تصدير الإعدادات واستيرادها</string>
     <string name="settings_hub_advanced_desc">إعدادات متقدمة وتشخيص وإعادة تعيين</string>
+    <string name="advanced_unlock_steps_left">الخطوات المتبقية لفتح الإعدادات المتقدمة: %1$d</string>
+    <string name="advanced_unlocked">تم فتح الإعدادات المتقدمة</string>
+    <string name="advanced_already_unlocked">الإعدادات المتقدمة مفتوحة بالفعل</string>
     <string name="settings_hub_info_desc">إصدار التطبيق</string>
     <string name="settings_session_restart_notice">تم قطع اتصال Android Auto لتطبيق هذا التغيير. أعد الاتصال من الشاشة الرئيسية.</string>
     <string name="static_bssid_title">BSSID ثابت</string>
@@ -691,4 +703,28 @@
     <string name="drive_reset_max">إعادة ضبط القيم القصوى</string>
     <string name="drive_set_level">اعتبار الوضع الحالي مستوياً</string>
     <string name="drive_max_reset_done">تمت إعادة ضبط القيم القصوى</string>
+    <string name="ui_style_title">السمة</string>
+    <string name="ui_style_material_desc">بطاقات ملونة وأشكال مستديرة</string>
+    <string name="ui_style_hairline_desc">خطوط رفيعة وأرقام خفيفة</string>
+    <string name="ui_style_soft_depth_desc">بطاقات متعددة الطبقات وأرقام عريضة</string>
+    <string name="ui_style_instrument_desc">مقاييس تقنية بأرقام ثابتة العرض</string>
+    <string name="ui_style_mode_hint">يُضبط المظهر الداكن أو الفاتح في إعدادات الوضع الداكن.</string>
+    <string name="ride_lean_side_left">◀ يسار</string>
+    <string name="ride_lean_side_right">يمين ▶</string>
+    <string name="ride_lean_side_level">مستوٍ</string>
+    <string name="ride_gforce_dir_acc">تسارع</string>
+    <string name="ride_gforce_dir_brake">كبح</string>
+    <string name="drive_gforce_total">الإجمالي</string>
+    <string name="update_title">يتوفر إصدار جديد</string>
+    <string name="update_message">يتوفر إصدار أحدث من CEONIX Headunit على Google Play. حدّث الآن للحصول على أحدث التحسينات والإصلاحات.</string>
+    <string name="update_now">تحديث</string>
+    <string name="ride_lock">قفل الشاشة أثناء الحركة</string>
+    <string name="ride_lock_off">إيقاف</string>
+    <string name="ride_lock_hint">يتجاهل اللمسات أثناء الحركة، بما فيها قطرات المطر</string>
+    <string name="ride_lock_seconds">%1$d ثانية</string>
+    <string name="ride_lock_value">يُقفل بعد %1$d ثانية دون لمس، بدءًا من %2$s</string>
+    <string name="ride_lock_locked">الشاشة مقفلة</string>
+    <string name="ride_lock_hold">اضغط مطولًا لفتح القفل</string>
+    <string name="glove_mode">وضع القفازات</string>
+    <string name="glove_mode_description">أزرار أكبر أسفل شاشة القيادة</string>
 </resources>

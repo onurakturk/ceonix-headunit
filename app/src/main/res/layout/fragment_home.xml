@@ -6,7 +6,7 @@
     android:id="@+id/main_buttons_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/m3_bg">
+    android:background="?attr/cx_bg">
 
     <!-- Decorative radial glow -->
     <View
@@ -22,30 +22,30 @@
     <LinearLayout
         android:id="@+id/status_bar"
         android:layout_width="0dp"
-        android:layout_height="72dp"
+        android:layout_height="@dimen/bar_status_h"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="28dp"
-        android:paddingEnd="28dp"
+        android:paddingStart="@dimen/bar_status_pad"
+        android:paddingEnd="@dimen/bar_status_pad"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
             android:id="@+id/status_logo"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="@dimen/bar_logo"
+            android:layout_height="@dimen/bar_logo"
             android:src="@drawable/ic_ceonix_mark_mono"
             android:contentDescription="@string/app_name"
-            app:tint="@color/m3_primary" />
+            app:tint="?attr/cx_primary" />
 
         <TextView
             android:id="@+id/tv_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:textColor="@color/m3_on_surface"
-            android:textSize="30sp"
+            android:layout_marginStart="@dimen/bar_clock_gap"
+            android:textColor="?attr/cx_on_surface"
+            android:textSize="@dimen/bar_clock_text"
             android:fontFamily="sans-serif-medium"
             tools:text="12:45" />
 
@@ -56,9 +56,9 @@
 
         <ImageView
             android:id="@+id/gps_indicator"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:padding="12dp"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:padding="@dimen/bar_chip_pad"
             android:scaleType="fitCenter"
             android:background="@drawable/bg_m3_chip"
             android:clickable="true"
@@ -69,10 +69,10 @@
 
         <ImageView
             android:id="@+id/bt_indicator"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_marginStart="14dp"
-            android:padding="12dp"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
             android:scaleType="fitCenter"
             android:background="@drawable/bg_m3_chip"
             android:clickable="true"
@@ -81,10 +81,10 @@
 
         <ImageView
             android:id="@+id/theme_toggle"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_marginStart="14dp"
-            android:padding="12dp"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
             android:scaleType="fitCenter"
             android:background="@drawable/bg_m3_chip"
             android:clickable="true"
@@ -94,36 +94,34 @@
 
         <View
             android:layout_width="1dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="22dp"
-            android:layout_marginEnd="8dp"
+            android:layout_height="@dimen/bar_divider_h"
+            android:layout_marginStart="@dimen/bar_divider_start"
+            android:layout_marginEnd="@dimen/bar_divider_end"
             android:alpha="0.4"
-            android:background="@color/m3_outline" />
+            android:background="?attr/cx_outline" />
 
         <LinearLayout
             android:id="@+id/battery_pill"
-            android:layout_width="wrap_content"
-            android:layout_height="56dp"
-            android:layout_marginStart="14dp"
+            android:layout_width="@dimen/bar_battery_pill_w"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
             android:orientation="horizontal"
             android:gravity="center"
-            android:paddingStart="16dp"
-            android:paddingEnd="18dp"
             android:background="@drawable/bg_m3_pill">
 
             <com.andrerinas.headunitrevived.main.BatteryView
                 android:id="@+id/battery_view"
-                android:layout_width="20dp"
-                android:layout_height="34dp"
+                android:layout_width="@dimen/bar_battery_w_icon"
+                android:layout_height="@dimen/bar_battery_h"
                 android:contentDescription="@string/battery" />
 
             <TextView
                 android:id="@+id/tv_battery"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:textColor="@color/m3_on_surface_variant"
-                android:textSize="18sp"
+                android:layout_marginStart="@dimen/bar_battery_gap"
+                android:textColor="?attr/cx_on_surface_variant"
+                android:textSize="@dimen/bar_battery_text"
                 android:fontFamily="sans-serif-medium"
                 tools:text="82%" />
 
@@ -140,7 +138,7 @@
         android:layout_marginEnd="8dp"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/m3_primary_cont"
+        app:cardBackgroundColor="?attr/cx_primary_cont"
         app:cardCornerRadius="36dp"
         app:cardElevation="0dp"
         app:strokeWidth="0dp"
@@ -150,7 +148,7 @@
         app:layout_constraintHorizontal_chainStyle="spread"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/status_bar"
-        app:layout_constraintVertical_bias="0.42"
+        app:layout_constraintVertical_bias="0.38"
         app:layout_constraintWidth_max="210dp">
 
         <LinearLayout
@@ -164,7 +162,7 @@
                 android:layout_height="56dp"
                 android:contentDescription="@string/android_auto"
                 android:src="@drawable/ic_m3_self"
-                app:tint="@color/m3_on_primary_cont" />
+                app:tint="?attr/cx_on_primary_cont" />
 
             <TextView
                 android:id="@+id/self_mode_label"
@@ -172,7 +170,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="@string/android_auto"
-                android:textColor="@color/m3_on_primary_cont"
+                android:textColor="?attr/cx_on_primary_cont"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -188,7 +186,7 @@
         android:layout_marginEnd="8dp"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/m3_ride_cont"
+        app:cardBackgroundColor="?attr/cx_ride_cont"
         app:cardCornerRadius="36dp"
         app:cardElevation="0dp"
         app:strokeWidth="0dp"
@@ -211,7 +209,7 @@
                 android:layout_height="56dp"
                 android:contentDescription="@string/ride"
                 android:src="@drawable/ic_m3_motorcycle"
-                app:tint="@color/m3_on_ride_cont" />
+                app:tint="?attr/cx_on_ride_cont" />
 
             <TextView
                 android:id="@+id/ride_label"
@@ -219,7 +217,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="@string/ride"
-                android:textColor="@color/m3_on_ride_cont"
+                android:textColor="?attr/cx_on_ride_cont"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -235,7 +233,7 @@
         android:layout_marginEnd="8dp"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/m3_apps_cont"
+        app:cardBackgroundColor="?attr/cx_apps_cont"
         app:cardCornerRadius="36dp"
         app:cardElevation="0dp"
         app:strokeWidth="0dp"
@@ -257,14 +255,14 @@
                 android:layout_height="56dp"
                 android:contentDescription="@string/apps"
                 android:src="@drawable/ic_m3_apps"
-                app:tint="@color/m3_on_apps_cont" />
+                app:tint="?attr/cx_on_apps_cont" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="@string/apps"
-                android:textColor="@color/m3_on_apps_cont"
+                android:textColor="?attr/cx_on_apps_cont"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -280,7 +278,7 @@
         android:layout_marginEnd="24dp"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/m3_neutral_cont"
+        app:cardBackgroundColor="?attr/cx_neutral_cont"
         app:cardCornerRadius="36dp"
         app:cardElevation="0dp"
         app:strokeWidth="0dp"
@@ -302,14 +300,14 @@
                 android:layout_height="56dp"
                 android:contentDescription="@string/settings"
                 android:src="@drawable/ic_settings_white"
-                app:tint="@color/m3_on_neutral_cont" />
+                app:tint="?attr/cx_on_neutral_cont" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="@string/settings"
-                android:textColor="@color/m3_on_neutral_cont"
+                android:textColor="?attr/cx_on_neutral_cont"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -326,13 +324,13 @@
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="20dp"
         android:text="@string/exit"
-        android:textColor="@color/m3_on_surface"
+        android:textColor="?attr/cx_on_surface"
         android:textSize="18sp"
-        app:backgroundTint="@color/m3_surface_container_high"
+        app:backgroundTint="?attr/cx_surface_container_high"
         app:cornerRadius="28dp"
         app:icon="@drawable/ic_m3_logout"
         app:iconGravity="textStart"
-        app:iconTint="@color/m3_on_surface"
+        app:iconTint="?attr/cx_on_surface"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

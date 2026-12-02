@@ -46,4 +46,11 @@ abstract class RideCard(val id: String, @LayoutRes val layoutRes: Int) {
     open fun onPageActive(context: Context) {}
 
     open fun onPageInactive() {}
+
+    /**
+     * The layout to inflate under the active interface style. Defaults to [layoutRes]; a card with
+     * style-specific layouts (same view ids) overrides this.
+     */
+    @LayoutRes
+    open fun layoutFor(context: Context): Int = layoutRes
 }

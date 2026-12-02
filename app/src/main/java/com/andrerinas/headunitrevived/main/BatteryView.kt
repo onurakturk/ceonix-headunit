@@ -1,5 +1,8 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -38,6 +41,48 @@ class BatteryView @JvmOverloads constructor(
     private val cap = RectF()
     private val fill = RectF()
 
+    /** Material keeps the vertical glyph; the handoff styles draw their own (see below). */
+    private val gaugeStyle: Settings.UiStyle = ThemeStyles.gaugeStyle(context)
+
+    /**
+     * Hairline / Soft Depth: the handoff's horizontal battery (viewBox 24 x 24) - outline, terminal
+     * and a fill that tracks the level. Gold, red when low.
+     */
+    private fun drawHorizontal(canvas: Canvas) {
+        val color = context.themeColor(if (isLow()) R.attr.cx_error else R.attr.cx_gold_stroke)
+        outlinePaint.color = color; fillPaint.color = color
+        val s = min(width, height) / 24f
+        canvas.save()
+        canvas.translate((width - 24f * s) / 2f, (height - 24f * s) / 2f)
+        canvas.scale(s, s)
+        outlinePaint.strokeWidth = if (gaugeStyle == Settings.UiStyle.SOFT_DEPTH) 2f else 1.5f
+        outlinePaint.strokeCap = android.graphics.Paint.Cap.ROUND
+        body.set(2.5f, 7f, 19.5f, 17f)
+        canvas.drawRoundRect(body, 2.5f, 2.5f, outlinePaint)
+        canvas.drawLine(21.5f, 10.5f, 21.5f, 13.5f, outlinePaint)
+        fill.set(4.5f, 9f, 4.5f + 13f * (level / 100f).coerceAtLeast(0.06f), 15f)
+        canvas.drawRoundRect(fill, 1f, 1f, fillPaint)
+        canvas.restore()
+    }
+
+    /** Instrument: five segment bars, one per 20%. */
+    private fun drawSegments(canvas: Canvas) {
+        val on = context.themeColor(if (isLow()) R.attr.cx_error else R.attr.cx_gold_fill)
+        val off = androidx.core.content.ContextCompat.getColor(context, R.color.in_segment_off)
+        val lit = ((level + 19) / 20).coerceIn(0, 5)
+        val gap = width * 0.09f
+        val bw = (width - gap * 4f) / 5f
+        // The box is the same in every style; the bars are 31 x 15 in the middle of it.
+        val bh = width * 15f / 31f
+        val top = (height - bh) / 2f
+        val r = bw * 0.33f
+        for (i in 0 until 5) {
+            fillPaint.color = if (i < lit) on else off
+            fill.set(i * (bw + gap), top, i * (bw + gap) + bw, top + bh)
+            canvas.drawRoundRect(fill, r, r, fillPaint)
+        }
+    }
+
     fun setLevel(percent: Int) {
         val clamped = percent.coerceIn(0, 100)
         if (clamped != level) {
@@ -51,10 +96,13 @@ class BatteryView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+        when (gaugeStyle) {
+            Settings.UiStyle.MATERIAL -> Unit
+            Settings.UiStyle.INSTRUMENT -> { drawSegments(canvas); return }
+            else -> { drawHorizontal(canvas); return }
+        }
 
-        val color = ContextCompat.getColor(
-            context,
-            if (isLow()) R.color.m3_error else R.color.m3_primary
+        val color = context.themeColor(if (isLow()) R.attr.cx_error else R.attr.cx_primary
         )
         outlinePaint.color = color
         fillPaint.color = color

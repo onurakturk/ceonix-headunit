@@ -5,7 +5,7 @@
         <item>Deschis</item>
         <item>Întunecat</item>
         <item>Ora manuală</item>
-        <item>Senzor de lumină</item>
+        <item>Auto (Senzor de lumină)</item>
         <item>Luminozitate ecran</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Întunecat extrem</item>
         <item>Auto (Răsărit/Apus)</item>
         <item>Ora manuală</item>
-        <item>Senzor de lumină</item>
+        <item>Auto (Senzor de lumină)</item>
         <item>Luminozitatea ecranului</item>
     </string-array>
 

@@ -32,7 +32,7 @@
             android:layout_height="56dp"
             android:background="@drawable/bg_setting_tile_icon"
             android:padding="14dp"
-            android:tint="@color/m3_on_primary_cont"
+            android:tint="?attr/cx_on_primary_cont"
             android:contentDescription="@null"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"

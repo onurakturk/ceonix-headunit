@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instrument sizes, SHORT screens (Mi A3). values-h350dp holds the full sizes. -->
+<resources>
+    <dimen name="in_home_icon">32dp</dimen>
+    <dimen name="in_home_label">17sp</dimen>
+    <dimen name="in_speed_text">72sp</dimen>
+    <dimen name="in_tech_text">9sp</dimen>
+    <dimen name="in_lean_text">42sp</dimen>
+    <dimen name="in_max_text">16sp</dimen>
+    <dimen name="in_value_text">32sp</dimen>
+    <dimen name="in_alt_text">34sp</dimen>
+    <dimen name="in_sunset_text">26sp</dimen>
+    <dimen name="in_small_text">11sp</dimen>
+    <dimen name="in_row_text">15sp</dimen>
+    <dimen name="in_card_pad">14dp</dimen>
+</resources>

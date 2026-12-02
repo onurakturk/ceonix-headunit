@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ALTITUDE + SUNSET page, Instrument style (design handoff 1c / 2c). Same ids as
+    item_ride_card_sunset.xml. The altitude trace draws as 12 bars (AltitudeSparkView, Instrument).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/in_card_pad">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/jbmono_regular"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/ride_altitude"
+        android:textColor="@color/in_label"
+        android:textSize="@dimen/in_tech_text" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:gravity="bottom">
+
+        <TextView
+            android:id="@+id/tv_altitude"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/jbmono_medium"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.04"
+            android:textColor="@color/in_text"
+            android:textSize="@dimen/in_alt_text"
+            tools:text="842" />
+
+        <TextView
+            android:id="@+id/tv_altitude_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginBottom="3dp"
+            android:fontFamily="@font/jbmono_regular"
+            android:includeFontPadding="false"
+            android:text="@string/ride_altitude_unit"
+            android:textColor="?attr/cx_primary"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <com.andrerinas.headunitrevived.main.ride.AltitudeSparkView
+        android:id="@+id/altitude_spark"
+        android:layout_width="match_parent"
+        android:layout_height="26dp"
+        android:layout_marginTop="4dp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="6dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/in_card_border" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/jbmono_regular"
+        android:maxLines="1"
+        android:text="@string/sunset"
+        android:textColor="?attr/cx_sunset"
+        android:textSize="@dimen/in_tech_text" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false">
+
+        <TextView
+            android:id="@+id/tv_sunset_time"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/jbmono_medium"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:letterSpacing="-0.04"
+            android:textColor="@color/in_text"
+            android:textSize="@dimen/in_sunset_text"
+            tools:text="19:42" />
+
+        <ImageView
+            android:id="@+id/iv_headlight"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="6dp"
+            android:src="@drawable/ic_m3_headlight"
+            android:contentDescription="@string/sunset_headlights"
+            android:visibility="gone"
+            app:tint="?attr/cx_headlight"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/iv_sunset"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_in_sunset"
+            android:contentDescription="@string/sunset"
+            app:tint="?attr/cx_sunset" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_sunset_sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/barlow_medium"
+        android:maxLines="1"
+        android:textColor="@color/in_text2"
+        android:textSize="@dimen/in_small_text"
+        tools:text="3h 22m left" />
+</LinearLayout>

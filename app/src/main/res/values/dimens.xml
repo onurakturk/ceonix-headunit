@@ -13,6 +13,8 @@
         values-h350dp/ carries the full-size set for taller ones (Mi9T, Nexus 7).
     -->
     <dimen name="exit_action_icon">80dp</dimen>
+    <!-- "How to leave Android Auto" card picture (ExitHint, v1.3.62). -->
+    <dimen name="exit_hint_picture_height">80dp</dimen>
     <dimen name="exit_action_icon_padding">22dp</dimen>
     <dimen name="exit_action_label">15sp</dimen>
     <dimen name="exit_action_label_margin">8dp</dimen>

@@ -5,7 +5,7 @@
         <item>Sáng</item>
         <item>Tối</item>
         <item>Theo giờ thủ công</item>
-        <item>Cảm biến ánh sáng</item>
+        <item>Tự động (Cảm biến ánh sáng)</item>
         <item>Độ sáng màn hình</item>
         <item>Tín hiệu đèn xe (ILL+)</item>
     </string-array>
@@ -17,7 +17,7 @@
         <item>Siêu tối</item>
         <item>Tự động (Mặt trời mọc/lặn)</item>
         <item>Theo giờ thủ công</item>
-        <item>Cảm biến ánh sáng</item>
+        <item>Tự động (Cảm biến ánh sáng)</item>
         <item>Độ sáng màn hình</item>
         <item>Tín hiệu đèn xe (ILL+)</item>
     </string-array>

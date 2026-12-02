@@ -20,6 +20,12 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
  */
 class PitchRollCard : RideCard(ID, R.layout.item_drive_card_attitude) {
 
+    override fun layoutFor(context: android.content.Context): Int = com.andrerinas.headunitrevived.utils.ThemeStyles.layout(
+        context, layoutRes,
+        hairline = R.layout.item_drive_card_attitude_hairline,
+        softDepth = R.layout.item_drive_card_attitude_softdepth,
+        instrument = R.layout.item_drive_card_attitude_instrument)
+
     private var gauge: PitchRollGaugeView? = null
     private var tvHint: View? = null
 

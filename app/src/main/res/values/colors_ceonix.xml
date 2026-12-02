@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Interface style palettes - LIGHT values. Dark values live in values-night/colors_ceonix.xml.
+    Source: design-assets/Ceonix Modern Tema Tasarımları/design_handoff_ceonix_themes/tokens.json.
+    Light-mode rules from the handoff: fills keep #F4C21B with dark icons, gold TEXT is #9A7400,
+    gold LINES / arcs / sparklines are #E0AA00, main text is #16171A.
+-->
+<resources>
+    <!-- Shared across the three new styles -->
+    <color name="tm_gold">#F4C21B</color>
+    <color name="tm_on_gold">#111111</color>
+    <color name="tm_gold_text">#9A7400</color>
+    <color name="tm_gold_stroke">#E0AA00</color>
+    <color name="tm_brake">#D0622F</color>
+    <color name="tm_ride">#3466C8</color>
+    <color name="tm_apps">#16905F</color>
+    <color name="tm_error">#BA1A1A</color>
+    <color name="tm_warn">#BA1A1A</color>
+    <color name="tm_headlight">#2E9E4B</color>
+    <!-- On the gold TEXT colour used as a fill by shared code (Drive AA button etc.). -->
+    <color name="tm_on_gold_text">#FFFFFF</color>
+    <color name="tm_gold_tint">#FFF4C7</color>
+
+    <!-- Hairline -->
+    <color name="hl_bg">#F3F3F0</color>
+    <color name="hl_card">#FFFFFF</color>
+    <color name="hl_card_border">#E3E3DF</color>
+    <color name="hl_button_border">#D9D9D5</color>
+    <color name="hl_track">#E7E7E3</color>
+    <color name="hl_tick">#C3C4C0</color>
+    <color name="hl_text">#16171A</color>
+    <color name="hl_text2">#62636A</color>
+    <color name="hl_text3">#7B7C83</color>
+    <color name="hl_icon">#45474E</color>
+
+    <!-- Soft Depth -->
+    <color name="sd_bg">#F1F1EE</color>
+    <color name="sd_bg_glow">#FBF1CF</color>
+    <color name="sd_card_top">#FFFFFF</color>
+    <color name="sd_card_bottom">#F8F8F6</color>
+    <color name="sd_card">#FCFCFA</color>
+    <color name="sd_card_highlight">#00FFFFFF</color>
+    <color name="sd_button">#FFFFFF</color>
+    <color name="sd_inner">#F1F1EE</color>
+    <color name="sd_track">#ECECE8</color>
+    <color name="sd_tick">#C8C9C5</color>
+    <color name="sd_divider">#DADAD6</color>
+    <color name="sd_text">#16171A</color>
+    <color name="sd_text2">#62636A</color>
+    <color name="sd_icon">#3A3C42</color>
+    <color name="sd_gold_glow">#33F4C21B</color>
+    <color name="sd_gold_area">#1FE0AA00</color>
+    <color name="sd_sunset_circle">#24D0622F</color>
+    <color name="sd_aa_top">#FFF4C7</color>
+    <color name="sd_aa_bottom">#FAE8A2</color>
+    <color name="sd_aa_icon">#9A7400</color>
+    <color name="sd_aa_circle">#249A7400</color>
+    <color name="sd_aa_label">#5E4600</color>
+    <color name="sd_ride_top">#E6EEFC</color>
+    <color name="sd_ride_bottom">#D3E0F8</color>
+    <color name="sd_ride_icon">#2C5BB8</color>
+    <color name="sd_ride_circle">#242C5BB8</color>
+    <color name="sd_ride_label">#1D3C78</color>
+    <color name="sd_apps_top">#E0F6EC</color>
+    <color name="sd_apps_bottom">#C8ECDB</color>
+    <color name="sd_apps_icon">#178A5C</color>
+    <color name="sd_apps_circle">#24178A5C</color>
+    <color name="sd_apps_label">#0D5A3D</color>
+    <color name="sd_set_top">#F4F4F2</color>
+    <color name="sd_set_bottom">#E4E4E1</color>
+    <color name="sd_set_icon">#3A3C42</color>
+    <color name="sd_set_circle">#0D000000</color>
+    <color name="sd_set_label">#2A2B30</color>
+
+    <!-- Instrument -->
+    <color name="in_bg">#F2F2EF</color>
+    <color name="in_card">#FFFFFF</color>
+    <color name="in_card_border">#E2E2DE</color>
+    <color name="in_button_border">#D8D8D4</color>
+    <color name="in_segment_off">#D5D6D2</color>
+    <color name="in_alt_bar_off">#E3E3E0</color>
+    <color name="in_speed_track">#ECECE8</color>
+    <color name="in_g_segment_off">#E6E6E2</color>
+    <color name="in_tick_major">#B8B9B5</color>
+    <color name="in_tick_center">#6B6D74</color>
+    <color name="in_text">#16171A</color>
+    <color name="in_label">#7E8087</color>
+    <color name="in_text2">#64666D</color>
+    <color name="in_icon">#45474E</color>
+    <!-- Drive car figures (Pitch & Roll), Soft Depth / Instrument extras. LIGHT. -->
+    <color name="sd_car_window">#F4F4F2</color>
+    <color name="sd_car_wheel">#55575D</color>
+    <color name="sd_car_ring">#FBFBFA</color>
+    <color name="in_car_window">#E3E3E0</color>
+    <color name="sd_compass_disc">#1AE0AA00</color>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    CEONIX interface style ("theme engine") attributes.
+
+    The app has two independent axes:
+      - the colour MODE (dark / light / auto) - Settings.appTheme, AppThemeManager, values-night;
+      - the interface STYLE (Material / Hairline / Soft Depth / Instrument) - Settings.uiStyle,
+        one ThemeOverlay.Ceonix.* per style (styles_ceonix.xml), applied on top of AppTheme.
+
+    The cx_* role attributes mirror the m3_* colour tokens one to one (cx_bg = m3_bg, ...), so every
+    shared layout and view reads its colour through the active style. ThemeOverlay.Ceonix.Material
+    maps each one back to its m3_* token, which keeps the Material look byte-for-byte the same.
+
+    Style-specific layouts (fragment_home_hairline.xml, ...) may reference their own @color/hl_*
+    resources directly - they are only ever inflated under their own style.
+
+    The gold group (cx_primary, cx_gold_*) is kept together on purpose: a future accent palette is a
+    second overlay that overrides just those attributes.
+-->
+<resources>
+    <!-- Surfaces and text -->
+    <attr name="cx_bg" format="color|reference" />
+    <attr name="cx_surface_container" format="color|reference" />
+    <attr name="cx_surface_container_high" format="color|reference" />
+    <attr name="cx_on_surface" format="color|reference" />
+    <attr name="cx_on_surface_variant" format="color|reference" />
+    <attr name="cx_outline" format="color|reference" />
+    <attr name="cx_glow" format="color|reference" />
+    <attr name="cx_setting_bg" format="color|reference" />
+
+    <!-- Gold (accent) group -->
+    <attr name="cx_primary" format="color|reference" />
+    <attr name="cx_on_primary" format="color|reference" />
+    <attr name="cx_gold_fill" format="color|reference" />
+    <attr name="cx_on_gold" format="color|reference" />
+    <attr name="cx_gold_stroke" format="color|reference" />
+
+    <!-- Container pairs (home cards, tonal chips) -->
+    <attr name="cx_primary_cont" format="color|reference" />
+    <attr name="cx_on_primary_cont" format="color|reference" />
+    <attr name="cx_secondary_cont" format="color|reference" />
+    <attr name="cx_on_secondary_cont" format="color|reference" />
+    <attr name="cx_ride_cont" format="color|reference" />
+    <attr name="cx_on_ride_cont" format="color|reference" />
+    <attr name="cx_tertiary_cont" format="color|reference" />
+    <attr name="cx_on_tertiary_cont" format="color|reference" />
+    <attr name="cx_neutral_cont" format="color|reference" />
+    <attr name="cx_on_neutral_cont" format="color|reference" />
+    <attr name="cx_apps_cont" format="color|reference" />
+    <attr name="cx_on_apps_cont" format="color|reference" />
+
+    <!-- Semantic -->
+    <attr name="cx_error" format="color|reference" />
+    <attr name="cx_warn" format="color|reference" />
+    <attr name="cx_sunset" format="color|reference" />
+    <attr name="cx_headlight" format="color|reference" />
+    <attr name="cx_brake" format="color|reference" />
+
+    <!-- Which drawing each shared gauge view uses. Read once when the view is created. -->
+    <attr name="cx_gauge_style" format="enum">
+        <enum name="material" value="0" />
+        <enum name="hairline" value="1" />
+        <enum name="softdepth" value="2" />
+        <enum name="instrument" value="3" />
+    </attr>
+</resources>

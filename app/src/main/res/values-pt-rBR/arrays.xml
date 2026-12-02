@@ -5,7 +5,7 @@
         <item>Claro</item>
         <item>Escuro</item>
         <item>Hora manual</item>
-        <item>Sensor de luz</item>
+        <item>Auto (Sensor de luz)</item>
         <item>Brilho da tela</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Escuro extremo</item>
         <item>Auto (Nascer/Pôr do sol)</item>
         <item>Hora manual</item>
-        <item>Sensor de luz</item>
+        <item>Auto (Sensor de luz)</item>
         <item>Brilho da tela</item>
     </string-array>
 

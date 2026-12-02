@@ -219,8 +219,9 @@
     <string name="forced_scale_description">修正某些使用 SurfaceView 的舊裝置上的縮放問題。僅在影像看起來扭曲 or 位移時使用。</string>
 
     <string name="category_audio">音訊</string>
-    <string name="enable_audio_sink">啟用音訊接收器</string>
-    <string name="enable_audio_sink_description">如果已停用，主機將不會作為音訊接收器。 音訊將從手機播放。</string>
+    <string name="audio_output">音訊輸出</string>
+    <string name="audio_output_phone">手機</string>
+    <string name="audio_output_headunit">車機 – 聲音由此裝置播放</string>
     <string name="separate_audio_streams">分離音訊串流</string>
     <string name="separate_audio_streams_description">為音樂、通話和通知分離音訊頻道，而不是單一的多媒體串流（可能在某些設備上無法正常運作）。</string>
     <string name="use_aac_audio">使用 AAC 音訊</string>
@@ -431,10 +432,14 @@
     <string name="connecting_to_nearby">正在連線至 %s…</string>
 
     <string name="exit_dialog_title">退出 Android Auto</string>
+    <string name="exit_hint_title">如何離開 Android Auto</string>
+    <string name="exit_hint_gesture">從螢幕左側或右側邊緣向內滑動，即會開啟「離開」選單，可在其中結束或暫停 Android Auto。</string>
+    <string name="exit_hint_nav_bar">從標示的邊緣向內滑動以顯示導覽按鈕，然後輕觸「返回」，即會開啟「離開」選單，可在其中結束或暫停 Android Auto。</string>
+    <string name="exit_hint_key">按下「返回」鍵，即會開啟「離開」選單，可在其中結束或暫停 Android Auto。</string>
+    <string name="exit_hint_ok">知道了</string>
     <string name="exit_dialog_stop">停止連線</string>
     <string name="exit_dialog_pip">畫中畫 (PiP)</string>
     <string name="exit_dialog_background">移至背景</string>
-    <string name="gesture_hint">提示：用兩根手指從左側邊緣滑動即可開啟退出功能表。</string>
     <string name="audio_latency_multiplier">音訊延遲倍增器</string>
     <string name="audio_latency_multiplier_description">調整音訊緩衝區大小 (低 = 低延遲, 高 = 低斷斷續續)</string>
     <string name="audio_queue_capacity">音訊佇列容量 (Backpressure)</string>
@@ -563,7 +568,7 @@
     <string name="apps_drawer_title">應用程式</string>
     <string name="apps_no_launchable">找不到應用程式</string>
     <string name="battery">電池</string>
-    <string name="ui_size">介面大小</string>
+    <string name="ui_size">Android Auto 介面大小</string>
     <string name="units">單位</string>
     <string name="units_auto">自動</string>
     <string name="units_metric">公制 (km/h, m)</string>
@@ -610,13 +615,20 @@
     <string name="wifi_setup_listen">等待手機</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">顯示</string>
+    <string name="screen_settings">螢幕設定</string>
+    <string name="screen_settings_description">深色模式、螢幕鎖定、Android Auto 大小與版面</string>
     <string name="category_connection">連線</string>
+    <string name="connection_settings">連線設定</string>
+    <string name="connection_settings_description">保持連線、自動啟動與自動連接</string>
     <string name="settings_hub_general_desc">啟動器、自動啟動、語言與車輛資訊</string>
-    <string name="settings_hub_display_desc">介面大小、深色模式、畫面配置、單位與時鐘</string>
+    <string name="settings_hub_display_desc">主題、介面大小、深色模式、畫面配置、單位與時鐘</string>
     <string name="settings_hub_audio_desc">Android Auto 音訊的播放位置</string>
     <string name="settings_hub_connection_desc">Wi-Fi 設定 — Android Auto 所需的位址</string>
     <string name="settings_hub_backup_desc">匯出與匯入設定</string>
     <string name="settings_hub_advanced_desc">進階設定、診斷與重設</string>
+    <string name="advanced_unlock_steps_left">還差 %1$d 步即可解鎖進階設定</string>
+    <string name="advanced_unlocked">已解鎖進階設定</string>
+    <string name="advanced_already_unlocked">進階設定已解鎖</string>
     <string name="settings_hub_info_desc">應用程式版本</string>
     <string name="settings_session_restart_notice">已中斷 Android Auto 連線以套用此設定。請從主畫面重新連線。</string>
     <string name="static_bssid_title">靜態 BSSID</string>
@@ -691,4 +703,28 @@
     <string name="drive_reset_max">重設最大值</string>
     <string name="drive_set_level">在此設定水平</string>
     <string name="drive_max_reset_done">已重設最大值</string>
+    <string name="ui_style_title">主題</string>
+    <string name="ui_style_material_desc">色調卡片與圓角造型</string>
+    <string name="ui_style_hairline_desc">細線與輕盈數字</string>
+    <string name="ui_style_soft_depth_desc">層次卡片與粗體數字</string>
+    <string name="ui_style_instrument_desc">等寬數字的儀表風格</string>
+    <string name="ui_style_mode_hint">深色或淺色外觀請在「深色模式設定」中選擇。</string>
+    <string name="ride_lean_side_left">◀ 左</string>
+    <string name="ride_lean_side_right">右 ▶</string>
+    <string name="ride_lean_side_level">水平</string>
+    <string name="ride_gforce_dir_acc">加速</string>
+    <string name="ride_gforce_dir_brake">煞車</string>
+    <string name="drive_gforce_total">總計</string>
+    <string name="update_title">有新版本可用</string>
+    <string name="update_message">Google Play 上有較新版本的 CEONIX Headunit。請立即更新，以取得最新的改進與修正。</string>
+    <string name="update_now">更新</string>
+    <string name="ride_lock">行駛時鎖定螢幕</string>
+    <string name="ride_lock_off">關閉</string>
+    <string name="ride_lock_hint">行駛時忽略觸控，包括雨滴</string>
+    <string name="ride_lock_seconds">%1$d 秒</string>
+    <string name="ride_lock_value">時速達 %2$s 後，%1$d 秒未觸控即鎖定</string>
+    <string name="ride_lock_locked">螢幕已鎖定</string>
+    <string name="ride_lock_hold">長按以解鎖</string>
+    <string name="glove_mode">手套模式</string>
+    <string name="glove_mode_description">放大騎行畫面底部的按鈕</string>
 </resources>

@@ -40,8 +40,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="@string/ride_altitude"
-            android:textColor="@color/m3_primary"
+            android:textColor="?attr/cx_primary"
             android:textSize="13sp"
             android:textStyle="bold"
             android:letterSpacing="0.14" />
@@ -65,7 +67,7 @@
                 android:id="@+id/tv_altitude"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/m3_on_surface"
+                android:textColor="?attr/cx_on_surface"
                 android:textSize="30sp"
                 android:textStyle="bold"
                 android:includeFontPadding="false"
@@ -79,7 +81,7 @@
                 android:layout_marginStart="3dp"
                 android:layout_marginBottom="2dp"
                 android:text="@string/ride_altitude_unit"
-                android:textColor="@color/m3_primary"
+                android:textColor="?attr/cx_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:includeFontPadding="false" />
@@ -104,7 +106,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/m3_outline"
+        android:background="?attr/cx_outline"
         android:alpha="0.4" />
 
     <LinearLayout
@@ -117,8 +119,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="@string/sunset"
-            android:textColor="@color/m3_sunset"
+            android:textColor="?attr/cx_sunset"
             android:textSize="13sp"
             android:textStyle="bold"
             android:letterSpacing="0.14" />
@@ -131,36 +135,23 @@
             android:gravity="center_vertical"
             android:baselineAligned="false">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tv_sunset_time"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tv_sunset_time"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/m3_on_surface"
-                    android:textSize="30sp"
-                    android:textStyle="bold"
-                    android:includeFontPadding="false"
-                    android:fontFeatureSettings="tnum"
-                    tools:text="19:42" />
-
-                <TextView
-                    android:id="@+id/tv_sunset_sub"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:textColor="@color/m3_sunset"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    tools:text="3h 22m left" />
-
-            </LinearLayout>
+                android:layout_marginEnd="4dp"
+                android:gravity="center_vertical"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="18sp"
+                app:autoSizeMaxTextSize="30sp"
+                android:textColor="?attr/cx_on_surface"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:fontFeatureSettings="tnum"
+                tools:text="19:42" />
 
             <!-- Both icons are the same box now; the headlight vector carries a group scale so the
                  two symbols also *look* the same size (see ic_m3_headlight.xml). -->
@@ -172,7 +163,7 @@
                 android:src="@drawable/ic_m3_headlight"
                 android:contentDescription="@string/sunset_headlights"
                 android:visibility="gone"
-                app:tint="@color/m3_headlight"
+                app:tint="?attr/cx_headlight"
                 tools:visibility="visible" />
 
             <ImageView
@@ -181,9 +172,21 @@
                 android:layout_height="32dp"
                 android:src="@drawable/ic_m3_night"
                 android:contentDescription="@string/sunset"
-                app:tint="@color/m3_sunset" />
+                app:tint="?attr/cx_sunset" />
 
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_sunset_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textColor="?attr/cx_sunset"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="3h 22m left" />
 
     </LinearLayout>
 

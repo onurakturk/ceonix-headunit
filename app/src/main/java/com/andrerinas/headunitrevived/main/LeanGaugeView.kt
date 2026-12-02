@@ -1,5 +1,9 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
+import kotlin.math.abs
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -30,9 +34,16 @@ class LeanGaugeView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyle: Int = 0
 ) : View(context, attrs, defStyle) {
 
+    /**
+     * Which drawing the active interface style asks for. Read once: a style change recreates the
+     * activity. Material is the original gauge, untouched; the handoff styles scale ±[MODERN_RANGE]° too.
+     */
+    private val gaugeStyle: Settings.UiStyle = ThemeStyles.gaugeStyle(context)
+    private val range: Float = if (gaugeStyle == Settings.UiStyle.MATERIAL) MAX_ANGLE else MODERN_RANGE
+
     /** Current lean in degrees, negative = left, positive = right. */
     var lean: Float = 0f
-        set(value) { field = value.coerceIn(-MAX_ANGLE, MAX_ANGLE); invalidate() }
+        set(value) { field = value.coerceIn(-range, range); invalidate() }
 
     /** Recorded maxima (absolute degrees, ≥0). 0 hides the marker. */
     var maxLeft: Int = 0
@@ -44,6 +55,8 @@ class LeanGaugeView @JvmOverloads constructor(
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val tickPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    /** Recorded-maximum markers in the handoff styles: brake orange, as on the Drive Pitch & Roll card. */
+    private val maxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val path = Path()
 
     init {
@@ -69,18 +82,191 @@ class LeanGaugeView @JvmOverloads constructor(
         return centered.coerceIn(minBase, maxBase)
     }
 
-    /** Y of the gauge's base line, for callers aligning a label to the gauge floor. */
+    /**
+     * Y the degree readout should centre on. For Material that is the gauge's base line (its floor);
+     * the handoff styles put the number a little above the floor, inside the arc's opening.
+     */
     fun baseLineY(): Float {
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return h / 2f
+        if (gaugeStyle == Settings.UiStyle.INSTRUMENT) return instrumentHorizonY(h)
+        if (gaugeStyle != Settings.UiStyle.MATERIAL) {
+            val r = modernRadius(w, h)
+            return modernBase(h) - r * 0.30f
+        }
         return baseYFor(w, h, radiusFor(w, h))
     }
 
     /** Map a lean angle to the arc's polar angle (deg): upright→90 (top), +right→0, −left→180. */
-    private fun thetaOf(l: Float): Float = 90f - (l.coerceIn(-MAX_ANGLE, MAX_ANGLE) / MAX_ANGLE) * 90f
+    private fun thetaOf(l: Float): Float = 90f - (l.coerceIn(-range, range) / range) * 90f
+
+    // Handoff geometry (viewBox 400 x 220, centre (200,210), R 170): the arc's base sits ~2/3 down
+    // the card and its top just under the LEAN label.
+    private fun modernBase(h: Float) = h * 0.70f
+    private fun modernRadius(w: Float, h: Float) = min(w * 0.40f, h * 0.52f)
+
+    /**
+     * Hairline (1a / 2a): a hairline track, a 3-unit gold progress arc that grows from the top
+     * toward the lean, 13 ticks every 15° of arc (majors at 0 / ±45 / ±90) and a gold marker riding
+     * the current position. Lean maps to arc rotation 90/[MODERN_RANGE], so ±[MODERN_RANGE]° reaches the arc's ends.
+     */
+    private fun drawHairline(canvas: Canvas, w: Float, h: Float) {
+        val r = modernRadius(w, h)
+        if (r <= 0f) return
+        val cx = w / 2f
+        val cy = modernBase(h)
+        val u = r / 170f    // one handoff unit
+
+        trackPaint.color = context.themeColor(R.attr.cx_surface_container_high)
+        trackPaint.strokeWidth = max(2f * u, dp(1f))
+        buildArc(180f, 0f, r, cx, cy)
+        canvas.drawPath(path, trackPaint)
+
+        tickPaint.color = ContextCompat.getColor(context, R.color.hl_tick)
+        tickPaint.strokeWidth = max(1.5f * u, dp(1f))
+        var a = 0
+        while (a <= 180) {
+            val major = a % 45 == 0
+            val t = a.toFloat()
+            val outer = r - 22f * u
+            val inner = r - (if (major) 40f else 30f) * u
+            canvas.drawLine(cx + outer * cosf(t), cy - outer * sinf(t),
+                cx + inner * cosf(t), cy - inner * sinf(t), tickPaint)
+            a += 15
+        }
+
+        val cur = thetaOf(lean)
+        val gold = context.themeColor(R.attr.cx_gold_stroke)
+        if (abs(lean) > 0.2f) {
+            fillPaint.color = gold
+            fillPaint.strokeWidth = max(3f * u, dp(1.5f))
+            buildArc(90f, cur, r, cx, cy)
+            canvas.drawPath(path, fillPaint)
+        }
+
+        // Recorded maxima: thin radial ticks across the track.
+        maxPaint.color = context.themeColor(R.attr.cx_brake)
+        maxPaint.strokeWidth = max(2f * u, dp(1f))
+        drawModernMaxima(canvas, cx, cy, r + 8f * u, r - 14f * u)
+
+        // Marker: gold disc with a ring in the card colour, so it reads cut out of the track.
+        val mx = cx + r * cosf(cur); val my = cy - r * sinf(cur)
+        dotPaint.color = ContextCompat.getColor(context, R.color.hl_card)
+        canvas.drawCircle(mx, my, 12f * u, dotPaint)
+        dotPaint.color = gold
+        canvas.drawCircle(mx, my, 8f * u, dotPaint)
+    }
+
+    /**
+     * Soft Depth (1b / 2b): an 18-unit track with a gold progress arc of the same weight growing
+     * from the top, round caps, and only four ticks (±45 / ±90 of arc). No marker.
+     */
+    private fun drawSoftDepth(canvas: Canvas, w: Float, h: Float) {
+        val r = modernRadius(w, h)
+        if (r <= 0f) return
+        val cx = w / 2f
+        val cy = modernBase(h)
+        val u = r / 170f
+
+        trackPaint.color = ContextCompat.getColor(context, R.color.sd_track)
+        trackPaint.strokeWidth = 18f * u
+        buildArc(180f, 0f, r, cx, cy)
+        canvas.drawPath(path, trackPaint)
+
+        tickPaint.color = ContextCompat.getColor(context, R.color.sd_tick)
+        tickPaint.strokeWidth = 3f * u
+        for (t in floatArrayOf(0f, 45f, 135f, 180f)) {
+            val outer = r - 32f * u; val inner = r - 40f * u
+            canvas.drawLine(cx + outer * cosf(t), cy - outer * sinf(t),
+                cx + inner * cosf(t), cy - inner * sinf(t), tickPaint)
+        }
+
+        if (abs(lean) > 0.2f) {
+            fillPaint.color = context.themeColor(R.attr.cx_gold_stroke)
+            fillPaint.strokeWidth = 18f * u
+            buildArc(90f, thetaOf(lean), r, cx, cy)
+            canvas.drawPath(path, fillPaint)
+        }
+
+        // Recorded maxima: a short rounded bar across the 18-unit track.
+        maxPaint.color = context.themeColor(R.attr.cx_brake)
+        maxPaint.strokeWidth = 4f * u
+        drawModernMaxima(canvas, cx, cy, r + 9f * u, r - 9f * u)
+    }
+
+    // Instrument geometry, as fractions of the lean card (the gauge fills the card edge to edge).
+    private fun instrumentHorizonY(h: Float) = h * 0.42f
+    private fun instrumentScale(w: Float, h: Float) = min(w / 400f, h / 332f)
+
+    /**
+     * Instrument (1c / 2c): an artificial horizon - a dashed reference line and two gold segments
+     * that rotate with the lean (1:1) - and below it a 13-tick ruler (-[MODERN_RANGE]...+[MODERN_RANGE]) with a sliding gold
+     * marker. The number sits in the gap between the segments.
+     */
+    private fun drawInstrument(canvas: Canvas, w: Float, h: Float) {
+        val s = instrumentScale(w, h)
+        if (s <= 0f) return
+        val cx = w / 2f
+        val cy = instrumentHorizonY(h)
+        val hair = dp(1f)
+
+        tickPaint.color = ContextCompat.getColor(context, R.color.in_button_border)
+        tickPaint.strokeWidth = hair
+        tickPaint.strokeCap = Paint.Cap.BUTT
+        tickPaint.pathEffect = dash ?: android.graphics.DashPathEffect(floatArrayOf(4f * s, 6f * s), 0f).also { dash = it }
+        canvas.drawLine(cx - 160f * s, cy, cx + 160f * s, cy, tickPaint)
+        tickPaint.pathEffect = null
+
+        val gold = context.themeColor(R.attr.cx_gold_stroke)
+        canvas.save()
+        canvas.rotate(lean, cx, cy)
+        fillPaint.color = gold
+        fillPaint.strokeWidth = 3f * s
+        canvas.drawLine(cx - 160f * s, cy, cx - 85f * s, cy, fillPaint)
+        canvas.drawLine(cx + 85f * s, cy, cx + 160f * s, cy, fillPaint)
+        canvas.restore()
+
+        // Ruler: 13 ticks every 10 degrees, majors every 30, the centre one tallest.
+        val left = 24f * s; val right = w - 24f * s
+        val base = h - 66f * (h / 332f)
+        val step = (right - left) / 12f
+        val major = ContextCompat.getColor(context, R.color.in_tick_major)
+        val minor = ContextCompat.getColor(context, R.color.in_segment_off)
+        val centre = ContextCompat.getColor(context, R.color.in_tick_center)
+        for (i in 0..12) {
+            val x = left + i * step
+            val isCentre = i == 6
+            val isMajor = i % 3 == 0
+            tickPaint.color = if (isCentre) centre else if (isMajor) major else minor
+            tickPaint.strokeWidth = if (isMajor) 2f * s else max(1f * s, hair)
+            val len = (if (isCentre) 20f else if (isMajor) 14f else 7f) * s
+            canvas.drawLine(x, base, x, base - len, tickPaint)
+        }
+        // Recorded maxima: orange ticks on the ruler, as tall as the majors.
+        maxPaint.color = context.themeColor(R.attr.cx_brake)
+        maxPaint.strokeWidth = 2f * s
+        maxPaint.strokeCap = Paint.Cap.BUTT
+        if (maxRight > 0) { val x = left + (right - left) * (0.5f + (maxRight.coerceAtMost(range.toInt()) / range) * 0.5f); canvas.drawLine(x, base, x, base - 14f * s, maxPaint) }
+        if (maxLeft > 0) { val x = left + (right - left) * (0.5f - (maxLeft.coerceAtMost(range.toInt()) / range) * 0.5f); canvas.drawLine(x, base, x, base - 14f * s, maxPaint) }
+        maxPaint.strokeCap = Paint.Cap.ROUND
+        tickPaint.strokeCap = Paint.Cap.ROUND
+        val mx = left + (right - left) * (0.5f + (lean / range) * 0.5f)
+        dotPaint.color = context.themeColor(R.attr.cx_gold_fill)
+        markRect.set(mx - 6f * s, base + 2f * s, mx + 6f * s, base + 8f * s)
+        canvas.drawRoundRect(markRect, 2f * s, 2f * s, dotPaint)
+    }
+
+    private var dash: android.graphics.DashPathEffect? = null
+    private val markRect = android.graphics.RectF()
 
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
+        when (gaugeStyle) {
+            Settings.UiStyle.HAIRLINE -> { drawHairline(canvas, w, h); return }
+            Settings.UiStyle.SOFT_DEPTH -> { drawSoftDepth(canvas, w, h); return }
+            Settings.UiStyle.INSTRUMENT -> { drawInstrument(canvas, w, h); return }
+            Settings.UiStyle.MATERIAL -> Unit
+        }
         val r = radiusFor(w, h)
         if (r <= 0f) return
         val cx = w / 2f
@@ -88,9 +274,9 @@ class LeanGaugeView @JvmOverloads constructor(
         val stroke = r * 0.10f
         val cy = baseYFor(w, h, r)
 
-        val trackCol = ContextCompat.getColor(context, R.color.m3_surface_container_high)
-        val amber = ContextCompat.getColor(context, R.color.m3_on_tertiary_cont)
-        val outline = ContextCompat.getColor(context, R.color.m3_outline)
+        val trackCol = context.themeColor(R.attr.cx_surface_container_high)
+        val amber = context.themeColor(R.attr.cx_on_tertiary_cont)
+        val outline = context.themeColor(R.attr.cx_outline)
 
         // Track arc (180° → 0°, over the top).
         trackPaint.color = trackCol
@@ -132,6 +318,15 @@ class LeanGaugeView @JvmOverloads constructor(
         canvas.drawCircle(cx + r * cosf(cur), cy - r * sinf(cur), 6f * scale, dotPaint)
     }
 
+    /** Radial max ticks for the arc styles, from [outer] to [inner] radius; pinned to the arc ends past the scale. */
+    private fun drawModernMaxima(canvas: Canvas, cx: Float, cy: Float, outer: Float, inner: Float) {
+        for (m in intArrayOf(maxRight, -maxLeft)) {
+            if (m == 0) continue
+            val t = thetaOf(m.toFloat())
+            canvas.drawLine(cx + outer * cosf(t), cy - outer * sinf(t), cx + inner * cosf(t), cy - inner * sinf(t), maxPaint)
+        }
+    }
+
     private fun drawMarker(canvas: Canvas, theta: Float, r: Float, scale: Float, cx: Float, cy: Float) {
         canvas.drawLine(
             cx + (r - 8f * scale) * cosf(theta), cy - (r - 8f * scale) * sinf(theta),
@@ -158,5 +353,12 @@ class LeanGaugeView @JvmOverloads constructor(
 
     companion object {
         const val MAX_ANGLE = 45f
+
+        /**
+         * Full-scale lean of the handoff styles (Hairline / Soft Depth / Instrument). The handoff drew
+         * ±60°; 1.3.29 brought it to Material's ±45° (user decision) so real 20-30° leans fill more of
+         * the gauge. The drawings scale from this, so the arc ends and the ruler ends read ±45°.
+         */
+        const val MODERN_RANGE = 45f
     }
 }

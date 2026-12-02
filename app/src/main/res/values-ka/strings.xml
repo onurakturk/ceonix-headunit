@@ -238,8 +238,9 @@
     <string name="forced_scale_description">ასწორებს მასშტაბირების პრობლემებს ზოგიერთ ძველ მოწყობილობაზე SurfaceView-ს გამოყენებისას. გამოიყენეთ მხოლოდ იმ შემთხვევაში, თუ გამოსახულება დამახინჯებულია ან გადაადგილებულია.</string>
 
     <string name="category_audio">აუდიო</string>
-    <string name="enable_audio_sink">აუდიო მიმღები (Audio Sink)</string>
-    <string name="enable_audio_sink_description">თუ გამორთულია, მონიტორი არ მიიღებს აუდიოს. ხმა ითამაშებს ტელეფონიდან.</string>
+    <string name="audio_output">ხმის გამოსავალი</string>
+    <string name="audio_output_phone">ტელეფონი</string>
+    <string name="audio_output_headunit">ჰედიუნიტი – ხმა ამ მოწყობილობიდან მოდის</string>
     <string name="static_audio_focus">სტატიკური აუდიო ფოკუსი</string>
     <string name="static_audio_focus_description">აიძულებს ტელეფონს ჩათვალოს, რომ აუდიო ფოკუსი ყოველთვის დაკავებულია, რაც თავიდან აცილებს ხმის დაკარგვას არაბრენდირებულ მონიტორებზე. ასევე ახდენს პროგრამულ ჩახშობას (ducking) ნავიგაციის ხმოვანი მითითებების დროს.</string>
     <string name="separate_audio_streams">აუდიო ნაკადების განცალკევება</string>
@@ -470,11 +471,15 @@
     <string name="connecting_to_nearby">მიმდინარეობს დაკავშირება მოწყობილობასთან %s…</string>
 
     <string name="exit_dialog_title">Android Auto-დან გასვლა</string>
+    <string name="exit_hint_title">როგორ გავიდეთ Android Auto-დან</string>
+    <string name="exit_hint_gesture">გადაასრიალეთ ეკრანის მარცხენა ან მარჯვენა კიდიდან შიგნით. გაიხსნება გასვლის მენიუ, სადაც შეგიძლიათ Android Auto-დან გასვლა ან მისი დაპაუზება.</string>
+    <string name="exit_hint_nav_bar">გადაასრიალეთ მონიშნული კიდიდან ნავიგაციის ღილაკების გამოსაჩენად და შეეხეთ „უკან“-ს. გაიხსნება გასვლის მენიუ, სადაც შეგიძლიათ Android Auto-დან გასვლა ან მისი დაპაუზება.</string>
+    <string name="exit_hint_key">დააჭირეთ „უკან“ ღილაკს. გაიხსნება გასვლის მენიუ, სადაც შეგიძლიათ Android Auto-დან გასვლა ან მისი დაპაუზება.</string>
+    <string name="exit_hint_ok">გასაგებია</string>
     <string name="exit_dialog_stop">კავშირის შეწყვეტა</string>
     <string name="exit_dialog_pip">სურათი სურათში (PiP)</string>
     <string name="exit_dialog_background">ფონურ რეჟიმში გადაყვანა</string>
     <string name="exit_dialog_settings">სწრაფი პარამეტრები</string>
-    <string name="gesture_hint">რჩევა: გადაუსვით მარცხენა კიდიდან 2 თითით გასვლის მენიუს გასახსნელად.</string>
     <string name="audio_latency_multiplier">აუდიო დაყოვნების მულტიპლიკატორი</string>
     <string name="audio_latency_multiplier_description">აუდიო ბუფერის ზომის რეგულირება (დაბალი = ნაკლები დაყოვნება, მაღალი = ნაკლები წყვეტა)</string>
     <string name="audio_queue_capacity">აუდიო რიგის ტევადობა (Backpressure)</string>
@@ -550,7 +555,7 @@
     <string name="apps_drawer_title">აპები</string>
     <string name="apps_no_launchable">აპები ვერ მოიძებნა</string>
     <string name="battery">ბატარეა</string>
-    <string name="ui_size">ინტერფეისის ზომა</string>
+    <string name="ui_size">Android Auto-ს ინტერფეისის ზომა</string>
     <string name="units">ერთეულები</string>
     <string name="units_auto">ავტომატური</string>
     <string name="units_metric">მეტრული (km/h, m)</string>
@@ -597,13 +602,20 @@
     <string name="wifi_setup_listen">ტელეფონის მოსმენა</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">ეკრანი</string>
+    <string name="screen_settings">ეკრანის პარამეტრები</string>
+    <string name="screen_settings_description">მუქი რეჟიმი, ეკრანის დაბლოკვა, Android Auto-ს ზომა და განლაგება</string>
     <string name="category_connection">კავშირი</string>
+    <string name="connection_settings">კავშირის პარამეტრები</string>
+    <string name="connection_settings_description">მუდმივი კავშირი, ავტო-გაშვება და ავტო-კავშირი</string>
     <string name="settings_hub_general_desc">გამშვები, ავტოგაშვება, ენა და მანქანის მონაცემები</string>
-    <string name="settings_hub_display_desc">ინტერფეისის ზომა, მუქი რეჟიმი, ეკრანის განლაგება, ერთეულები და საათი</string>
+    <string name="settings_hub_display_desc">თემა, ინტერფეისის ზომა, მუქი რეჟიმი, ეკრანის განლაგება, ერთეულები და საათი</string>
     <string name="settings_hub_audio_desc">სად უკრავს Android Auto-ს ხმა</string>
     <string name="settings_hub_connection_desc">Wi-Fi კონფიგურაცია — მისამართი, რომელიც Android Auto-ს სჭირდება</string>
     <string name="settings_hub_backup_desc">პარამეტრების ექსპორტი და იმპორტი</string>
     <string name="settings_hub_advanced_desc">გაფართოებული პარამეტრები, დიაგნოსტიკა და განულება</string>
+    <string name="advanced_unlock_steps_left">გაფართოებული პარამეტრების გახსნამდე დარჩა: %1$d</string>
+    <string name="advanced_unlocked">გაფართოებული პარამეტრები გაიხსნა</string>
+    <string name="advanced_already_unlocked">გაფართოებული პარამეტრები უკვე გახსნილია</string>
     <string name="settings_hub_info_desc">აპის ვერსია</string>
     <string name="settings_session_restart_notice">ცვლილების ასამოქმედებლად Android Auto გაითიშა. ხელახლა დაუკავშირდი მთავარი ეკრანიდან.</string>
     <string name="static_bssid_title">სტატიკური BSSID</string>
@@ -678,4 +690,28 @@
     <string name="drive_reset_max">მაქსიმუმების განულება</string>
     <string name="drive_set_level">აქ ჰორიზონტალის დაყენება</string>
     <string name="drive_max_reset_done">მაქსიმუმები განულდა</string>
+    <string name="ui_style_title">თემა</string>
+    <string name="ui_style_material_desc">ტონალური ბარათები და მომრგვალებული ფორმები</string>
+    <string name="ui_style_hairline_desc">თხელი ხაზები და მსუბუქი ციფრები</string>
+    <string name="ui_style_soft_depth_desc">ფენოვანი ბარათები და მსხვილი ციფრები</string>
+    <string name="ui_style_instrument_desc">ტექნიკური ხელსაწყოები ერთნაირი სიგანის ციფრებით</string>
+    <string name="ui_style_mode_hint">მუქი ან ღია იერსახე ბნელი რეჟიმის პარამეტრებში ირჩევა.</string>
+    <string name="ride_lean_side_left">◀ მარცხ.</string>
+    <string name="ride_lean_side_right">მარჯვ. ▶</string>
+    <string name="ride_lean_side_level">სწორი</string>
+    <string name="ride_gforce_dir_acc">აჩქ.</string>
+    <string name="ride_gforce_dir_brake">დამუხ.</string>
+    <string name="drive_gforce_total">ჯამი</string>
+    <string name="update_title">ხელმისაწვდომია ახალი ვერსია</string>
+    <string name="update_message">Google Play-ზე ხელმისაწვდომია CEONIX Headunit-ის უფრო ახალი ვერსია. განაახლეთ ახლავე, რომ მიიღოთ უახლესი გაუმჯობესებები და შესწორებები.</string>
+    <string name="update_now">განახლება</string>
+    <string name="ride_lock">ეკრანის დაბლოკვა მოძრაობისას</string>
+    <string name="ride_lock_off">გამორთულია</string>
+    <string name="ride_lock_hint">მოძრაობისას უგულებელყოფს შეხებას, წვიმის წვეთებსაც</string>
+    <string name="ride_lock_seconds">%1$d წამი</string>
+    <string name="ride_lock_value">იბლოკება %1$d წამში შეხების გარეშე, %2$s-დან</string>
+    <string name="ride_lock_locked">ეკრანი დაბლოკილია</string>
+    <string name="ride_lock_hold">განსაბლოკად დააჭირეთ და გეჭიროთ</string>
+    <string name="glove_mode">ხელთათმანის რეჟიმი</string>
+    <string name="glove_mode_description">უფრო დიდი ღილაკები მართვა ეკრანის ქვედა ნაწილში</string>
 </resources>

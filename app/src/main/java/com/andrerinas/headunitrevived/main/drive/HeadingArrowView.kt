@@ -1,5 +1,6 @@
 package com.andrerinas.headunitrevived.main.drive
 
+import com.andrerinas.headunitrevived.utils.themeColor
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -9,6 +10,8 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import kotlin.math.min
 
 /**
@@ -40,7 +43,46 @@ class HeadingArrowView @JvmOverloads constructor(
 
     private var builtFor = -1f
 
+    /**
+     * Handoff styles ("Drive" right card, 1a-1c): a 72-unit compass in the view's own box - ring
+     * and north tick (Hairline, Instrument) or a soft gold disc (Soft Depth) - and the gold arrow
+     * (assets/compass_arrow.svg) turning with the heading. Material keeps the drawing below.
+     */
+    private val uiStyle = ThemeStyles.gaugeStyle(context)
+    private val arrow72 = Path().apply { moveTo(36f, 12f); lineTo(48f, 54f); lineTo(36f, 46f); lineTo(24f, 54f); close() }
+    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
+
+    private fun drawCompass(canvas: Canvas, w: Float, h: Float) {
+        val s = min(w, h) / 72f
+        canvas.save()
+        canvas.translate((w - 72f * s) / 2f, (h - 72f * s) / 2f)
+        canvas.scale(s, s)
+        if (uiStyle == Settings.UiStyle.SOFT_DEPTH) {
+            fill.color = ContextCompat.getColor(context, R.color.sd_compass_disc)
+            canvas.drawCircle(36f, 36f, 34f, fill)
+        } else {
+            ring.color = ContextCompat.getColor(context,
+                if (uiStyle == Settings.UiStyle.INSTRUMENT) R.color.in_button_border else R.color.hl_track)
+            ring.strokeWidth = 1.5f
+            canvas.drawCircle(36f, 36f, 32f, ring)
+            ring.color = ContextCompat.getColor(context,
+                if (uiStyle == Settings.UiStyle.INSTRUMENT) R.color.in_text2 else R.color.hl_text2)
+            ring.strokeWidth = 2f
+            canvas.drawLine(36f, 2f, 36f, 9f, ring)
+        }
+        if (hasHeading) {
+            canvas.rotate(heading, 36f, 36f)
+            fill.color = context.themeColor(R.attr.cx_gold_fill)
+            canvas.drawPath(arrow72, fill)
+        }
+        canvas.restore()
+    }
+
     override fun onDraw(canvas: Canvas) {
+        if (uiStyle != Settings.UiStyle.MATERIAL) {
+            if (width > 0 && height > 0) drawCompass(canvas, width.toFloat(), height.toFloat())
+            return
+        }
         if (!hasHeading) return
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
@@ -49,7 +91,7 @@ class HeadingArrowView @JvmOverloads constructor(
         val cy = (h - CARD_H * u) / 2f + CY * u
         if (u != builtFor) build(u)
 
-        val gold = ContextCompat.getColor(context, R.color.m3_primary)
+        val gold = context.themeColor(R.attr.cx_primary)
         canvas.save()
         canvas.translate(cx, cy)
         canvas.rotate(heading)

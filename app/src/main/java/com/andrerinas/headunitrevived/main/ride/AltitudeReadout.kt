@@ -37,6 +37,7 @@ class AltitudeReadout {
     private var shownAltitude = Int.MIN_VALUE
     private var lastSparkVersion = -1
     private var shownImperial: Boolean? = null
+    private var shownDemo = false
 
     fun bind(tv: TextView?, unitView: TextView?, sparkView: AltitudeSparkView?) {
         tvAltitude = tv
@@ -56,8 +57,19 @@ class AltitudeReadout {
         spark = null
     }
 
-    fun render(frameDtSec: Float, speedKmh: Float, imperial: Boolean) {
+    /**
+     * [demo]: the dashboard demo is running (debug builds). The figure and trace then come from
+     * [AltitudeDemo] instead of [AltitudeTracker]; switching either way re-seeds the readout.
+     */
+    fun render(frameDtSec: Float, speedKmh: Float, imperial: Boolean, demo: Boolean = false) {
         val tv = tvAltitude ?: return
+
+        if (demo != shownDemo) {
+            shownDemo = demo
+            dispAltitude = Float.NaN
+            shownAltitude = Int.MIN_VALUE
+            lastSparkVersion = -1
+        }
 
         if (shownImperial != imperial) {
             shownImperial = imperial
@@ -66,7 +78,7 @@ class AltitudeReadout {
             shownAltitude = Int.MIN_VALUE
         }
 
-        val raw = AltitudeTracker.current
+        val raw = if (demo) AltitudeDemo.current() else AltitudeTracker.current
         if (raw.isNaN()) {
             if (shownAltitude != Int.MIN_VALUE) {
                 shownAltitude = Int.MIN_VALUE
@@ -88,10 +100,10 @@ class AltitudeReadout {
             if (shownAltitude != before) tv.text = shownAltitude.toString()
         }
 
-        val v = AltitudeTracker.version
+        val v = if (demo) AltitudeDemo.version() else AltitudeTracker.version
         if (v != lastSparkVersion) {
             lastSparkVersion = v
-            spark?.refresh()
+            spark?.refresh(demo)
         }
     }
 

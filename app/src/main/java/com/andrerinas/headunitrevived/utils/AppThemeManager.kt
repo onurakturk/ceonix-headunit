@@ -12,6 +12,7 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings as SystemSettings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
@@ -38,6 +39,11 @@ class AppThemeManager(
     private var isCarSignalObserverRegistered = false
 
     private val handler = Handler(Looper.getMainLooper())
+
+    // Automatic (Sensor): fixed thresholds + hold time, see AmbientLightDecider. The re-check
+    // runnable covers readings that stop changing (an on-change sensor in a steady tunnel).
+    private val lightDecider = AmbientLightDecider()
+    private val lightCheckRunnable = Runnable { evaluateLight() }
 
     private var pendingValue: Boolean? = null
     private val debounceRunnable = Runnable {
@@ -88,6 +94,7 @@ class AppThemeManager(
         refreshListeners()
 
         lastEmittedNight = null
+        lightDecider.reset()
         update(debounce = false)
     }
 
@@ -106,6 +113,7 @@ class AppThemeManager(
             isCarSignalObserverRegistered = false
         }
         handler.removeCallbacks(debounceRunnable)
+        handler.removeCallbacks(lightCheckRunnable)
     }
 
     private fun refreshListeners() {
@@ -162,21 +170,19 @@ class AppThemeManager(
 
     private fun update(debounce: Boolean = true) {
         var isNight = false
-        val threshold = settings.appThemeThresholdLux
         val thresholdBrightness = settings.appThemeThresholdBrightness
 
         when (settings.appTheme) {
             Settings.AppTheme.LIGHT_SENSOR -> {
-                if (currentLux >= 0) {
-                    val hyst = 10.0f
-                    val currentIsNight = lastEmittedNight ?: false
-                    isNight = if (currentIsNight) {
-                        currentLux < (threshold + hyst)
-                    } else {
-                        currentLux < threshold
-                    }
-                    AppLog.d("AppThemeManager: LIGHT_SENSOR lux=$currentLux threshold=$threshold isNight=$isNight")
+                if (lightSensor != null) {
+                    // Decided and applied on its own schedule (hold time), not the 2 s debounce.
+                    evaluateLight()
+                    return
                 }
+                // No light sensor on this device: behave like Sunrise/Sunset instead of
+                // never switching.
+                nightModeCalculator = NightMode(settings, true)
+                isNight = nightModeCalculator.isSunriseSunsetNight
             }
             Settings.AppTheme.SCREEN_BRIGHTNESS -> {
                 currentBrightness = readBrightness()
@@ -238,6 +244,22 @@ class AppThemeManager(
                 applyNightMode(isNight)
             }
         }
+    }
+
+    private fun evaluateLight() {
+        handler.removeCallbacks(lightCheckRunnable)
+        if (currentLux < 0) return
+        val now = SystemClock.elapsedRealtime()
+        val changed = lightDecider.evaluate(currentLux, now)
+        if (changed != null) {
+            AppLog.i("THEME: app theme -> ${if (changed) "dark" else "light"} (sensor, lux=$currentLux)")
+        }
+        val decided = changed ?: lightDecider.isNight
+        if (decided != null && lastEmittedNight != decided) {
+            lastEmittedNight = decided
+            applyNightMode(decided)
+        }
+        lightDecider.msUntilDecision(now)?.let { handler.postDelayed(lightCheckRunnable, it + 50) }
     }
 
     private fun applyNightMode(isNight: Boolean) {
@@ -312,15 +334,43 @@ class AppThemeManager(
         val APP_THEME_MENU = listOf(
             Settings.AppTheme.AUTOMATIC,     // Automatic (System)
             Settings.AppTheme.AUTO_SUNRISE,  // Automatic (Sunrise/Sunset)
+            Settings.AppTheme.LIGHT_SENSOR,  // Automatic (Sensor), v1.3.59 — fixed thresholds
             Settings.AppTheme.CLEAR,         // Light
             Settings.AppTheme.DARK,
         )
 
+        /** Same order as [APP_THEME_MENU] since v1.3.61, when System came to Android Auto too. */
         val NIGHT_MODE_MENU = listOf(
+            Settings.NightMode.SYSTEM,       // Automatic (System), v1.3.61
             Settings.NightMode.AUTO,         // Automatic (Sunrise/Sunset)
+            Settings.NightMode.LIGHT_SENSOR, // Automatic (Sensor), v1.3.59 — fixed thresholds
             Settings.NightMode.DAY,          // Light
             Settings.NightMode.NIGHT,        // Dark
         )
+
+        /** The app-theme modes the status-bar button treats as its "Auto" stop. */
+        fun isAutoTheme(theme: Settings.AppTheme): Boolean =
+            theme == Settings.AppTheme.AUTOMATIC ||
+                theme == Settings.AppTheme.AUTO_SUNRISE ||
+                theme == Settings.AppTheme.LIGHT_SENSOR
+
+        /**
+         * Applies whatever [Settings.appTheme] now says: a pinned mode directly, an automatic
+         * one through a fresh app-scoped manager. Shared by the Dark Mode screen and both
+         * copies of the status-bar button.
+         */
+        fun applyConfiguredTheme(context: Context, settings: Settings) {
+            com.andrerinas.headunitrevived.App.appThemeManager?.stop()
+            com.andrerinas.headunitrevived.App.appThemeManager = null
+            if (isStaticMode(settings.appTheme)) {
+                applyStaticTheme(settings)
+            } else {
+                val manager = AppThemeManager(context.applicationContext, settings)
+                com.andrerinas.headunitrevived.App.appThemeManager = manager
+                manager.start()
+            }
+            signalThemeChange()
+        }
 
         /**
          * Label for a mode, safe against short translations.
@@ -333,7 +383,10 @@ class AppThemeManager(
             res.getStringArray(R.array.app_theme).getOrNull(theme.value) ?: theme.name
 
         fun nightModeLabel(res: android.content.res.Resources, mode: Settings.NightMode): String =
-            res.getStringArray(R.array.night_mode).getOrNull(mode.value) ?: mode.name
+            // SYSTEM is newer than the night_mode arrays (whose translations are of uneven length),
+            // so it borrows the app theme's own "Automatic (System)" label, translated everywhere.
+            if (mode == Settings.NightMode.SYSTEM) appThemeLabel(res, Settings.AppTheme.AUTOMATIC)
+            else res.getStringArray(R.array.night_mode).getOrNull(mode.value) ?: mode.name
 
         private fun signalThemeChange() {
             versionCounter++
@@ -356,29 +409,36 @@ class AppThemeManager(
         }
 
         /**
-         * Next stop for the status-bar theme button: Dark -> Light -> Auto -> Dark.
+         * Next stop for the status-bar theme button (v1.3.59): Light -> Dark -> Auto -> Light,
+         * where Auto is the automatic mode last picked in Dark Mode Settings ([autoChoice]:
+         * System, Sunrise/Sunset or Sensor).
          *
-         * Anything else (the sensor / time / sunrise modes) is not part of the cycle: the
-         * first tap drops it and joins the cycle on the side the user can actually see
-         * change, which is what the two-state button used to do.
+         * The off-menu modes (manual time, brightness, car signal) join the cycle on the side
+         * the user can actually see change, which is what the button always did.
          */
-        fun nextToggleTheme(current: Settings.AppTheme, isNightNow: Boolean): Settings.AppTheme =
-            when (current) {
-                Settings.AppTheme.DARK -> Settings.AppTheme.CLEAR
-                Settings.AppTheme.CLEAR -> Settings.AppTheme.AUTOMATIC
-                Settings.AppTheme.AUTOMATIC -> Settings.AppTheme.DARK
+        fun nextToggleTheme(
+            current: Settings.AppTheme,
+            isNightNow: Boolean,
+            autoChoice: Settings.AppTheme
+        ): Settings.AppTheme {
+            val auto = if (isAutoTheme(autoChoice)) autoChoice else Settings.AppTheme.AUTOMATIC
+            return when {
+                current == Settings.AppTheme.CLEAR -> Settings.AppTheme.DARK
+                current == Settings.AppTheme.DARK || current == Settings.AppTheme.EXTREME_DARK -> auto
+                isAutoTheme(current) -> Settings.AppTheme.CLEAR
                 else -> if (isNightNow) Settings.AppTheme.CLEAR else Settings.AppTheme.DARK
             }
+        }
 
         /**
          * Icon for the status-bar theme button. Reads the configured theme, not the resolved
-         * night mode, so AUTOMATIC stays distinguishable from a pinned DARK. The modes outside
-         * the cycle fall back to whatever is on screen right now.
+         * night mode, so an automatic mode stays distinguishable from a pinned DARK. The modes
+         * outside the cycle fall back to whatever is on screen right now.
          */
-        fun toggleIconRes(theme: Settings.AppTheme, isNightNow: Boolean): Int = when (theme) {
-            Settings.AppTheme.AUTOMATIC -> R.drawable.ic_m3_auto
-            Settings.AppTheme.CLEAR -> R.drawable.ic_m3_light
-            Settings.AppTheme.DARK -> R.drawable.ic_m3_dark
+        fun toggleIconRes(theme: Settings.AppTheme, isNightNow: Boolean): Int = when {
+            isAutoTheme(theme) -> R.drawable.ic_m3_auto
+            theme == Settings.AppTheme.CLEAR -> R.drawable.ic_m3_light
+            theme == Settings.AppTheme.DARK -> R.drawable.ic_m3_dark
             else -> if (isNightNow) R.drawable.ic_m3_dark else R.drawable.ic_m3_light
         }
 

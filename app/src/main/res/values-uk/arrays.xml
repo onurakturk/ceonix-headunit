@@ -5,7 +5,7 @@
         <item>Світла</item>
         <item>Темна</item>
         <item>Ручний час</item>
-        <item>Датчик світла</item>
+        <item>Авто (Датчик світла)</item>
         <item>Яскравість екрана</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Надтемна</item>
         <item>Авто (Схід/Захід сонця)</item>
         <item>Ручний час</item>
-        <item>Датчик світла</item>
+        <item>Авто (Датчик світла)</item>
         <item>Яскравість екрану</item>
     </string-array>
 

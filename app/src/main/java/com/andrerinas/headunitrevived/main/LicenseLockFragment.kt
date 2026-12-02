@@ -2,7 +2,6 @@ package com.andrerinas.headunitrevived.main
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
@@ -22,6 +21,7 @@ import com.andrerinas.headunitrevived.R
 import com.andrerinas.headunitrevived.license.LicenseGuard
 import com.andrerinas.headunitrevived.license.LicenseStatus
 import com.andrerinas.headunitrevived.utils.AppLog
+import com.andrerinas.headunitrevived.utils.PlayStore
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -70,10 +70,7 @@ class LicenseLockFragment : Fragment() {
             open(Intent(android.provider.Settings.ACTION_WIFI_SETTINGS))
         }
         view.findViewById<MaterialButton>(R.id.license_play).setOnClickListener {
-            val pkg = requireContext().packageName
-            if (!open(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")))) {
-                open(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg")))
-            }
+            PlayStore.openListing(requireContext())
         }
 
         viewLifecycleOwner.lifecycleScope.launch {

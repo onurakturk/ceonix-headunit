@@ -119,12 +119,34 @@ class Settings(private val context: Context) {
         get() = UnitSystem.fromId(prefs.getInt("unit-system", UnitSystem.AUTO.id))
         set(value) { prefs.edit().putInt("unit-system", value.id).apply() }
 
+    /**
+     * Interface style ("theme"): Material / Hairline / Soft Depth / Instrument. Independent of the
+     * dark/light mode ([appTheme]). Defaults to MATERIAL so an update never changes anyone's look.
+     * Android Auto's own projection is never styled - it comes from the phone.
+     */
+    var uiStyle: UiStyle
+        get() = UiStyle.fromId(prefs.getInt("ui-style", UiStyle.MATERIAL.id))
+        set(value) { prefs.edit().putInt("ui-style", value.id).apply() }
+
     /** Whether readouts should be shown in mph / ft. Read once per screen resume, not per frame. */
     fun usesImperial(): Boolean = when (unitSystem) {
         UnitSystem.METRIC -> false
         UnitSystem.IMPERIAL -> true
         UnitSystem.AUTO -> UnitSystem.regionUsesImperial()
     }
+
+    /**
+     * Screen lock while moving: seconds without a touch before it locks, 0 = off. Off by default, so
+     * an update never locks anyone's Android Auto by surprise. See RideLock.
+     */
+    var rideLockSeconds: Int
+        get() = prefs.getInt("ride-lock-seconds", 0)
+        set(value) { prefs.edit().putInt("ride-lock-seconds", value).apply() }
+
+    /** Larger bottom-row buttons on the Ride screen. Motorcycle only: Drive ignores it. */
+    var rideGloveMode: Boolean
+        get() = prefs.getBoolean("ride-glove-mode", false)
+        set(value) { prefs.edit().putBoolean("ride-glove-mode", value).apply() }
 
     /** Clock style for the status bar and the sunset time. AUTO follows Android's own 24-hour setting. */
     var timeFormat: TimeFormat
@@ -274,11 +296,18 @@ class Settings(private val context: Context) {
             prefs.edit().putBoolean("fake_speed", value).apply()
         }
 
-    var gestureHintShown: Boolean
-        get() = prefs.getBoolean("gesture_hint_shown", false)
-        set(value) {
-            prefs.edit().putBoolean("gesture_hint_shown", value).apply()
-        }
+    // "How to leave Android Auto" card (aap/ExitHint, v1.3.62). Device state, not in the backup.
+    // Replaces the one-off gesture_hint_shown toast flag (that key is simply no longer read).
+
+    /** How many times the card has been shown; it stops at ExitHint.MAX_SHOWS. */
+    var exitHintShows: Int
+        get() = prefs.getInt("exit-hint-shows", 0)
+        set(value) { prefs.edit().putInt("exit-hint-shows", value).apply() }
+
+    /** Set the first time the rider opens the Exit menu: they know the way, no more card. */
+    var exitMenuOpened: Boolean
+        get() = prefs.getBoolean("exit-menu-opened", false)
+        set(value) { prefs.edit().putBoolean("exit-menu-opened", value).apply() }
 
     // Custom Insets (Screen Margins)
     var insetLeft: Int
@@ -393,7 +422,13 @@ class Settings(private val context: Context) {
 
     var hasAcceptedDisclaimer: Boolean
         get() = prefs.getBoolean("has-accepted-disclaimer", false)
-        set(value) { prefs.edit().putBoolean("has-accepted-disclaimer", value).apply() }
+        set(value) {
+            val editor = prefs.edit().putBoolean("has-accepted-disclaimer", value)
+            // Accepting is the last step of every first install (and of a settings reset), and an
+            // existing install never sees the dialog again. See [enableAudioSink].
+            if (value) editor.putBoolean("audio-sink-off-by-default", true)
+            editor.apply()
+        }
 
 
     /**
@@ -502,9 +537,19 @@ class Settings(private val context: Context) {
         lastConnectionUsbDevice = ""
     }
 
+    /**
+     * Whether Android Auto's sound is played on the head unit instead of the phone.
+     *
+     * Off on a new install, so the sound stays on the phone and reaches whatever it is paired with,
+     * typically the rider's intercom. Installs that predate this default (1.3.38 and older) and
+     * never touched the switch keep the sound on the head unit: an update must not silence them.
+     */
     var enableAudioSink: Boolean
-        get() = prefs.getBoolean("enable-audio-sink", true)
+        get() = prefs.getBoolean("enable-audio-sink", installedWithAudioSinkOn())
         set(value) { prefs.edit().putBoolean("enable-audio-sink", value).apply() }
+
+    private fun installedWithAudioSinkOn(): Boolean =
+        prefs.contains("has-accepted-disclaimer") && !prefs.contains("audio-sink-off-by-default")
 
     var staticAudioFocus: Boolean
         get() = prefs.getBoolean("static-audio-focus", false)
@@ -844,6 +889,22 @@ class Settings(private val context: Context) {
         }
     }
 
+    /**
+     * Interface style. [overlayRes] is applied on top of AppTheme (see ThemeStyles); the names are
+     * product names and are not translated.
+     */
+    enum class UiStyle(val id: Int, val labelRes: Int, val descRes: Int, val overlayRes: Int) {
+        MATERIAL(0, R.string.ui_style_material, R.string.ui_style_material_desc, R.style.ThemeOverlay_Ceonix_Material),
+        HAIRLINE(1, R.string.ui_style_hairline, R.string.ui_style_hairline_desc, R.style.ThemeOverlay_Ceonix_Hairline),
+        SOFT_DEPTH(2, R.string.ui_style_soft_depth, R.string.ui_style_soft_depth_desc, R.style.ThemeOverlay_Ceonix_SoftDepth),
+        INSTRUMENT(3, R.string.ui_style_instrument, R.string.ui_style_instrument_desc, R.style.ThemeOverlay_Ceonix_Instrument);
+
+        companion object {
+            private val map = values().associateBy(UiStyle::id)
+            fun fromId(id: Int) = map[id] ?: MATERIAL
+        }
+    }
+
     enum class UnitSystem(val id: Int, val labelRes: Int) {
         AUTO(0, R.string.units_auto),
         METRIC(1, R.string.units_metric),
@@ -897,7 +958,9 @@ class Settings(private val context: Context) {
         MANUAL_TIME(3),
         LIGHT_SENSOR(4),
         SCREEN_BRIGHTNESS(5),
-        CAR_SIGNAL(6);
+        CAR_SIGNAL(6),
+        /** Follows Android's own dark theme, like the app theme's Automatic (System). v1.3.61 */
+        SYSTEM(7);
 
         companion object {
             private val map = NightMode.values().associateBy(NightMode::value)
@@ -1300,6 +1363,25 @@ class Settings(private val context: Context) {
         set(theme) {
             prefs.edit().putInt("app-theme", theme.value).apply()
         }
+
+    /**
+     * The automatic app-theme mode last picked in Dark Mode Settings (System, Sunrise/Sunset or
+     * Sensor). The status-bar button's Auto stop returns to this one (v1.3.59). In the backup.
+     */
+    var appThemeAutoChoice: AppTheme
+        get() = AppTheme.fromInt(prefs.getInt("app-theme-auto-choice", AppTheme.AUTOMATIC.value))
+        set(theme) {
+            prefs.edit().putInt("app-theme-auto-choice", theme.value).apply()
+        }
+
+    /**
+     * Settings › Advanced is hidden until Info › Version is tapped seven times (v1.3.59), like
+     * Android's developer options. Device state, not a preference: not in the backup, so Reset
+     * hides it again.
+     */
+    var developerMenuUnlocked: Boolean
+        get() = prefs.getBoolean("developer-menu-unlocked", false)
+        set(value) { prefs.edit().putBoolean("developer-menu-unlocked", value).apply() }
 
     var enableRotary: Boolean
         get() = prefs.getBoolean("enable-rotary", false)

@@ -238,8 +238,9 @@
     <string name="forced_scale_description">SurfaceViewを使用する一部の古いデバイスでのスケーリングの問題を修正します。画像が歪んだりずれたりして見える場合にのみ使用してください。</string>
 
     <string name="category_audio">オーディオ</string>
-    <string name="enable_audio_sink">オーディオシンク</string>
-    <string name="enable_audio_sink_description">無効にすると、ヘッドユニットは音声を受信しなくなります。音声はスマートフォンから再生されます。</string>
+    <string name="audio_output">音声出力</string>
+    <string name="audio_output_phone">スマートフォン</string>
+    <string name="audio_output_headunit">ヘッドユニット – このデバイスから音が出ます</string>
     <string name="separate_audio_streams">音声ストリームの分離</string>
     <string name="separate_audio_streams_description">単一のマルチメディアストリームの代わりに、音楽、通話、通知の音声チャネルを分離します（一部のデバイスでは正しく機能しない場合があります）。</string>
     <string name="use_aac_audio">AAC Audioを利用する</string>
@@ -439,10 +440,14 @@
     <string name="connecting_to_nearby">%s に接続中…</string>
 
     <string name="exit_dialog_title">Android Auto を終了</string>
+    <string name="exit_hint_title">Android Auto を終了する方法</string>
+    <string name="exit_hint_gesture">画面の左端または右端から内側にスワイプします。終了メニューが開き、Android Auto を終了または一時停止できます。</string>
+    <string name="exit_hint_nav_bar">表示された端からスワイプしてナビゲーションボタンを表示し、「戻る」をタップします。終了メニューが開き、Android Auto を終了または一時停止できます。</string>
+    <string name="exit_hint_key">「戻る」キーを押します。終了メニューが開き、Android Auto を終了または一時停止できます。</string>
+    <string name="exit_hint_ok">OK</string>
     <string name="exit_dialog_stop">接続を停止</string>
     <string name="exit_dialog_pip">ピクチャー・イン・ピクチャー (PiP)</string>
     <string name="exit_dialog_background">バックグラウンドへ移動</string>
-    <string name="gesture_hint">ヒント：左端から 2 本の指でスワイプすると、終了メニューが開きます。</string>
     <string name="audio_latency_multiplier">オーディオ遅延倍率</string>
     <string name="audio_latency_multiplier_description">オーディオバッファサイズの調整（低 = 遅延減、高 = 音飛び減）</string>
     <string name="audio_queue_capacity">オーディオキュー容量 (Backpressure)</string>
@@ -571,7 +576,7 @@
     <string name="apps_drawer_title">アプリ</string>
     <string name="apps_no_launchable">アプリが見つかりません</string>
     <string name="battery">バッテリー</string>
-    <string name="ui_size">インターフェースのサイズ</string>
+    <string name="ui_size">Android Auto インターフェースのサイズ</string>
     <string name="units">単位</string>
     <string name="units_auto">自動</string>
     <string name="units_metric">メートル法 (km/h, m)</string>
@@ -618,13 +623,20 @@
     <string name="wifi_setup_listen">スマートフォンを待ち受ける</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">画面</string>
+    <string name="screen_settings">画面設定</string>
+    <string name="screen_settings_description">ダークモード、画面ロック、Android Auto のサイズとレイアウト</string>
     <string name="category_connection">接続</string>
+    <string name="connection_settings">接続設定</string>
+    <string name="connection_settings_description">接続の維持、自動起動、自動接続</string>
     <string name="settings_hub_general_desc">ランチャー、自動起動、言語、車両情報</string>
-    <string name="settings_hub_display_desc">インターフェースのサイズ、ダークモード、画面レイアウト、単位、時刻</string>
+    <string name="settings_hub_display_desc">テーマ、インターフェースのサイズ、ダークモード、画面レイアウト、単位、時刻</string>
     <string name="settings_hub_audio_desc">Android Auto の音声を再生する場所</string>
     <string name="settings_hub_connection_desc">Wi-Fi セットアップ — Android Auto に必要なアドレス</string>
     <string name="settings_hub_backup_desc">設定のエクスポートとインポート</string>
     <string name="settings_hub_advanced_desc">詳細設定、診断、リセット</string>
+    <string name="advanced_unlock_steps_left">詳細設定のロック解除まで残り %1$d 回</string>
+    <string name="advanced_unlocked">詳細設定のロックを解除しました</string>
+    <string name="advanced_already_unlocked">詳細設定はすでにロック解除されています</string>
     <string name="settings_hub_info_desc">アプリのバージョン</string>
     <string name="settings_session_restart_notice">この設定を反映するため Android Auto を切断しました。ホーム画面から接続し直してください。</string>
     <string name="static_bssid_title">静的 BSSID</string>
@@ -699,4 +711,28 @@
     <string name="drive_reset_max">最大値をリセット</string>
     <string name="drive_set_level">ここを水平に設定</string>
     <string name="drive_max_reset_done">最大値をリセットしました</string>
+    <string name="ui_style_title">テーマ</string>
+    <string name="ui_style_material_desc">トーンのあるカードと丸い形</string>
+    <string name="ui_style_hairline_desc">細い線と軽やかな数字</string>
+    <string name="ui_style_soft_depth_desc">重なりのあるカードと太い数字</string>
+    <string name="ui_style_instrument_desc">等幅数字の計器風デザイン</string>
+    <string name="ui_style_mode_hint">ダーク／ライトの表示はダークモード設定で切り替えます。</string>
+    <string name="ride_lean_side_left">◀ 左</string>
+    <string name="ride_lean_side_right">右 ▶</string>
+    <string name="ride_lean_side_level">水平</string>
+    <string name="ride_gforce_dir_acc">加速</string>
+    <string name="ride_gforce_dir_brake">減速</string>
+    <string name="drive_gforce_total">合計</string>
+    <string name="update_title">新しいバージョンがあります</string>
+    <string name="update_message">CEONIX Headunit の新しいバージョンが Google Play で公開されています。今すぐ更新して、最新の改善と修正をご利用ください。</string>
+    <string name="update_now">更新</string>
+    <string name="ride_lock">走行中の画面ロック</string>
+    <string name="ride_lock_off">オフ</string>
+    <string name="ride_lock_hint">走行中のタッチや雨粒を無視します</string>
+    <string name="ride_lock_seconds">%1$d 秒</string>
+    <string name="ride_lock_value">%2$s 以上で、%1$d 秒間タッチがないとロック</string>
+    <string name="ride_lock_locked">画面ロック中</string>
+    <string name="ride_lock_hold">長押しで解除</string>
+    <string name="glove_mode">グローブモード</string>
+    <string name="glove_mode_description">走行画面下部のボタンを大きくします</string>
 </resources>

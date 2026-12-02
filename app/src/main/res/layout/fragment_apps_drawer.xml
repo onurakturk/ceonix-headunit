@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/m3_bg">
+    android:background="?attr/cx_bg">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:elevation="0dp"
-        android:background="@color/m3_surface_container">
+        android:background="?attr/cx_surface_container">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
@@ -18,8 +18,8 @@
             android:layout_height="?attr/actionBarSize"
             app:title="@string/apps_drawer_title"
             app:navigationIcon="@drawable/ic_arrow_back_white"
-            app:titleTextColor="@color/m3_on_surface"
-            app:navigationIconTint="@color/m3_on_surface" />
+            app:titleTextColor="?attr/cx_on_surface"
+            app:navigationIconTint="?attr/cx_on_surface" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -30,7 +30,7 @@
         android:layout_marginTop="80dp"
         android:gravity="center"
         android:text="@string/apps_no_launchable"
-        android:textColor="@color/m3_on_surface_variant"
+        android:textColor="?attr/cx_on_surface_variant"
         android:textSize="20sp"
         android:visibility="gone" />
 

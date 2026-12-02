@@ -97,8 +97,8 @@ android {
         applicationId = "com.ceonix.headunit"
         minSdk = 16
         targetSdk = 36
-        versionCode = 173
-        versionName = "1.3.20"
+        versionCode = 218
+        versionName = "1.4.0"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
@@ -216,6 +216,9 @@ android {
 // because the playstoreImplementation configuration only exists once the flavour does.
 dependencies {
     "playstoreImplementation"(project(":licensing"))
+
+    // Asks the Play Store app whether a newer version is out (UpdateChecker). Detection only.
+    "playstoreImplementation"("com.google.android.play:app-update:2.1.0")
 
     // Conscrypt: only installed below API 21 (ConscryptInitializer.isNeededForTls12), and reached
     // only through reflection. The Play build is minSdk 21, so there it never ran — and Play

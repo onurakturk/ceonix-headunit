@@ -17,7 +17,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/m3_bg">
+    android:background="?attr/cx_bg">
 
     <!-- Same decorative backdrop as Home and Ride, so this screen belongs to them. -->
     <View
@@ -43,8 +43,8 @@
                 android:layout_height="?attr/actionBarSize"
                 app:title="@string/permission_dashboard_title"
                 app:navigationIcon="@drawable/ic_arrow_back_white"
-                app:titleTextColor="@color/m3_on_surface"
-                app:navigationIconTint="@color/m3_on_surface" />
+                app:titleTextColor="?attr/cx_on_surface"
+                app:navigationIconTint="?attr/cx_on_surface" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -63,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/permission_welcome_title"
-                android:textColor="@color/m3_on_surface"
+                android:textColor="?attr/cx_on_surface"
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -73,7 +73,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/permission_welcome_subtitle"
-                android:textColor="@color/m3_on_surface_variant"
+                android:textColor="?attr/cx_on_surface_variant"
                 android:textSize="15sp" />
 
         </LinearLayout>

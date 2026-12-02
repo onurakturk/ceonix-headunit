@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The fixed frame of every interface style, Mi 9T and up. See values/dimens_bar.xml. -->
+<resources>
+    <dimen name="bar_status_h">62dp</dimen>
+    <dimen name="bar_status_pad">22dp</dimen>
+    <dimen name="bar_logo">26dp</dimen>
+    <dimen name="bar_clock_gap">12dp</dimen>
+    <dimen name="bar_clock_text">29sp</dimen>
+    <dimen name="bar_chip">40dp</dimen>
+    <dimen name="bar_chip_pad">10dp</dimen>
+    <dimen name="bar_chip_gap">10dp</dimen>
+    <dimen name="bar_divider_h">20dp</dimen>
+    <dimen name="bar_divider_start">14dp</dimen>
+    <dimen name="bar_divider_end">4dp</dimen>
+    <dimen name="bar_battery_pill_w">96dp</dimen>
+    <dimen name="bar_battery_w">31dp</dimen>
+    <dimen name="bar_battery_w_icon">24dp</dimen>
+    <dimen name="bar_battery_h">24dp</dimen>
+    <dimen name="bar_battery_gap">8dp</dimen>
+    <dimen name="bar_battery_text">16sp</dimen>
+
+    <dimen name="bar_content_top">4dp</dimen>
+
+    <dimen name="bar_nav">50dp</dimen>
+    <dimen name="bar_nav_margin">15dp</dimen>
+    <dimen name="bar_nav_wide">70dp</dimen>
+    <dimen name="bar_nav_wide_margin">5dp</dimen>
+    <dimen name="bar_nav_pad">12dp</dimen>
+    <dimen name="bar_nav_top">8dp</dimen>
+    <dimen name="bar_nav_bottom">16dp</dimen>
+
+    <dimen name="bar_nav_glove">60dp</dimen>
+    <dimen name="bar_nav_glove_pad">15dp</dimen>
+    <dimen name="bar_nav_glove_gap">7dp</dimen>
+</resources>

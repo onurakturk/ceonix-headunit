@@ -219,8 +219,9 @@
     <string name="forced_scale_description">Javítja a méretezési problémákat egyes régebbi, SurfaceView-t használó eszközökön. Csak akkor használja, ha a kép torz vagy eltolt.</string>
 
     <string name="category_audio">Hang</string>
-    <string name="enable_audio_sink">Hang fogadása</string>
-    <string name="enable_audio_sink_description">Ha nincs engedélyezve, a fejegység nem kap hangot. A hang a telefonon fog szólni.</string>
+    <string name="audio_output">Hangkimenet</string>
+    <string name="audio_output_phone">Telefon</string>
+    <string name="audio_output_headunit">Fejegység – a hang erről az eszközről szól</string>
     <string name="separate_audio_streams">Különálló hangfolyamok</string>
     <string name="separate_audio_streams_description">Különálló hangcsatornák a zene, a hívások és az értesítések számára az egységes multimédia folyam helyett (előfordulhat, hogy néhány eszközön nem működik megfelelően).</string>
     <string name="use_aac_audio">AAC hang használata</string>
@@ -430,10 +431,14 @@
     <string name="connecting_to_nearby">Csatlakozás: %s…</string>
 
     <string name="exit_dialog_title">Kilépés az Android Auto-ból</string>
+    <string name="exit_hint_title">Így léphet ki az Android Autóból</string>
+    <string name="exit_hint_gesture">Húzza be az ujját a képernyő bal vagy jobb széléről. Megnyílik a Kilépés menü, ahol kiléphet az Android Autóból vagy szüneteltetheti.</string>
+    <string name="exit_hint_nav_bar">Húzza be az ujját a jelölt szélről a navigációs gombok megjelenítéséhez, majd koppintson a Vissza gombra. Megnyílik a Kilépés menü, ahol kiléphet az Android Autóból vagy szüneteltetheti.</string>
+    <string name="exit_hint_key">Nyomja meg a Vissza gombot. Megnyílik a Kilépés menü, ahol kiléphet az Android Autóból vagy szüneteltetheti.</string>
+    <string name="exit_hint_ok">Értem</string>
     <string name="exit_dialog_stop">Kapcsolat leállítása</string>
     <string name="exit_dialog_pip">Kép a képben (PiP)</string>
     <string name="exit_dialog_background">Áthelyezés a háttérbe</string>
-    <string name="gesture_hint">Tipp: Legyintsen 2 ujjal a bal szélről a kilépés menü megnyitásához.</string>
     <string name="audio_latency_multiplier">Audio késleltetési szorzó</string>
     <string name="audio_latency_multiplier_description">Audió pufferméret beállítása (Alacsonyabb = kisebb késleltetés, Magasabb = kevesebb akadozás)</string>
     <string name="audio_queue_capacity">Audió sor kapacitása (Backpressure)</string>
@@ -562,7 +567,7 @@
     <string name="apps_drawer_title">Alkalmazások</string>
     <string name="apps_no_launchable">Nincs alkalmazás</string>
     <string name="battery">Akkumulátor</string>
-    <string name="ui_size">Felület mérete</string>
+    <string name="ui_size">Android Auto felület mérete</string>
     <string name="units">Mértékegységek</string>
     <string name="units_auto">Automatikus</string>
     <string name="units_metric">Metrikus (km/h, m)</string>
@@ -609,13 +614,20 @@
     <string name="wifi_setup_listen">Figyelés a telefonra</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Kijelző</string>
+    <string name="screen_settings">Képernyő beállításai</string>
+    <string name="screen_settings_description">Sötét mód, képernyőzár, Android Auto méret és elrendezés</string>
     <string name="category_connection">Kapcsolat</string>
+    <string name="connection_settings">Kapcsolat beállításai</string>
+    <string name="connection_settings_description">Folyamatos kapcsolat, automatikus indítás és csatlakozás</string>
     <string name="settings_hub_general_desc">Indító, automatikus indítás, nyelv és járműadatok</string>
-    <string name="settings_hub_display_desc">Felületméret, sötét mód, képernyőelrendezés, mértékegységek és óra</string>
+    <string name="settings_hub_display_desc">Téma, felületméret, sötét mód, képernyőelrendezés, mértékegységek és óra</string>
     <string name="settings_hub_audio_desc">Hol szól az Android Auto hangja</string>
     <string name="settings_hub_connection_desc">Wi-Fi beállítás — a cím, amire az Android Autónak szüksége van</string>
     <string name="settings_hub_backup_desc">Beállítások exportálása és importálása</string>
     <string name="settings_hub_advanced_desc">Haladó beállítások, diagnosztika és visszaállítás</string>
+    <string name="advanced_unlock_steps_left">Hátralévő lépések a speciális beállítások feloldásáig: %1$d</string>
+    <string name="advanced_unlocked">Speciális beállítások feloldva</string>
+    <string name="advanced_already_unlocked">A speciális beállítások már fel vannak oldva</string>
     <string name="settings_hub_info_desc">Alkalmazás verziója</string>
     <string name="settings_session_restart_notice">Az Android Auto lecsatlakozott, hogy a módosítás érvénybe lépjen. Csatlakozz újra a kezdőképernyőről.</string>
     <string name="static_bssid_title">Statikus BSSID</string>
@@ -690,4 +702,28 @@
     <string name="drive_reset_max">Maximumok nullázása</string>
     <string name="drive_set_level">Itt vízszintes</string>
     <string name="drive_max_reset_done">Maximumok nullázva</string>
+    <string name="ui_style_title">Téma</string>
+    <string name="ui_style_material_desc">Tónusos kártyák és lekerekített formák</string>
+    <string name="ui_style_hairline_desc">Vékony vonalak és könnyed számok</string>
+    <string name="ui_style_soft_depth_desc">Rétegzett kártyák és erős számok</string>
+    <string name="ui_style_instrument_desc">Technikai műszerek fix szélességű számokkal</string>
+    <string name="ui_style_mode_hint">A sötét vagy világos megjelenés a Sötét mód beállításokban állítható.</string>
+    <string name="ride_lean_side_left">◀ BAL</string>
+    <string name="ride_lean_side_right">JOBB ▶</string>
+    <string name="ride_lean_side_level">EGYENES</string>
+    <string name="ride_gforce_dir_acc">GYORS.</string>
+    <string name="ride_gforce_dir_brake">FÉK</string>
+    <string name="drive_gforce_total">ÖSSZES</string>
+    <string name="update_title">Új verzió érhető el</string>
+    <string name="update_message">A CEONIX Headunit újabb verziója elérhető a Google Playen. Frissítsen most a legújabb fejlesztésekért és javításokért.</string>
+    <string name="update_now">Frissítés</string>
+    <string name="ride_lock">Képernyőzár menet közben</string>
+    <string name="ride_lock_off">Ki</string>
+    <string name="ride_lock_hint">menet közben nem reagál az érintésre, az esőre sem</string>
+    <string name="ride_lock_seconds">%1$d másodperc</string>
+    <string name="ride_lock_value">Zárol %1$d másodperc érintés nélkül, %2$s felett</string>
+    <string name="ride_lock_locked">Képernyő zárolva</string>
+    <string name="ride_lock_hold">Tartsa nyomva a feloldáshoz</string>
+    <string name="glove_mode">Kesztyűmód</string>
+    <string name="glove_mode_description">Nagyobb gombok a Menet képernyő alján</string>
 </resources>

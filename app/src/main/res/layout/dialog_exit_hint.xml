@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    "How to leave Android Auto" card (v1.3.62, ExitHint). Picture height comes from @dimen so the
+    card fits a 316 dp tall landscape screen (Mi A3); the ScrollView is only a backstop for an
+    unusually short screen or a large font scale.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp">
+
+        <com.andrerinas.headunitrevived.aap.ExitHintView
+            android:id="@+id/exit_hint_picture"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/exit_hint_picture_height" />
+
+        <TextView
+            android:id="@+id/exit_hint_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:maxWidth="420dp"
+            android:textColor="?attr/cx_on_surface"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</ScrollView>

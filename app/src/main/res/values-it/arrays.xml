@@ -5,7 +5,7 @@
         <item>Chiaro</item>
         <item>Scuro</item>
         <item>Ora manuale</item>
-        <item>Sensore di luce</item>
+        <item>Auto (Sensore di luce)</item>
         <item>Luminosità dello schermo</item>
         <item>Segnale fari auto (ILL+)</item>
     </string-array>
@@ -17,7 +17,7 @@
         <item>Extra scuro</item>
         <item>Auto (Alba/Tramonto)</item>
         <item>Ora manuale</item>
-        <item>Sensore di luce</item>
+        <item>Auto (Sensore di luce)</item>
         <item>Luminosità dello schermo</item>
         <item>Segnale fari auto (ILL+)</item>
     </string-array>

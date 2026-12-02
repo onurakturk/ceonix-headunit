@@ -1,10 +1,13 @@
 package com.andrerinas.headunitrevived.main.ride
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import android.content.Context
 import android.location.Location
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import com.andrerinas.headunitrevived.sensors.AltitudeTracker
 import com.andrerinas.headunitrevived.utils.ClockText
 import com.andrerinas.headunitrevived.utils.SunTimes
@@ -27,6 +30,11 @@ import java.util.Calendar
  * persisted wire format, and changing it would silently reset every rider page choice.
  */
 class SunsetCard : RideCard(ID, R.layout.item_ride_card_sunset) {
+
+    override fun layoutFor(context: Context): Int = ThemeStyles.layout(context, layoutRes,
+        hairline = R.layout.item_ride_card_sunset_hairline,
+        softDepth = R.layout.item_ride_card_sunset_softdepth,
+        instrument = R.layout.item_ride_card_sunset_instrument)
 
     private var tvSunsetTime: TextView? = null
     private var tvSunsetSub: TextView? = null
@@ -72,15 +80,15 @@ class SunsetCard : RideCard(ID, R.layout.item_ride_card_sunset) {
     }
 
     override fun render(t: RideTelemetry) {
-        altitude.render(t.frameDtSec, t.speedKmh, t.imperial)
+        altitude.render(t.frameDtSec, t.speedKmh, t.imperial, t.demo)
 
         val tvTime = tvSunsetTime ?: return
         val tvSub = tvSunsetSub ?: return
         val headlight = ivHeadlight ?: return
         val ctx = tvTime.context
 
-        val sunsetCol = ContextCompat.getColor(ctx, R.color.m3_sunset)
-        val neutralCol = ContextCompat.getColor(ctx, R.color.m3_on_surface)
+        val sunsetCol = ctx.themeColor(R.attr.cx_sunset)
+        val neutralCol = ctx.themeColor(R.attr.cx_on_surface)
 
         if (!haveLocation) {
             tvTime.text = ctx.getString(R.string.ride_no_signal)

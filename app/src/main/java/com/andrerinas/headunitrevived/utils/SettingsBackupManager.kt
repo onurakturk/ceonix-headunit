@@ -54,7 +54,10 @@ object SettingsBackupManager {
         "aa-ui-size" to ValueType.INT,
         "stretch_to_fill" to ValueType.BOOLEAN,
         "unit-system" to ValueType.INT,
+        "ui-style" to ValueType.INT,
         "time-format" to ValueType.INT,
+        "ride-lock-seconds" to ValueType.INT,
+        "ride-glove-mode" to ValueType.BOOLEAN,
         "forced_scale" to ValueType.BOOLEAN,
         "mic-sample-rate" to ValueType.INT,
         "gps-navigation" to ValueType.BOOLEAN,
@@ -123,6 +126,7 @@ object SettingsBackupManager {
         "aa-monochrome-enabled" to ValueType.BOOLEAN,
         "aa-desaturation-level" to ValueType.INT,
         "app-theme" to ValueType.INT,
+        "app-theme-auto-choice" to ValueType.INT,
         // Which card the Ride screen's third slot shows. A genuine preference, so it is backed up
         // and cleared by Reset - unlike lean-max-*, which is ride state and deliberately absent.
         Settings.KEY_RIDE_CARD_ID to ValueType.STRING,

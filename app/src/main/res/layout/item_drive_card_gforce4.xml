@@ -22,8 +22,10 @@
         android:layout_gravity="top|start"
         android:layout_marginStart="18dp"
         android:layout_marginTop="18dp"
+        android:ellipsize="end"
+        android:maxLines="1"
         android:text="@string/ride_gforce"
-        android:textColor="@color/m3_primary"
+        android:textColor="?attr/cx_primary"
         android:textSize="13sp"
         android:textStyle="bold"
         android:letterSpacing="0.14" />

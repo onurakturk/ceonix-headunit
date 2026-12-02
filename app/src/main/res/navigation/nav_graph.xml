@@ -141,6 +141,13 @@
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
         <action
+            android:id="@+id/action_settingsFragment_to_uiStyleFragment"
+            app:destination="@id/uiStyleFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
             android:id="@+id/action_settingsFragment_to_darkModeFragment"
             app:destination="@id/darkModeFragment"
             app:enterAnim="@anim/slide_in_right"
@@ -203,6 +210,19 @@
         android:id="@+id/autoConnectFragment"
         android:name="com.andrerinas.headunitrevived.main.AutoConnectFragment"
         android:label="@string/auto_connect_settings" />
+
+    <fragment
+        android:id="@+id/uiStyleFragment"
+        android:name="com.andrerinas.headunitrevived.main.UiStyleFragment"
+        android:label="@string/ui_style_title">
+        <action
+            android:id="@+id/action_uiStyleFragment_to_darkModeFragment"
+            app:destination="@id/darkModeFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
 
     <fragment
         android:id="@+id/darkModeFragment"

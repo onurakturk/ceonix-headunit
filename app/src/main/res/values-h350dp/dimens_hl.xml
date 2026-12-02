@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hairline style sizes, full height (Mi9T). See values/dimens_hl.xml. -->
+<resources>
+    <dimen name="hl_home_icon">32dp</dimen>
+    <dimen name="hl_home_label">19sp</dimen>
+    <dimen name="hl_speed_text">104sp</dimen>
+    <dimen name="hl_lean_text">62sp</dimen>
+    <dimen name="hl_degree_text">32sp</dimen>
+    <dimen name="hl_max_text">22sp</dimen>
+    <dimen name="hl_value_text">42sp</dimen>
+    <dimen name="hl_sunset_text">32sp</dimen>
+    <dimen name="hl_label_text">10sp</dimen>
+    <dimen name="hl_unit_text">11sp</dimen>
+    <dimen name="hl_small_text">12sp</dimen>
+    <dimen name="hl_card_pad">18dp</dimen>
+    <dimen name="hl_unit_gap">-18dp</dimen>
+    <dimen name="hl_deg_offset">6dp</dimen>
+    <dimen name="drive_compass">52dp</dimen>
+</resources>

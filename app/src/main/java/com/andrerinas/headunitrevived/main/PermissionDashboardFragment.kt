@@ -1,5 +1,7 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import com.andrerinas.headunitrevived.utils.themeColorList
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -159,14 +161,10 @@ class PermissionDashboardFragment : Fragment() {
         // Gold once nothing blocks a connection; neutral while something does. Deliberately still
         // clickable in the neutral state — it is the manual re-check, which is the only way out
         // when a ROM reports a special-access grant late.
-        actionButton.backgroundTintList = ContextCompat.getColorStateList(
-            context,
-            if (ready) R.color.brand_accent else R.color.m3_surface_container_high
+        actionButton.backgroundTintList = context.themeColorList(if (ready) R.attr.cx_primary else R.attr.cx_surface_container_high
         )
         actionButton.setTextColor(
-            ContextCompat.getColor(
-                context,
-                if (ready) R.color.brand_on_accent else R.color.m3_on_surface_variant
+            context.themeColor(if (ready) R.attr.cx_on_primary else R.attr.cx_on_surface_variant
             )
         )
     }

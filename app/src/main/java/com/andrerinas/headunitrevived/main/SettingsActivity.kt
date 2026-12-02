@@ -11,6 +11,7 @@ import com.andrerinas.headunitrevived.R
 import com.andrerinas.headunitrevived.app.BaseActivity
 import com.andrerinas.headunitrevived.utils.Settings
 import com.andrerinas.headunitrevived.utils.SystemUI
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 
 class SettingsActivity : BaseActivity() {
 
@@ -19,6 +20,7 @@ class SettingsActivity : BaseActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        ThemeStyles.apply(this)
         val appSettings = Settings(this)
         val isNightActive = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         if (appSettings.appTheme == Settings.AppTheme.EXTREME_DARK ||

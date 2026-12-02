@@ -69,6 +69,10 @@ class SettingsFragment : Fragment() {
     // those blocks are long and unchanged.
     private var showDeveloperCategories: Boolean = false
 
+    // Info › Version tap counter for unlocking Advanced (v1.3.59); per screen visit, like Android.
+    private var versionTaps = 0
+    private var versionToast: Toast? = null
+
     private var pendingStorageAction: (() -> Unit)? = null
 
     private val bluetoothPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
@@ -156,7 +160,9 @@ class SettingsFragment : Fragment() {
         toolbar.title = getString(
             when (section) {
                 SECTION_GENERAL -> R.string.category_general
+                SECTION_CONNECTION_SETTINGS -> R.string.connection_settings
                 SECTION_DISPLAY -> R.string.category_display
+                SECTION_SCREEN_SETTINGS -> R.string.screen_settings
                 SECTION_AUDIO -> R.string.category_audio
                 SECTION_BACKUP -> R.string.category_backup
                 SECTION_INFO -> R.string.category_info
@@ -227,7 +233,9 @@ class SettingsFragment : Fragment() {
         when (section) {
             SECTION_ROOT -> addRootTiles(items)
             SECTION_GENERAL -> addGeneralItems(items)
+            SECTION_CONNECTION_SETTINGS -> addConnectionSettingsItems(items)
             SECTION_DISPLAY -> addDisplayItems(items)
+            SECTION_SCREEN_SETTINGS -> addScreenSettingsItems(items)
             SECTION_AUDIO -> addAudioItems(items)
             SECTION_BACKUP -> addBackupItems(items)
             SECTION_INFO -> addInfoItems(items)
@@ -288,13 +296,17 @@ class SettingsFragment : Fragment() {
             onClick = { openSection(SECTION_BACKUP) }
         ))
 
-        items.add(SettingItem.NavTile(
-            stableId = "tileAdvanced",
-            iconResId = R.drawable.ic_m3_advanced,
-            titleResId = R.string.category_advanced,
-            subtitleResId = R.string.settings_hub_advanced_desc,
-            onClick = { openSection(SECTION_DEVELOPER) }
-        ))
+        // Hidden until Info › Version is tapped seven times (v1.3.59), like Android's
+        // developer options, so nobody wanders in by accident.
+        if (settings.developerMenuUnlocked) {
+            items.add(SettingItem.NavTile(
+                stableId = "tileAdvanced",
+                iconResId = R.drawable.ic_m3_advanced,
+                titleResId = R.string.category_advanced,
+                subtitleResId = R.string.settings_hub_advanced_desc,
+                onClick = { openSection(SECTION_DEVELOPER) }
+            ))
+        }
 
         items.add(SettingItem.NavTile(
             stableId = "tileInfo",
@@ -325,12 +337,37 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    /**
+     * Seven taps on Version unlock Settings › Advanced for good (until Reset). The last few
+     * taps count down, as Android does for its developer options.
+     */
+    private fun onVersionTapped() {
+        val context = context ?: return
+        if (settings.developerMenuUnlocked) {
+            versionToast?.cancel()
+            versionToast = Toast.makeText(context, R.string.advanced_already_unlocked, Toast.LENGTH_SHORT).also { it.show() }
+            return
+        }
+        versionTaps++
+        val left = VERSION_TAPS_TO_UNLOCK - versionTaps
+        versionToast?.cancel()
+        if (left <= 0) {
+            settings.developerMenuUnlocked = true
+            versionTaps = 0
+            AppLog.i("SettingsFragment: Advanced settings unlocked from Info › Version")
+            versionToast = Toast.makeText(context, R.string.advanced_unlocked, Toast.LENGTH_LONG).also { it.show() }
+        } else if (left <= 4) {
+            versionToast = Toast.makeText(context, getString(R.string.advanced_unlock_steps_left, left), Toast.LENGTH_SHORT)
+                .also { it.show() }
+        }
+    }
+
     private fun addInfoItems(items: MutableList<SettingItem>) {
         items.add(SettingItem.SettingEntry(
             stableId = "version",
             nameResId = R.string.version,
             value = BuildConfig.VERSION_NAME,
-            onClick = { /* Read only */ }
+            onClick = { onVersionTapped() }
         ))
 
         if (LicenseGuard.enforced) {
@@ -384,7 +421,34 @@ class SettingsFragment : Fragment() {
     }
 
     /** Display: how Android Auto and the app itself are drawn. */
+    /** Display (S1.2), v1.3.57: Theme · Screen Settings (S1.2.2) · Units · Clock format. */
     private fun addDisplayItems(items: MutableList<SettingItem>) {
+        addThemeItem(items)
+
+        items.add(SettingItem.SettingEntry(
+            stableId = "screenSettings",
+            nameResId = R.string.screen_settings,
+            value = getString(R.string.screen_settings_description),
+            onClick = { openSection(SECTION_SCREEN_SETTINGS) }
+        ))
+
+        addUnitsItem(items)
+        addClockFormatItem(items)
+    }
+
+    /**
+     * Display › Screen Settings (S1.2.2), v1.3.57: Dark Mode Settings · Glove mode (motorcycle
+     * only) · Android Auto Interface Size · Screen lock while moving · Screen mode · Stretch.
+     */
+    private fun addScreenSettingsItems(items: MutableList<SettingItem>) {
+        addDarkModeItem(items)
+        addGloveModeItem(items)
+        addInterfaceSizeItem(items)
+        addRideLockItem(items)
+        addScreenModeItems(items)
+    }
+
+    private fun addInterfaceSizeItem(items: MutableList<SettingItem>) {
         // Interface size — how large Android Auto draws its own controls. Picks the resolution and
         // density together; needs a reconnect because density only travels in the handshake.
         items.add(SettingItem.SettingEntry(
@@ -405,7 +469,20 @@ class SettingsFragment : Fragment() {
                     .show()
             }
         ))
+    }
 
+    private fun addThemeItem(items: MutableList<SettingItem>) {
+        // Theme — the interface style (Material / Hairline / Soft Depth / Instrument). Its own
+        // screen, because the choice is made by looking at the previews.
+        items.add(SettingItem.SettingEntry(
+            stableId = "uiStyle",
+            nameResId = R.string.ui_style_title,
+            value = getString(settings.uiStyle.labelRes),
+            onClick = { navigateSafely(R.id.action_settingsFragment_to_uiStyleFragment) }
+        ))
+    }
+
+    private fun addDarkModeItem(items: MutableList<SettingItem>) {
         // Read through the helpers: the translated arrays are shorter than the base one, so
         // indexing them by the enum value threw for anyone on a mode past their array's end.
         val darkModeValue = "${getString(R.string.app_theme_short)}: " +
@@ -418,7 +495,10 @@ class SettingsFragment : Fragment() {
             value = darkModeValue,
             onClick = { navigateSafely(R.id.action_settingsFragment_to_darkModeFragment) }
         ))
+    }
 
+    /** Screen mode followed by Stretch to fill screen. */
+    private fun addScreenModeItems(items: MutableList<SettingItem>) {
         // Screen mode — persists immediately (Rescue Mode) and recreates the activity.
         items.add(SettingItem.SettingEntry(
             stableId = "startInFullscreenMode",
@@ -471,8 +551,10 @@ class SettingsFragment : Fragment() {
                 updateSettingsList()
             }
         ))
+    }
 
-        // Units — speed and altitude on the Ride / Drive screens. Display only, read when those
+    private fun addUnitsItem(items: MutableList<SettingItem>) {
+        // Units —speed and altitude on the Ride / Drive screens. Display only, read when those
         // screens resume, so no session restart. AUTO shows what the region resolved to.
         val unitSystem = settings.unitSystem
         val unitsValue = if (unitSystem == Settings.UnitSystem.AUTO) {
@@ -499,7 +581,9 @@ class SettingsFragment : Fragment() {
                     .show()
             }
         ))
+    }
 
+    private fun addClockFormatItem(items: MutableList<SettingItem>) {
         // Clock format — the status bar clock and the sunset time. AUTO follows Android's 24-hour
         // setting and shows what it resolved to; read when those screens resume.
         val timeFormat = settings.timeFormat
@@ -528,17 +612,82 @@ class SettingsFragment : Fragment() {
         ))
     }
 
+    private fun addGloveModeItem(items: MutableList<SettingItem>) {
+        // Glove mode — larger bottom-row buttons on Ride. Drive does not have it.
+        if (!settings.isCar) {
+            items.add(SettingItem.ToggleSettingEntry(
+                stableId = "gloveMode",
+                nameResId = R.string.glove_mode,
+                descriptionResId = R.string.glove_mode_description,
+                isChecked = settings.rideGloveMode,
+                onCheckedChanged = { isChecked ->
+                    settings.rideGloveMode = isChecked
+                    applyChange()
+                    updateSettingsList()
+                }
+            ))
+        }
+    }
+
+    private fun addRideLockItem(items: MutableList<SettingItem>) {
+        // Screen lock while moving (RideLock). Takes effect at once, no session restart.
+        val lockSeconds = settings.rideLockSeconds
+        val lockValue = if (lockSeconds == 0) {
+            "${getString(R.string.ride_lock_off)} · ${getString(R.string.ride_lock_hint)}"
+        } else {
+            val speed = getString(if (settings.usesImperial()) R.string.ride_lock_speed_mph else R.string.ride_lock_speed_kmh)
+            getString(R.string.ride_lock_value, lockSeconds, speed)
+        }
+        items.add(SettingItem.SettingEntry(
+            stableId = "rideLock",
+            nameResId = R.string.ride_lock,
+            value = lockValue,
+            onClick = { _ ->
+                val options = listOf(0, 15, 30, 60)
+                val labels = options.map {
+                    if (it == 0) getString(R.string.ride_lock_off) else getString(R.string.ride_lock_seconds, it)
+                }.toTypedArray()
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.ride_lock)
+                    .setSingleChoiceItems(labels, options.indexOf(settings.rideLockSeconds)) { dialog, which ->
+                        settings.rideLockSeconds = options[which]
+                        RideLock.onSettingChanged(requireContext())
+                        applyChange()
+                        dialog.dismiss()
+                        updateSettingsList()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        ))
+    }
+
     /** Audio: where Android Auto's sound comes out. The rest lives in Developer Settings. */
     private fun addAudioItems(items: MutableList<SettingItem>) {
-        items.add(SettingItem.ToggleSettingEntry(
+        // Audio output (was the "Audio Sink" toggle, v1.3.58): a two-way choice reads better than
+        // a switch nobody could name. Phone = enableAudioSink false (the first-install default,
+        // v1.3.39), Head unit = true. Same setting, same session restart as before.
+        val audioOutputLabels = arrayOf(
+            getString(R.string.audio_output_phone),
+            getString(R.string.audio_output_headunit)
+        )
+        items.add(SettingItem.SettingEntry(
             stableId = "enableAudioSink",
-            nameResId = R.string.enable_audio_sink,
-            descriptionResId = R.string.enable_audio_sink_description,
-            isChecked = settings.enableAudioSink,
-            onCheckedChanged = { isChecked ->
-                settings.enableAudioSink = isChecked
-                applyChange(needsSessionRestart = true)
-                updateSettingsList()
+            nameResId = R.string.audio_output,
+            value = audioOutputLabels[if (settings.enableAudioSink) 1 else 0],
+            onClick = { _ ->
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.audio_output)
+                    .setSingleChoiceItems(audioOutputLabels, if (settings.enableAudioSink) 1 else 0) { dialog, which ->
+                        dialog.dismiss()
+                        val toHeadUnit = which == 1
+                        if (toHeadUnit == settings.enableAudioSink) return@setSingleChoiceItems
+                        settings.enableAudioSink = toHeadUnit
+                        applyChange(needsSessionRestart = true)
+                        updateSettingsList()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
             }
         ))
 
@@ -557,22 +706,55 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    /**
+     * General (S1.1), v1.3.56 order: Launcher Mode · App Language · Vehicle type · Vehicle
+     * information · Connection Settings (S1.1.5, its own slice) · Permissions.
+     */
     private fun addGeneralItems(items: MutableList<SettingItem>) {
-        // First in the section, and its summary is live on purpose. The dashboard stops offering
-        // itself once the rider dismisses it with Continue, so for recommended gaps this row is
-        // the only place they stay visible.
+        items.add(SettingItem.SettingEntry(
+            stableId = "launcherModeSettings",
+            nameResId = R.string.launcher_mode_settings,
+            value = getString(R.string.launcher_mode_settings_summary),
+            onClick = { navigateSafely(R.id.action_settingsFragment_to_launcherModeFragment) }
+        ))
+
+        addAppLanguageItem(items)
+        addVehicleTypeItem(items)
+
+        items.add(SettingItem.SettingEntry(
+            stableId = "vehicleInfoSettings",
+            nameResId = R.string.vehicle_info_settings,
+            value = getString(R.string.vehicle_info_settings_description),
+            onClick = { navigateSafely(R.id.action_settingsFragment_to_vehicleInfoFragment) }
+        ))
+
+        items.add(SettingItem.SettingEntry(
+            stableId = "connectionSettings",
+            nameResId = R.string.connection_settings,
+            value = getString(R.string.connection_settings_description),
+            onClick = { openSection(SECTION_CONNECTION_SETTINGS) }
+        ))
+
+        // Its summary is live on purpose: the dashboard stops offering itself once the rider
+        // dismisses it with Continue, so for recommended gaps this row is the only place they
+        // stay visible.
         items.add(SettingItem.SettingEntry(
             stableId = "permissionDashboard",
             nameResId = R.string.permission_dashboard_title,
             value = getPermissionSummary(),
             onClick = { navigateSafely(R.id.action_settingsFragment_to_permissionDashboardFragment) }
         ))
+    }
 
-        items.add(SettingItem.SettingEntry(
-            stableId = "launcherModeSettings",
-            nameResId = R.string.launcher_mode_settings,
-            value = getString(R.string.launcher_mode_settings_summary),
-            onClick = { navigateSafely(R.id.action_settingsFragment_to_launcherModeFragment) }
+    /** General › Connection Settings (S1.1.5): the three rows that decide when AA comes up. */
+    private fun addConnectionSettingsItems(items: MutableList<SettingItem>) {
+        // Read when the phone ends a session; nothing to restart, applies to the next disconnect.
+        items.add(SettingItem.ToggleSettingEntry(
+            stableId = "stayConnected",
+            nameResId = R.string.stay_connected,
+            descriptionResId = R.string.stay_connected_description,
+            isChecked = settings.stayConnected,
+            onCheckedChanged = { isChecked -> settings.stayConnected = isChecked }
         ))
 
         items.add(SettingItem.SettingEntry(
@@ -588,7 +770,9 @@ class SettingsFragment : Fragment() {
             value = getAutoConnectSummary(),
             onClick = { navigateSafely(R.id.action_settingsFragment_to_autoConnectFragment) }
         ))
+    }
 
+    private fun addVehicleTypeItem(items: MutableList<SettingItem>) {
         // Picks the dashboard Home opens (Ride or Drive) and which estimators Android Auto keeps
         // running in the background. Nothing to restart: both are read the next time they are used.
         items.add(SettingItem.SettingEntry(
@@ -609,16 +793,9 @@ class SettingsFragment : Fragment() {
                     .show()
             }
         ))
+    }
 
-        // Read when the phone ends a session; nothing to restart, applies to the next disconnect.
-        items.add(SettingItem.ToggleSettingEntry(
-            stableId = "stayConnected",
-            nameResId = R.string.stay_connected,
-            descriptionResId = R.string.stay_connected_description,
-            isChecked = settings.stayConnected,
-            onCheckedChanged = { isChecked -> settings.stayConnected = isChecked }
-        ))
-
+    private fun addAppLanguageItem(items: MutableList<SettingItem>) {
         // Language Selector
         val availableLocales = LocaleHelper.getAvailableLocales(requireContext())
         val currentLocale = LocaleHelper.stringToLocale(settings.appLanguage ?: "")
@@ -655,13 +832,6 @@ class SettingsFragment : Fragment() {
                     .show()
             }
         ))
-
-        items.add(SettingItem.SettingEntry(
-            stableId = "vehicleInfoSettings",
-            nameResId = R.string.vehicle_info_settings,
-            value = getString(R.string.vehicle_info_settings_description),
-            onClick = { navigateSafely(R.id.action_settingsFragment_to_vehicleInfoFragment) }
-        ))
     }
 
     /**
@@ -670,6 +840,10 @@ class SettingsFragment : Fragment() {
      */
     private fun addDeveloperItems(items: MutableList<SettingItem>) {
         if (showDeveloperCategories) {
+        // Wireless Connection: hidden since v1.3.55. With the mode fixed at Native its only
+        // visible row was Bluetooth Adapter, which nobody on a single-radio device needs and
+        // which breaks Bluetooth if set wrong. The stored value keeps working.
+        if (SHOW_WIRELESS_CATEGORY) {
         // --- Wireless Connection ---
         items.add(SettingItem.CategoryHeader("wirelessConnection", R.string.category_wireless))
 
@@ -788,6 +962,7 @@ class SettingsFragment : Fragment() {
                 }
             }
         }
+        } // end SHOW_WIRELESS_CATEGORY
 
         // No Static BSSID row here: it lives on the Wi-Fi Setup screen (Settings › Connection),
         // which is where the phone helper writes it automatically and where manual entry belongs.
@@ -796,6 +971,10 @@ class SettingsFragment : Fragment() {
         // No USB category: this is a wireless-only head unit. Settings.useLibusb and the whole USB
         // connection path stay in place, so re-adding a toggle here is all it takes to expose it.
 
+        // Automation (Close app on disconnect): hidden since v1.3.55. Killing the app when the
+        // link drops fights Launcher Mode and auto-start on a set-and-forget head unit. The
+        // stored value keeps working (default off).
+        if (SHOW_AUTOMATION_CATEGORY) {
         // --- Automation ---
         items.add(SettingItem.CategoryHeader("automation", R.string.category_automation))
 
@@ -825,6 +1004,7 @@ class SettingsFragment : Fragment() {
                 }
             }
         ))
+        } // end SHOW_AUTOMATION_CATEGORY
 
 
         // Navigation, Graphic, Video, Input and Audio: hidden from the menu since v1.3.20 - too
@@ -1222,6 +1402,20 @@ class SettingsFragment : Fragment() {
                     settings.driveDemo = isChecked
                     com.andrerinas.headunitrevived.sensors.DriveEstimator.setDemo(isChecked)
                 }
+            ))
+            items.add(SettingItem.ToggleSettingEntry(
+                stableId = "rideLockDemo",
+                nameResId = R.string.ride_lock_demo,
+                descriptionResId = R.string.ride_lock_demo_description,
+                isChecked = RideLock.demo,
+                onCheckedChanged = { isChecked -> RideLock.demo = isChecked }
+            ))
+            // The prompt itself only ever appears in the Play build; this is how it is looked at here.
+            items.add(SettingItem.SettingEntry(
+                stableId = "updatePromptDemo",
+                nameResId = R.string.update_prompt_demo,
+                value = getString(R.string.update_prompt_demo_value),
+                onClick = { UpdateDialog.show(parentFragmentManager) }
             ))
         }
 
@@ -2205,12 +2399,25 @@ class SettingsFragment : Fragment() {
          */
         private const val SHOW_LEGACY_DEVELOPER_CATEGORIES = false
 
+        /** Taps on Info › Version that unlock Settings › Advanced (v1.3.59). */
+        private const val VERSION_TAPS_TO_UNLOCK = 7
+
+        /** Advanced › Wireless Connection (Bluetooth Adapter). Hidden in v1.3.55. */
+        private const val SHOW_WIRELESS_CATEGORY = false
+
+        /** Advanced › Automation (Close app on disconnect). Hidden in v1.3.55. */
+        private const val SHOW_AUTOMATION_CATEGORY = false
+
         /** Nav argument key: which slice of the settings tree this instance renders. */
         const val ARG_SECTION = "section"
 
         const val SECTION_ROOT = "ROOT"
         const val SECTION_GENERAL = "GENERAL"
+        /** General › Connection Settings: Stay connected, Auto-start, Auto-Connect (v1.3.56). */
+        const val SECTION_CONNECTION_SETTINGS = "CONNECTION_SETTINGS"
         const val SECTION_DISPLAY = "DISPLAY"
+        /** Display › Screen Settings: dark mode, glove, AA size, lock, screen mode, stretch (v1.3.57). */
+        const val SECTION_SCREEN_SETTINGS = "SCREEN_SETTINGS"
         const val SECTION_AUDIO = "AUDIO"
         const val SECTION_BACKUP = "BACKUP"
         const val SECTION_INFO = "INFO"

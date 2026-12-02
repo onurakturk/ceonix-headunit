@@ -20,6 +20,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.multidex.MultiDex
 import com.andrerinas.headunitrevived.main.BackgroundNotification
+import com.andrerinas.headunitrevived.main.RideLock
 import com.andrerinas.headunitrevived.main.ScreenFocus
 import com.andrerinas.headunitrevived.aap.AapNavigation
 import com.andrerinas.headunitrevived.ssl.ConscryptInitializer
@@ -151,7 +152,10 @@ class App : Application() {
         // receiver keep searching across them.
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityResumed(activity: Activity) {
+                // Here rather than in onCreate: settings are readable by the time a screen is up.
+                RideLock.init(this@App)
                 ScreenFocus.onResumed(activity)
+                RideLock.onActivityResumed(activity)
                 resumedActivities++
                 gnssHandler.removeCallbacks(releaseGnssKeepAlive)
                 GpsFixMonitor.acquire(GNSS_KEEP_ALIVE_OWNER, this@App)
@@ -171,6 +175,7 @@ class App : Application() {
             }
             override fun onActivityPaused(activity: Activity) {
                 ScreenFocus.onPaused(activity)
+                RideLock.onActivityPaused(activity)
                 if (resumedActivities > 0) resumedActivities--
                 if (resumedActivities == 0) {
                     // Deliberately delayed: Android runs A.onPause fully before B.onResume, so the

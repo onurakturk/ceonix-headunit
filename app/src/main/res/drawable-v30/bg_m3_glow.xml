@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A radial gradient whose colour comes from the theme crashes on inflate on Android 7.1 (API 25):
+     applying the theme re-reads the gradient without its radius and throws. Verified only on API 30
+     and 36, so older versions keep the plain @color copy in drawable/. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:centerX="0.5"
+        android:centerY="0.5"
+        android:gradientRadius="45%p"
+        android:startColor="?attr/cx_glow"
+        android:endColor="@android:color/transparent" />
+</shape>

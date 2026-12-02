@@ -5,7 +5,7 @@
         <item>Light</item>
         <item>Dark</item>
         <item>Manual Time</item>
-        <item>Light Sensor</item>
+        <item>Automatic (Sensor)</item>
         <item>Screen Brightness</item>
         <item>Car Headlight Signal (ILL+)</item>
     </string-array>
@@ -17,7 +17,7 @@
         <item>Extreme Dark</item>
         <item>Automatic (Sunrise/Sunset)</item>
         <item>Manual Time</item>
-        <item>Light Sensor</item>
+        <item>Automatic (Sensor)</item>
         <item>Screen Brightness</item>
         <item>Car Headlight Signal (ILL+)</item>
     </string-array>

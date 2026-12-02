@@ -41,14 +41,24 @@ class NightMode(private val settings: Settings, val hasGPSLocation: Boolean) {
                     isNight
                 }
                 Settings.NightMode.LIGHT_SENSOR -> {
-                    if (currentLux >= 0) currentLux < settings.nightModeThresholdLux else false
+                    if (currentLux >= 0) currentLux < AmbientLightDecider.DARK_BELOW_LUX else false
                 }
                 Settings.NightMode.SCREEN_BRIGHTNESS -> {
                     if (currentBrightness >= 0) currentBrightness < settings.nightModeThresholdBrightness else false
                 }
                 Settings.NightMode.CAR_SIGNAL -> false // Handled directly in NightModeManager
+                Settings.NightMode.SYSTEM -> isSystemNight()
             }
         }
+
+    /**
+     * Android's own dark theme right now. Read from the system resources, which AppCompat's
+     * per-app night mode does not touch, so the app theme cannot feed back into it.
+     */
+    private fun isSystemNight(): Boolean =
+        (android.content.res.Resources.getSystem().configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
 
     override fun toString(): String {
         return when (settings.nightMode){
@@ -62,9 +72,10 @@ class NightMode(private val settings: Settings, val hasGPSLocation: Boolean) {
                 val endM = settings.nightModeManualEnd % 60
                 "NightMode: Manual (%02d:%02d - %02d:%02d)".format(startH, startM, endH, endM)
             }
-            Settings.NightMode.LIGHT_SENSOR -> "NightMode: Sensor ($currentLux < ${settings.nightModeThresholdLux})"
+            Settings.NightMode.LIGHT_SENSOR -> "NightMode: Sensor ($currentLux lux; night below ${AmbientLightDecider.DARK_BELOW_LUX}, day above ${AmbientLightDecider.LIGHT_ABOVE_LUX})"
             Settings.NightMode.SCREEN_BRIGHTNESS -> "NightMode: Brightness ($currentBrightness < ${settings.nightModeThresholdBrightness})"
             Settings.NightMode.CAR_SIGNAL -> "NightMode: Car ILL+ signal"
+            Settings.NightMode.SYSTEM -> "NightMode: System (${if (isSystemNight()) "dark" else "light"})"
         }
     }
 

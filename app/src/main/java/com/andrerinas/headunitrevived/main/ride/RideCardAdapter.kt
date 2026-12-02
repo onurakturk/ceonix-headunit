@@ -29,7 +29,7 @@ class RideCardAdapter(private val cards: List<RideCard>) : RecyclerView.Adapter<
         val card = cards[viewType]
         // attachToRoot=false so the page keeps the match_parent LayoutParams from its XML;
         // ViewPager2 throws "Pages must fill the whole ViewPager2" otherwise.
-        val v = LayoutInflater.from(parent.context).inflate(card.layoutRes, parent, false)
+        val v = LayoutInflater.from(parent.context).inflate(card.layoutFor(parent.context), parent, false)
         return VH(card, v)
     }
 

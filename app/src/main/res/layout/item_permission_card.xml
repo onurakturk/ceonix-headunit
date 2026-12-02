@@ -19,7 +19,7 @@
     android:layout_marginBottom="12dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/m3_surface_container"
+    app:cardBackgroundColor="?attr/cx_surface_container"
     app:cardCornerRadius="24dp"
     app:cardElevation="0dp"
     app:strokeWidth="0dp"
@@ -36,7 +36,7 @@
             android:layout_height="56dp"
             android:background="@drawable/bg_setting_tile_icon"
             android:padding="14dp"
-            android:tint="@color/m3_on_primary_cont"
+            android:tint="?attr/cx_on_primary_cont"
             android:contentDescription="@null"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -48,7 +48,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:textColor="@color/m3_on_surface"
+            android:textColor="?attr/cx_on_surface"
             android:textSize="18sp"
             android:textStyle="bold"
             android:maxLines="1"
@@ -66,7 +66,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="2dp"
-            android:textColor="@color/m3_on_surface_variant"
+            android:textColor="?attr/cx_on_surface_variant"
             android:textSize="14sp"
             android:maxLines="3"
             android:ellipsize="end"
@@ -86,7 +86,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             tools:src="@drawable/ic_m3_check"
-            tools:tint="@color/m3_headlight" />
+            tools:tint="?attr/cx_headlight" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

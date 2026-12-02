@@ -7,10 +7,10 @@
     android:layout_margin="8dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/m3_surface_container"
+    app:cardBackgroundColor="?attr/cx_surface_container"
     app:cardCornerRadius="28dp"
     app:cardElevation="0dp"
-    app:rippleColor="@color/m3_on_surface_variant">
+    app:rippleColor="?attr/cx_on_surface_variant">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -33,7 +33,7 @@
             android:gravity="center"
             android:maxLines="1"
             android:ellipsize="end"
-            android:textColor="@color/m3_on_surface"
+            android:textColor="?attr/cx_on_surface"
             android:textSize="16sp" />
 
     </LinearLayout>

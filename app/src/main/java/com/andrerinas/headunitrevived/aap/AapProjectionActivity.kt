@@ -44,6 +44,8 @@ import com.andrerinas.headunitrevived.utils.Settings
 import com.andrerinas.headunitrevived.view.OverlayTouchView
 import com.andrerinas.headunitrevived.utils.HeadUnitScreenConfig
 import com.andrerinas.headunitrevived.utils.SystemUI
+import com.andrerinas.headunitrevived.main.RideLock
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import com.andrerinas.headunitrevived.aap.AapService
 import android.content.IntentFilter
 import com.andrerinas.headunitrevived.view.ProjectionViewScaler
@@ -69,6 +71,12 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     private var isSurfaceSet = false
     private var overlayState = OverlayState.STARTING
     private val watchdogHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    // "How to leave Android Auto" card (ExitHint, v1.3.62).
+    private var exitHintDialog: androidx.appcompat.app.AlertDialog? = null
+    private var exitHintTriedThisScreen = false
+    private val exitHintDismiss = Runnable { dismissExitHint() }
+    private val exitHintShow = Runnable { maybeShowExitHint() }
 
     /**
      * Ken Burns scale animation applied to a static image loading screen.
@@ -355,6 +363,10 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
 
         setContentView(R.layout.activity_headunit)
+        // Style overlay only for what this activity inflates later (the Exit / Pause dialog). Applied
+        // after setContentView on purpose: the window background and the projection surface stay as
+        // they always were - Android Auto's own picture is never styled.
+        ThemeStyles.apply(this)
 
         if (settings.showFpsCounter) {
             setupFpsCounter()
@@ -513,11 +525,10 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
                 AppLog.i("DIAG: first video frame rendered (projection visible)")
                 hideLoadingOverlay(loadingOverlay)
 
-                // Show one-time gesture hint
-                if (!settings.gestureHintShown) {
-                    Toast.makeText(this@AapProjectionActivity, R.string.gesture_hint, Toast.LENGTH_LONG).show()
-                    settings.gestureHintShown = true
-                }
+                // Not on this frame: it is Android Auto's own "connecting" splash. The real screen
+                // settles a few seconds later (v1.3.64).
+                watchdogHandler.removeCallbacks(exitHintShow)
+                watchdogHandler.postDelayed(exitHintShow, EXIT_HINT_DELAY_MS)
             }
         }
 
@@ -528,6 +539,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
     override fun onPause() {
         isForeground = false
+        phoneAskedForNativeScreen = null
         AppLog.i("AapProjectionActivity: onPause")
         super.onPause()
         // Clear any activity-local fullscreen override when leaving the Activity so
@@ -537,6 +549,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         watchdogHandler.removeCallbacks(videoWatchdogRunnable)
         watchdogHandler.removeCallbacks(reconnectingWatchdog)
         watchdogHandler.removeCallbacks(exitRunnable)
+        watchdogHandler.removeCallbacks(exitHintShow)
         if (isOrientationReceiverRegistered) {
             unregisterReceiver(orientationReceiver)
             isOrientationReceiverRegistered = false
@@ -554,6 +567,15 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     override fun onResume() {
         super.onResume()
         isForeground = true
+        // Exit in Android Auto's launcher -> our Pause (v1.3.63). Called off the main thread.
+        phoneAskedForNativeScreen = {
+            runOnUiThread {
+                if (isForeground && !isFinishing) {
+                    dismissExitHint()
+                    moveToBackground()
+                }
+            }
+        }
         // Projection is in front again (AA tile, notification, or a fresh handshake) — whatever
         // route got us here ends the pause started from the exit menu.
         com.andrerinas.headunitrevived.main.MainActivity.projectionPausedByUser = false
@@ -881,7 +903,51 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
      * Back-press menu shown over the AA projection. Two large, glove-friendly actions laid out
      * horizontally: Exit (stop the connection) and Pause (move to background).
      */
+    /**
+     * "How to leave Android Auto" card (ExitHint, v1.3.62), at most once per projection screen and
+     * only until the rider has found the Exit menu. Dismissed by "Got it", a tap outside, the
+     * Exit menu opening, or after [EXIT_HINT_AUTO_DISMISS_MS] so it never sits on the map.
+     */
+    private fun maybeShowExitHint() {
+        if (exitHintTriedThisScreen || isFinishing || !isForeground) return
+        exitHintTriedThisScreen = true
+        if (!ExitHint.shouldShow(settings)) return
+
+        val kind = ExitHint.kind(this)
+        val view = layoutInflater.inflate(R.layout.dialog_exit_hint, null)
+        view.findViewById<ExitHintView>(R.id.exit_hint_picture).apply {
+            this.kind = kind
+            if (kind == ExitHint.Kind.NAV_BAR) side = ExitHint.navBarSide(this@AapProjectionActivity)
+        }
+        view.findViewById<android.widget.TextView>(R.id.exit_hint_message).setText(ExitHint.messageRes(kind))
+
+        val dialog = MaterialAlertDialogBuilder(this, R.style.DarkAlertDialog)
+            .setTitle(R.string.exit_hint_title)
+            .setView(view)
+            .setPositiveButton(R.string.exit_hint_ok, null)
+            .create()
+        dialog.setCanceledOnTouchOutside(true)
+        dialog.setOnDismissListener {
+            watchdogHandler.removeCallbacks(exitHintDismiss)
+            if (exitHintDialog === dialog) exitHintDialog = null
+        }
+        exitHintDialog = dialog
+        settings.exitHintShows = settings.exitHintShows + 1
+        AppLog.i("AapProjectionActivity: exit hint shown (kind=$kind, show ${settings.exitHintShows}/${ExitHint.MAX_SHOWS})")
+        dialog.show()
+        watchdogHandler.postDelayed(exitHintDismiss, EXIT_HINT_AUTO_DISMISS_MS)
+    }
+
+    private fun dismissExitHint() {
+        watchdogHandler.removeCallbacks(exitHintDismiss)
+        exitHintDialog?.takeIf { it.isShowing }?.dismiss()
+        exitHintDialog = null
+    }
+
     private fun showExitDialog() {
+        // The rider found the way out: the "how to leave" card is no longer needed.
+        dismissExitHint()
+        if (!settings.exitMenuOpened) settings.exitMenuOpened = true
         val view = layoutInflater.inflate(R.layout.dialog_exit_actions, null)
         val dialog = MaterialAlertDialogBuilder(this, R.style.DarkAlertDialog)
             .setTitle(R.string.exit_dialog_title)
@@ -1186,6 +1252,12 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
             return super.dispatchKeyEvent(event)
         }
 
+        // Screen lock: a back swipe arrives as a key from no real device. A remote's Back still works.
+        if (RideLock.isLocked && event.keyCode == KeyEvent.KEYCODE_BACK &&
+            event.deviceId == android.view.KeyCharacterMap.VIRTUAL_KEYBOARD) {
+            return true
+        }
+
         // 1. Let the system handle volume keys and unmapped back keys.
         // If Back was explicitly learned in Keymap and transport is running,
         // route it through CommManager so it can be remapped and sent to Android Auto.
@@ -1227,6 +1299,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     }
 
     override fun onDestroy() {
+        dismissExitHint()
         super.onDestroy()
         if (isFinishReceiverRegistered) {
             unregisterReceiver(finishReceiver)
@@ -1252,7 +1325,20 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     }
 
     companion object {
+        /** The "how to leave" card closes itself after this long so it never sits on the map. */
+        private const val EXIT_HINT_AUTO_DISMISS_MS = 10_000L
+
+        /** Delay after the first frame, past Android Auto's own "connecting" splash (v1.3.64). */
+        private const val EXIT_HINT_DELAY_MS = 8_000L
+
         const val EXTRA_FOCUS = "focus"
+
+        /**
+         * Set while this screen is in front (onResume..onPause); called from the transport thread
+         * when the phone asks for the native screen (Exit in Android Auto's launcher, v1.3.63).
+         * Runs the same Pause as the Exit menu.
+         */
+        @Volatile var phoneAskedForNativeScreen: (() -> Unit)? = null
         @Volatile var isForeground = false
 
         /**

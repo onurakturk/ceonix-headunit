@@ -1,5 +1,6 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColor
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -147,9 +148,7 @@ class StatusBarController(private val root: View) {
     private fun applyBtWarning(btOn: Boolean) {
         btIndicator.visibility = if (btOn) View.GONE else View.VISIBLE
         if (btOn) return
-        btIndicator.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.m3_surface_container))
-        btIndicator.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.m3_error))
+        ChipStyler.paint(btIndicator, active = false, glyph = R.attr.cx_error, idleBg = R.attr.cx_surface_container)
         btIndicator.contentDescription = ctx.getString(R.string.bt_not_enabled)
     }
 
@@ -159,45 +158,38 @@ class StatusBarController(private val root: View) {
      * fault, not just an absence, because the phone's navigation runs on this GPS.
      */
     private fun applyGpsIndicator(fix: GpsFixMonitor.GpsFix) {
-        val bg = if (fix == GpsFixMonitor.GpsFix.ACQUIRED) R.color.m3_primary else R.color.m3_surface_container
         val fg = when (fix) {
-            GpsFixMonitor.GpsFix.ACQUIRED -> R.color.m3_on_primary
-            GpsFixMonitor.GpsFix.SEARCHING -> R.color.m3_primary
-            GpsFixMonitor.GpsFix.UNAVAILABLE -> R.color.m3_error
+            GpsFixMonitor.GpsFix.ACQUIRED -> R.attr.cx_on_primary
+            GpsFixMonitor.GpsFix.SEARCHING -> R.attr.cx_primary
+            GpsFixMonitor.GpsFix.UNAVAILABLE -> R.attr.cx_error
         }
-        gpsIndicator.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
-        gpsIndicator.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, fg))
+        ChipStyler.paint(gpsIndicator, active = fix == GpsFixMonitor.GpsFix.ACQUIRED, glyph = fg, idleBg = R.attr.cx_surface_container)
         gpsPulse.setSearching(fix == GpsFixMonitor.GpsFix.SEARCHING)
     }
 
     private fun refreshThemeToggle() {
         val theme = App.provide(ctx).settings.appTheme
         val isNight = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        val isAuto = theme == Settings.AppTheme.AUTOMATIC
+        val isAuto = AppThemeManager.isAutoTheme(theme)
         // Auto has nothing the icon alone can say, so it borrows the "active" look the
         // GPS/BT indicators use: accent fill, on-accent glyph.
-        val bg = if (isAuto) R.color.m3_primary else R.color.m3_surface_container
-        val fg = if (isAuto) R.color.m3_on_primary else R.color.m3_on_surface_variant
-        themeToggle.setImageResource(AppThemeManager.toggleIconRes(theme, isNight))
-        themeToggle.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, fg))
-        themeToggle.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, bg))
+        themeToggle.setImageResource(ChipStyler.toggleIcon(themeToggle, AppThemeManager.toggleIconRes(theme, isNight)))
+        ChipStyler.paint(themeToggle, active = isAuto, glyph = R.attr.cx_on_surface_variant, idleBg = R.attr.cx_surface_container)
     }
 
-    /** Cycle the whole app through dark (DARK), light (CLEAR) and auto (AUTOMATIC); recreates activities. */
+    /** Cycle the whole app Light -> Dark -> Auto (the automatic mode last picked in Dark Mode Settings). */
     private fun toggleTheme() {
         val appSettings = App.provide(ctx).settings
         val isNight = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        val next = AppThemeManager.nextToggleTheme(appSettings.appTheme, isNight)
+        val next = AppThemeManager.nextToggleTheme(appSettings.appTheme, isNight, appSettings.appThemeAutoChoice)
         appSettings.appTheme = next
         // The same reset DarkModeFragment does when a pinned mode is picked: coming from a
         // dynamic mode this flag could stay on and leave the Settings screens extra dark.
         if (next == Settings.AppTheme.CLEAR || next == Settings.AppTheme.DARK) {
             appSettings.useExtremeDarkMode = false
         }
-        App.appThemeManager?.stop()
-        App.appThemeManager = null
-        AppThemeManager.applyStaticTheme(appSettings)
-        AppThemeManager.signalVisualChange()
+        // Sunrise/Sunset and Sensor need the app-scoped manager running; the helper starts it.
+        AppThemeManager.applyConfiguredTheme(ctx, appSettings)
     }
 
     private fun openSystemSettings(action: String) {

@@ -43,18 +43,18 @@
                 android:layout_width="@dimen/exit_action_icon"
                 android:layout_height="@dimen/exit_action_icon"
                 android:background="@drawable/bg_m3_chip"
-                android:backgroundTint="@color/m3_surface_container_high"
+                android:backgroundTint="?attr/cx_surface_container_high"
                 android:padding="@dimen/exit_action_icon_padding"
                 android:src="@drawable/ic_m3_logout"
                 android:contentDescription="@string/exit"
-                android:tint="@color/m3_error" />
+                android:tint="?attr/cx_error" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/exit_action_label_margin"
                 android:text="@string/exit"
-                android:textColor="@color/m3_on_surface"
+                android:textColor="?attr/cx_on_surface"
                 android:textSize="@dimen/exit_action_label"
                 android:textStyle="bold" />
 
@@ -78,18 +78,18 @@
                 android:layout_width="@dimen/exit_action_icon"
                 android:layout_height="@dimen/exit_action_icon"
                 android:background="@drawable/bg_m3_chip"
-                android:backgroundTint="@color/m3_surface_container_high"
+                android:backgroundTint="?attr/cx_surface_container_high"
                 android:padding="@dimen/exit_action_icon_padding"
                 android:src="@drawable/ic_m3_pause"
                 android:contentDescription="@string/exit_pause"
-                android:tint="@color/m3_on_surface" />
+                android:tint="?attr/cx_on_surface" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/exit_action_label_margin"
                 android:text="@string/exit_pause"
-                android:textColor="@color/m3_on_surface"
+                android:textColor="?attr/cx_on_surface"
                 android:textSize="@dimen/exit_action_label"
                 android:textStyle="bold" />
 

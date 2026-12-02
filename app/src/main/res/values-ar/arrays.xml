@@ -5,7 +5,7 @@
         <item>فاتح</item>
         <item>داكن</item>
         <item>وقت يدوي</item>
-        <item>مستشعر الضوء</item>
+        <item>تلقائي (مستشعر الضوء)</item>
         <item>سطوع الشاشة</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>داكن للغاية</item>
         <item>تلقائي (شروق/غروب)</item>
         <item>وقت يدوي</item>
-        <item>مستشعر الضوء</item>
+        <item>تلقائي (مستشعر الضوء)</item>
         <item>سطوع الشاشة</item>
     </string-array>
 

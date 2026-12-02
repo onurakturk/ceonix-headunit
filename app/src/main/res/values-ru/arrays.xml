@@ -5,7 +5,7 @@
         <item>Светлая</item>
         <item>Тёмная</item>
         <item>Ручное время</item>
-        <item>Датчик света</item>
+        <item>Авто (Датчик света)</item>
         <item>Яркость экрана</item>
         <item>Сигнал фар (ILL+)</item>
     </string-array>
@@ -17,7 +17,7 @@
         <item>Сверхтёмная</item>
         <item>Авто (Восход/Закат)</item>
         <item>Ручное время</item>
-        <item>Датчик освещённости</item>
+        <item>Авто (Датчик света)</item>
         <item>Яркость экрана</item>
         <item>Сигнал фар (ILL+)</item>
     </string-array>

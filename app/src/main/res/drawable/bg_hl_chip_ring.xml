@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hairline status chip: an outline only. White on purpose - ChipStyler tints it (border colour
+     idle, gold when active). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#00000000" />
+    <stroke android:width="1dp" android:color="#FFFFFF" />
+</shape>

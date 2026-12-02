@@ -1,5 +1,6 @@
 package com.andrerinas.headunitrevived.main.drive
 
+import com.andrerinas.headunitrevived.utils.themeColor
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.CornerPathEffect
@@ -12,6 +13,8 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -67,6 +70,16 @@ class PitchRollGaugeView @JvmOverloads constructor(
     private val maxLabel = context.getString(R.string.drive_max)
     private val noSignal = context.getString(R.string.ride_no_signal)
 
+    // Read by PitchRollModern (the handoff styles' drawing).
+    internal val pitchLabel get() = labelPitch
+    internal val rollLabel get() = labelRoll
+    internal val noSignalText get() = noSignal
+
+    /** Handoff styles draw through [PitchRollModern]; Material keeps the code below, untouched. */
+    private val uiStyle = ThemeStyles.gaugeStyle(context)
+    private val modern: PitchRollModern? =
+        if (uiStyle == Settings.UiStyle.MATERIAL) null else PitchRollModern(this, DriveStylePalette(context, uiStyle))
+
     // The MAX rows, rebuilt only when a rounded maximum changes.
     private var pitchMax: String? = null
     private var rollMax: String? = null
@@ -88,6 +101,16 @@ class PitchRollGaugeView @JvmOverloads constructor(
 
     private val block = RectF()
 
+    private val largeScreen = resources.configuration.smallestScreenWidthDp >= LARGE_SCREEN_SW_DP
+
+    /**
+     * How far down to move the arcs and cars on a card taller than the drawing: half the spare
+     * height, so they sit in the middle instead of hanging under the title (the readouts stay on
+     * the bottom edge). Tablets only - on phones this is always 0, so nothing there can move.
+     */
+    internal fun tallCardShift(cardH: Float, drawingH: Float): Float =
+        if (largeScreen) ((cardH - drawingH) / 2f).coerceAtLeast(0f) else 0f
+
     // Silhouettes in handoff units around their own centre; scaled when drawn.
     private val sideBody = Path()
     private val sideWindow = Path()
@@ -98,17 +121,18 @@ class PitchRollGaugeView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        modern?.let { it.draw(canvas, w, h); return }
         val u = min(h / CARD_H, w / CARD_W)
         val cx = w / 2f
-        val cy = CENTER_Y * u
+        val cy = CENTER_Y * u + tallCardShift(h, CARD_H * u)
         if (u != builtFor) build(u)
 
-        val gold = ContextCompat.getColor(context, R.color.m3_primary)
-        val warn = ContextCompat.getColor(context, R.color.drive_warn)
-        val outline = ContextCompat.getColor(context, R.color.m3_outline)
-        val onSurface = ContextCompat.getColor(context, R.color.m3_on_surface)
-        val variant = ContextCompat.getColor(context, R.color.m3_on_surface_variant)
-        val cardBg = ContextCompat.getColor(context, R.color.m3_surface_container)
+        val gold = context.themeColor(R.attr.cx_primary)
+        val warn = context.themeColor(R.attr.cx_warn)
+        val outline = context.themeColor(R.attr.cx_outline)
+        val onSurface = context.themeColor(R.attr.cx_on_surface)
+        val variant = context.themeColor(R.attr.cx_on_surface_variant)
+        val cardBg = context.themeColor(R.attr.cx_surface_container)
 
         val pc = pitch.coerceIn(-CLAMP, CLAMP)
         val rc = roll.coerceIn(-CLAMP, CLAMP)
@@ -212,7 +236,7 @@ class PitchRollGaugeView @JvmOverloads constructor(
         canvas.restore()
     }
 
-    private fun pitchMaxText(): String {
+    internal fun pitchMaxText(): String {
         val a = maxPitchUp.roundToInt(); val b = maxPitchDown.roundToInt()
         if (a != cachedPitchUp || b != cachedPitchDown || pitchMax == null) {
             cachedPitchUp = a; cachedPitchDown = b
@@ -221,7 +245,7 @@ class PitchRollGaugeView @JvmOverloads constructor(
         return pitchMax!!
     }
 
-    private fun rollMaxText(): String {
+    internal fun rollMaxText(): String {
         val a = maxRollLeft.roundToInt(); val b = maxRollRight.roundToInt()
         if (a != cachedRollLeft || b != cachedRollRight || rollMax == null) {
             cachedRollLeft = a; cachedRollRight = b
@@ -359,6 +383,8 @@ class PitchRollGaugeView @JvmOverloads constructor(
         private const val CARD_W = 576f
         private const val CARD_H = 432f
         private const val CENTER_Y = 206f
+        /** Android's own tablet line; the Nexus 7 is exactly 600, the phones are under 400. */
+        private const val LARGE_SCREEN_SW_DP = 600
 
         private const val CLAMP = 45f
 

@@ -5,7 +5,7 @@
         <item>淺色</item>
         <item>深色</item>
         <item>手動時間</item>
-        <item>光傳感器</item>
+        <item>自動（光線感測器）</item>
         <item>屏幕亮度</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>極致深色</item>
         <item>自動（日出/日落）</item>
         <item>手動時間</item>
-        <item>光線感測器</item>
+        <item>自動（光線感測器）</item>
         <item>螢幕亮度</item>
     </string-array>
 

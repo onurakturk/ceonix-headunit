@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft Depth sizes, SHORT screens (Mi A3). values-h350dp holds the full sizes. -->
+<resources>
+    <dimen name="sd_home_circle">54dp</dimen>
+    <dimen name="sd_home_icon">26dp</dimen>
+    <dimen name="sd_home_label">17sp</dimen>
+    <dimen name="sd_speed_text">100sp</dimen>
+    <dimen name="sd_unit_text">14sp</dimen>
+    <dimen name="sd_label_text">12sp</dimen>
+    <dimen name="sd_lean_text">58sp</dimen>
+    <dimen name="sd_deg_text">26sp</dimen>
+    <dimen name="sd_max_text">16sp</dimen>
+    <dimen name="sd_max_label">8sp</dimen>
+    <dimen name="sd_max_w">39dp</dimen>
+    <dimen name="sd_value_text">40sp</dimen>
+    <dimen name="sd_stat_text">15sp</dimen>
+    <dimen name="sd_alt_text">30sp</dimen>
+    <dimen name="sd_alt_gap">-8dp</dimen>
+    <dimen name="sd_alt_unit_gap">-11dp</dimen>
+    <dimen name="sd_sunset_text">26sp</dimen>
+    <dimen name="sd_sunset_h">42dp</dimen>
+    <dimen name="sd_small_text">11sp</dimen>
+    <dimen name="sd_card_pad">14dp</dimen>
+    <dimen name="sd_unit_gap">-32dp</dimen>
+    <dimen name="sd_deg_offset">9dp</dimen>
+</resources>

@@ -5,7 +5,7 @@
         <item>Hell</item>
         <item>Dunkel</item>
         <item>Manuelle Zeit</item>
-        <item>Lichtsensor</item>
+        <item>Auto (Lichtsensor)</item>
         <item>Bildschirmhelligkeit</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Extra Dunkel</item>
         <item>Auto (Sonnenauf-/untergang)</item>
         <item>Manuelle Zeit</item>
-        <item>Lichtsensor</item>
+        <item>Auto (Lichtsensor)</item>
         <item>Bildschirmhelligkeit</item>
     </string-array>
 

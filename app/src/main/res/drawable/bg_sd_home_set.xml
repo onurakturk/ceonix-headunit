@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft Depth home card (set): the handoff's 165deg gradient, top to bottom, with a top highlight. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><corners android:radius="24dp" />
+        <gradient android:angle="270" android:startColor="@color/sd_set_top" android:endColor="@color/sd_set_bottom" /></shape></item>
+    <!-- Top highlight that follows the rounded corners (see bg_sd_card): the card shape in the
+         highlight colour, covered again by the gradient from 1dp down. -->
+    <item><shape android:shape="rectangle"><corners android:radius="24dp" />
+        <solid android:color="@color/sd_card_highlight" /></shape></item>
+    <item android:top="1dp"><shape android:shape="rectangle"><corners android:radius="24dp" />
+        <gradient android:angle="270" android:startColor="@color/sd_set_top" android:endColor="@color/sd_set_bottom" /></shape></item>
+</layer-list>

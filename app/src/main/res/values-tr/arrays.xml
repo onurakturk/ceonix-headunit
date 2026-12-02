@@ -5,7 +5,7 @@
         <item>Açık</item>
         <item>Koyu</item>
         <item>Manuel Saat</item>
-        <item>Işık Sensörü</item>
+        <item>Otomatik (Işık Sensörü)</item>
         <item>Ekran Parlaklığı</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Aşırı Koyu</item>
         <item>Otomatik (Gündüz/Gece)</item>
         <item>Manuel Saat</item>
-        <item>Işık Sensörü</item>
+        <item>Otomatik (Işık Sensörü)</item>
         <item>Ekran Parlaklığı</item>
     </string-array>
 

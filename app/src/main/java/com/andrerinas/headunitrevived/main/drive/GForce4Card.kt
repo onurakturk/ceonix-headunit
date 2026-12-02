@@ -25,6 +25,12 @@ import kotlin.math.abs
  */
 class GForce4Card : RideCard(ID, R.layout.item_drive_card_gforce4) {
 
+    override fun layoutFor(context: android.content.Context): Int = com.andrerinas.headunitrevived.utils.ThemeStyles.layout(
+        context, layoutRes,
+        hairline = R.layout.item_drive_card_gforce4_hairline,
+        softDepth = R.layout.item_drive_card_gforce4_softdepth,
+        instrument = R.layout.item_drive_card_gforce4_instrument)
+
     private var gauge: GForce4GaugeView? = null
 
     private var dispLong = 0f

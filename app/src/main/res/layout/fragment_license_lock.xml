@@ -12,7 +12,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/m3_bg">
+    android:background="?attr/cx_bg">
 
     <View
         android:layout_width="match_parent"
@@ -46,10 +46,10 @@
                     android:layout_height="72dp"
                     android:layout_marginEnd="24dp"
                     android:background="@drawable/bg_setting_tile_icon"
-                    android:backgroundTint="@color/m3_primary_cont"
+                    android:backgroundTint="?attr/cx_primary_cont"
                     android:padding="18dp"
                     android:src="@drawable/ic_m3_lock"
-                    app:tint="@color/m3_on_primary_cont"
+                    app:tint="?attr/cx_on_primary_cont"
                     android:importantForAccessibility="no" />
 
                 <LinearLayout
@@ -62,7 +62,7 @@
                         android:id="@+id/license_title"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/m3_on_surface"
+                        android:textColor="?attr/cx_on_surface"
                         android:textSize="24sp"
                         android:textStyle="bold"
                         tools:text="@string/license_lock_title_unverified" />
@@ -72,7 +72,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textColor="@color/m3_on_surface_variant"
+                        android:textColor="?attr/cx_on_surface_variant"
                         android:textSize="15sp"
                         tools:text="@string/license_lock_body_unverified" />
 
@@ -81,7 +81,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:textColor="@color/m3_primary"
+                        android:textColor="?attr/cx_primary"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:visibility="gone"
@@ -124,8 +124,8 @@
                 android:text="@string/license_lock_wifi"
                 android:textAllCaps="false"
                 android:textSize="15sp"
-                android:textColor="@color/m3_on_surface"
-                app:backgroundTint="@color/m3_surface_container_high"
+                android:textColor="?attr/cx_on_surface"
+                app:backgroundTint="?attr/cx_surface_container_high"
                 app:cornerRadius="28dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -138,8 +138,8 @@
                 android:text="@string/license_lock_play"
                 android:textAllCaps="false"
                 android:textSize="15sp"
-                android:textColor="@color/m3_on_surface"
-                app:backgroundTint="@color/m3_surface_container_high"
+                android:textColor="?attr/cx_on_surface"
+                app:backgroundTint="?attr/cx_surface_container_high"
                 app:cornerRadius="28dp" />
 
         </LinearLayout>

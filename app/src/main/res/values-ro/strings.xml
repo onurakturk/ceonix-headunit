@@ -236,8 +236,9 @@
     <string name="forced_scale_description">Corectează problemele de scalare pe unele dispozitive mai vechi care folosesc SurfaceView. Utilizați numai dacă imaginea pare distorsionată sau deplasată.</string>
 
     <string name="category_audio">Audio</string>
-    <string name="enable_audio_sink">Receptor Audio (Sink)</string>
-    <string name="enable_audio_sink_description">Dacă dezactivezi asta, playerul nu va primi semnal audio. Sunetul se va auzi din telefon.</string>
+    <string name="audio_output">Ieșire audio</string>
+    <string name="audio_output_phone">Telefon</string>
+    <string name="audio_output_headunit">Unitate principală – sunetul vine de pe acest dispozitiv</string>
     <string name="separate_audio_streams">Fluxuri audio separate</string>
     <string name="separate_audio_streams_description">Se separă canalele audio pentru muzică, apeluri și notificări în locul unui singur flux multimedia (s-ar putea să nu funcționeze corect pe anumite dispozitive).</string>
     <string name="use_aac_audio">Folosește Audio AAC</string>
@@ -432,10 +433,14 @@
     <string name="connecting_to_nearby">Conectare la %s…</string>
 
     <string name="exit_dialog_title">Ieșire din Android Auto</string>
+    <string name="exit_hint_title">Cum ieși din Android Auto</string>
+    <string name="exit_hint_gesture">Glisează din marginea stângă sau dreaptă a ecranului spre interior. Se deschide meniul Ieșire, de unde poți închide sau întrerupe Android Auto.</string>
+    <string name="exit_hint_nav_bar">Glisează din marginea indicată pentru a afișa butoanele de navigare, apoi atinge Înapoi. Se deschide meniul Ieșire, de unde poți închide sau întrerupe Android Auto.</string>
+    <string name="exit_hint_key">Apasă tasta Înapoi. Se deschide meniul Ieșire, de unde poți închide sau întrerupe Android Auto.</string>
+    <string name="exit_hint_ok">Am înțeles</string>
     <string name="exit_dialog_stop">Oprește conexiunea</string>
     <string name="exit_dialog_pip">Picture-in-Picture (PiP)</string>
     <string name="exit_dialog_background">Mută în fundal</string>
-    <string name="gesture_hint">Sugestie: Glisează cu 2 degete de la marginea stângă pentru a deschide meniul de ieșire.</string>
     <string name="audio_latency_multiplier">Multiplicator latență audio</string>
     <string name="audio_latency_multiplier_description">Ajustare dimensiune buffer audio (Mai mic = latență mai mică, Mai mare = mai puține întreruperi)</string>
     <string name="audio_queue_capacity">Capacitate coadă audio (Backpressure)</string>
@@ -564,7 +569,7 @@
     <string name="apps_drawer_title">Aplicații</string>
     <string name="apps_no_launchable">Nicio aplicație găsită</string>
     <string name="battery">Baterie</string>
-    <string name="ui_size">Dimensiunea interfeței</string>
+    <string name="ui_size">Dimensiunea interfeței Android Auto</string>
     <string name="units">Unități de măsură</string>
     <string name="units_auto">Automat</string>
     <string name="units_metric">Metric (km/h, m)</string>
@@ -611,13 +616,20 @@
     <string name="wifi_setup_listen">Ascultă telefonul</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Afișaj</string>
+    <string name="screen_settings">Setări ecran</string>
+    <string name="screen_settings_description">Mod întunecat, blocare ecran, dimensiune Android Auto și aspect</string>
     <string name="category_connection">Conexiune</string>
+    <string name="connection_settings">Setări conexiune</string>
+    <string name="connection_settings_description">Conexiune permanentă, pornire și conectare automată</string>
     <string name="settings_hub_general_desc">Lansator, pornire automată, limbă și informații despre vehicul</string>
-    <string name="settings_hub_display_desc">Dimensiunea interfeței, modul întunecat, aspectul ecranului, unități și ceas</string>
+    <string name="settings_hub_display_desc">Temă, dimensiunea interfeței, modul întunecat, aspectul ecranului, unități și ceas</string>
     <string name="settings_hub_audio_desc">Unde se redă sunetul Android Auto</string>
     <string name="settings_hub_connection_desc">Configurare Wi-Fi — adresa de care are nevoie Android Auto</string>
     <string name="settings_hub_backup_desc">Exportă și importă setările</string>
     <string name="settings_hub_advanced_desc">Setări avansate, diagnosticare și resetare</string>
+    <string name="advanced_unlock_steps_left">Pași rămași până la deblocarea setărilor avansate: %1$d</string>
+    <string name="advanced_unlocked">Setări avansate deblocate</string>
+    <string name="advanced_already_unlocked">Setările avansate sunt deja deblocate</string>
     <string name="settings_hub_info_desc">Versiunea aplicației</string>
     <string name="settings_session_restart_notice">Android Auto a fost deconectat pentru a aplica modificarea. Reconectează-te din ecranul principal.</string>
     <string name="static_bssid_title">BSSID static</string>
@@ -692,4 +704,28 @@
     <string name="drive_reset_max">Resetează maximele</string>
     <string name="drive_set_level">Setează nivelul aici</string>
     <string name="drive_max_reset_done">Maxime resetate</string>
+    <string name="ui_style_title">Temă</string>
+    <string name="ui_style_material_desc">Carduri tonale și forme rotunjite</string>
+    <string name="ui_style_hairline_desc">Linii subțiri și cifre ușoare</string>
+    <string name="ui_style_soft_depth_desc">Carduri stratificate și cifre puternice</string>
+    <string name="ui_style_instrument_desc">Instrumente tehnice cu cifre monospațiate</string>
+    <string name="ui_style_mode_hint">Aspectul întunecat sau luminos se alege în Setări mod întunecat.</string>
+    <string name="ride_lean_side_left">◀ STÂNGA</string>
+    <string name="ride_lean_side_right">DREAPTA ▶</string>
+    <string name="ride_lean_side_level">DREPT</string>
+    <string name="ride_gforce_dir_acc">ACCEL.</string>
+    <string name="ride_gforce_dir_brake">FRÂNĂ</string>
+    <string name="drive_gforce_total">TOTAL</string>
+    <string name="update_title">Versiune nouă disponibilă</string>
+    <string name="update_message">Pe Google Play există o versiune mai nouă a aplicației CEONIX Headunit. Actualizează acum pentru cele mai recente îmbunătățiri și corecturi.</string>
+    <string name="update_now">Actualizează</string>
+    <string name="ride_lock">Blocarea ecranului în mers</string>
+    <string name="ride_lock_off">Dezactivat</string>
+    <string name="ride_lock_hint">ignoră atingerile în mers, inclusiv ploaia</string>
+    <string name="ride_lock_seconds">%1$d de secunde</string>
+    <string name="ride_lock_value">Se blochează după %1$d de secunde fără atingere, de la %2$s</string>
+    <string name="ride_lock_locked">Ecran blocat</string>
+    <string name="ride_lock_hold">Ține apăsat pentru deblocare</string>
+    <string name="glove_mode">Mod mănuși</string>
+    <string name="glove_mode_description">Butoane mai mari în partea de jos a ecranului Condus</string>
 </resources>

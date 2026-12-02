@@ -4,6 +4,37 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## 1.4.0 (2026-12-02)
+
+- Interface styles: Settings › Display › Theme offers Material (the classic look), Hairline, Soft
+  Depth and Instrument. Each draws Home, Ride and Drive in its own design with its own fonts;
+  dark/light mode stays a separate choice and the Android Auto picture is not styled. Every style
+  shows recorded maximum markers and uses the same full scales (lean and pitch/roll ±45°).
+- Dark mode: a new Automatic (Sensor) mode for both the app and the Android Auto night mode
+  follows the light sensor with fixed thresholds — dark after 3 s below about 600 lux, light after
+  3 s above about 1000 lux — so it switches by itself in tunnels and at dusk. Android Auto also
+  gets Automatic (System). The status bar theme button now cycles Light, Dark and Auto, where Auto
+  is the automatic mode last chosen in Dark Mode Settings.
+- Screen lock while moving (Off / 15 / 30 / 60 s): above 25 km/h the screen stops taking touches a
+  while after the last one; it unlocks after a minute at a standstill. The picture keeps running.
+- Glove mode: larger buttons on the Ride screen's bottom row, cards unchanged.
+- Update notice (Google Play version): once per session, when Google Play has a newer version.
+- Audio output: new installs keep the sound on the phone. The old "Audio Sink" switch is now an
+  Audio output choice between Phone and Head unit.
+- Settings regrouped. General: Launcher Mode, App Language, Vehicle type, Vehicle information,
+  Connection Settings (Stay connected, Auto-start, Auto-Connect), Permissions. Display: Theme,
+  Screen Settings (Dark Mode, Glove mode, Android Auto Interface Size, Screen lock, Screen mode,
+  Stretch to fill), Units, Clock format. "Interface size" is now "Android Auto Interface Size".
+- Advanced settings are hidden; tap Info › Version seven times to show them. Bluetooth Adapter,
+  Close app on disconnect and Auto-start on Wi-Fi are no longer listed (stored values still apply).
+- How to leave Android Auto: a short card, matched to the phone's navigation (gesture, on-screen
+  buttons or Back key), appears a few seconds into a session until the Exit menu has been used.
+- Exit in Android Auto's own launcher now works like Pause: back to the home screen while Android
+  Auto keeps running. It used to drop the connection, which then reconnected by itself.
+- Fixes: changing the vehicle type with a dashboard open switches to the other dashboard; speed
+  digits fit narrow cards; Drive labels stay legible on short screens; Pitch & Roll is centred on
+  tablets.
+
 ## 1.3.20 (2026-11-28)
 
 - Settings › Display › Units: Automatic, Metric (km/h, m) or Imperial (mph, ft) for the speed and

@@ -1,5 +1,6 @@
 package com.andrerinas.headunitrevived.main.drive
 
+import com.andrerinas.headunitrevived.utils.themeColor
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
@@ -9,6 +10,8 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import java.util.Locale
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -62,6 +65,21 @@ class GForce4GaugeView @JvmOverloads constructor(
     )
     private val unit = context.getString(R.string.ride_gforce_unit)
 
+    // Read by GForce4Modern (the handoff styles' drawing).
+    internal val armBrakeText get() = armBrake
+    internal val armAccText get() = armAcc
+    internal val armLeftText get() = armLeft
+    internal val armRightText get() = armRight
+    internal val cellLabelTexts get() = cellLabels
+    internal val unitText get() = unit
+    internal val totalLabelText: String = context.getString(R.string.drive_gforce_total)
+    internal val fullG get() = FULL_G
+
+    /** Handoff styles draw through [GForce4Modern]; Material keeps the code below, untouched. */
+    private val uiStyle = ThemeStyles.gaugeStyle(context)
+    private val modern: GForce4Modern? =
+        if (uiStyle == Settings.UiStyle.MATERIAL) null else GForce4Modern(this, DriveStylePalette(context, uiStyle))
+
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val armText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -93,6 +111,7 @@ class GForce4GaugeView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        modern?.let { it.draw(canvas, w, h); return }
         val u = min(h / CARD_H, w / CARD_W)
         // The handoff's card is centred in whatever box we get.
         val ox = (w - CARD_W * u) / 2f
@@ -100,11 +119,11 @@ class GForce4GaugeView @JvmOverloads constructor(
         val cx = ox + CX * u
         val cy = oy + CY * u
 
-        val gold = ContextCompat.getColor(context, R.color.m3_primary)
-        val warn = ContextCompat.getColor(context, R.color.drive_warn)
-        val track = ContextCompat.getColor(context, R.color.m3_surface_container_high)
-        val onSurface = ContextCompat.getColor(context, R.color.m3_on_surface)
-        val variant = ContextCompat.getColor(context, R.color.m3_on_surface_variant)
+        val gold = context.themeColor(R.attr.cx_primary)
+        val warn = context.themeColor(R.attr.cx_warn)
+        val track = context.themeColor(R.attr.cx_surface_container_high)
+        val onSurface = context.themeColor(R.attr.cx_on_surface)
+        val variant = context.themeColor(R.attr.cx_on_surface_variant)
 
         // Rings at full scale (solid) and half scale (dashed).
         stroke.color = onSurface

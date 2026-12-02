@@ -226,7 +226,10 @@ class AutoStartFragment : Fragment() {
             }
         ))
 
-        if (Build.VERSION.SDK_INT <= 32) {
+        // Auto-start on WiFi: hidden since v1.3.55. The head unit never joins a WiFi network
+        // (that is what keeps the AA link free of lag), so this trigger cannot fire. The
+        // stored value and WifiAutoStartReceiver keep working; flip the flag to bring it back.
+        if (SHOW_WIFI_AUTO_START && Build.VERSION.SDK_INT <= 32) {
             items.add(SettingItem.InfoBanner(
                 stableId = "autoStartWifiWarning",
                 textResId = R.string.auto_start_wifi_warning
@@ -461,3 +464,6 @@ class AutoStartFragment : Fragment() {
         input.requestFocus()
     }
 }
+
+/** Settings › General › Auto-start › Auto-start on WiFi (+ SSID, warning). Hidden in v1.3.55. */
+private const val SHOW_WIFI_AUTO_START = false

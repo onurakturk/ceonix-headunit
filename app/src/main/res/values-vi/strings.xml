@@ -232,8 +232,9 @@
 
     <!-- Audio Settings -->
     <string name="category_audio">Âm thanh</string>
-    <string name="enable_audio_sink">Audio Sink</string>
-    <string name="enable_audio_sink_description">Nếu tắt, headunit sẽ không nhận âm thanh. Tiếng sẽ phát ra từ điện thoại.</string>
+    <string name="audio_output">Đầu ra âm thanh</string>
+    <string name="audio_output_phone">Điện thoại</string>
+    <string name="audio_output_headunit">Đầu xe – âm thanh phát từ thiết bị này</string>
     <string name="static_audio_focus">Audio Focus tĩnh</string>
     <string name="static_audio_focus_description">Ép điện thoại luôn cho rằng nó đang giữ audio focus, tránh mất định tuyến âm trên headunit phổ thông. Cũng thực hiện giảm âm bằng phần mềm khi điều hướng đọc lệnh.</string>
     <string name="separate_audio_streams">Tách luồng âm thanh</string>
@@ -448,10 +449,14 @@
     <string name="connecting_to_nearby">Đang kết nối tới %s…</string>
 
     <string name="exit_dialog_title">Thoát Android Auto</string>
+    <string name="exit_hint_title">Cách thoát Android Auto</string>
+    <string name="exit_hint_gesture">Vuốt từ cạnh trái hoặc phải của màn hình vào trong. Menu Thoát sẽ mở, tại đó bạn có thể thoát hoặc tạm dừng Android Auto.</string>
+    <string name="exit_hint_nav_bar">Vuốt từ cạnh được đánh dấu để hiện các nút điều hướng, rồi chạm Quay lại. Menu Thoát sẽ mở, tại đó bạn có thể thoát hoặc tạm dừng Android Auto.</string>
+    <string name="exit_hint_key">Nhấn phím Quay lại. Menu Thoát sẽ mở, tại đó bạn có thể thoát hoặc tạm dừng Android Auto.</string>
+    <string name="exit_hint_ok">Đã hiểu</string>
     <string name="exit_dialog_stop">Dừng kết nối</string>
     <string name="exit_dialog_pip">Picture-in-Picture</string>
     <string name="exit_dialog_background">Đưa xuống nền</string>
-    <string name="gesture_hint">Mẹo: Vuốt từ cạnh trái bằng 2 ngón để mở menu thoát.</string>
     <string name="audio_latency_multiplier">Hệ số độ trễ âm thanh</string>
     <string name="audio_latency_multiplier_description">Điều chỉnh kích thước bộ đệm âm thanh (Thấp = ít lag, Cao = ít giật)</string>
     <string name="audio_queue_capacity">Sức chứa hàng đợi âm thanh (Backpressure)</string>
@@ -569,7 +574,7 @@
     <string name="apps_drawer_title">Ứng dụng</string>
     <string name="apps_no_launchable">Không tìm thấy ứng dụng</string>
     <string name="battery">Pin</string>
-    <string name="ui_size">Kích thước giao diện</string>
+    <string name="ui_size">Kích thước giao diện Android Auto</string>
     <string name="units">Đơn vị</string>
     <string name="units_auto">Tự động</string>
     <string name="units_metric">Hệ mét (km/h, m)</string>
@@ -616,13 +621,20 @@
     <string name="wifi_setup_listen">Lắng nghe điện thoại</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Màn hình</string>
+    <string name="screen_settings">Cài đặt màn hình</string>
+    <string name="screen_settings_description">Chế độ tối, khóa màn hình, kích thước Android Auto và bố cục</string>
     <string name="category_connection">Kết nối</string>
+    <string name="connection_settings">Cài đặt kết nối</string>
+    <string name="connection_settings_description">Giữ kết nối, tự khởi động và tự kết nối</string>
     <string name="settings_hub_general_desc">Trình khởi chạy, tự khởi động, ngôn ngữ và thông tin xe</string>
-    <string name="settings_hub_display_desc">Cỡ giao diện, chế độ tối, bố cục màn hình, đơn vị và đồng hồ</string>
+    <string name="settings_hub_display_desc">Chủ đề, cỡ giao diện, chế độ tối, bố cục màn hình, đơn vị và đồng hồ</string>
     <string name="settings_hub_audio_desc">Nơi phát âm thanh Android Auto</string>
     <string name="settings_hub_connection_desc">Thiết lập Wi-Fi — địa chỉ mà Android Auto cần</string>
     <string name="settings_hub_backup_desc">Xuất và nhập cài đặt</string>
     <string name="settings_hub_advanced_desc">Cài đặt chuyên sâu, chẩn đoán và đặt lại</string>
+    <string name="advanced_unlock_steps_left">Còn %1$d bước để mở khóa cài đặt nâng cao</string>
+    <string name="advanced_unlocked">Đã mở khóa cài đặt nâng cao</string>
+    <string name="advanced_already_unlocked">Cài đặt nâng cao đã được mở khóa</string>
     <string name="settings_hub_info_desc">Phiên bản ứng dụng</string>
     <string name="settings_session_restart_notice">Android Auto đã ngắt kết nối để áp dụng thay đổi. Hãy kết nối lại từ màn hình chính.</string>
     <string name="static_bssid_title">BSSID tĩnh</string>
@@ -697,4 +709,28 @@
     <string name="drive_reset_max">Đặt lại giá trị tối đa</string>
     <string name="drive_set_level">Đặt mặt phẳng tại đây</string>
     <string name="drive_max_reset_done">Đã đặt lại giá trị tối đa</string>
+    <string name="ui_style_title">Chủ đề</string>
+    <string name="ui_style_material_desc">Thẻ tông màu và hình bo tròn</string>
+    <string name="ui_style_hairline_desc">Nét mảnh và chữ số thanh</string>
+    <string name="ui_style_soft_depth_desc">Thẻ nhiều lớp và chữ số đậm</string>
+    <string name="ui_style_instrument_desc">Đồng hồ kỹ thuật với chữ số đơn cách</string>
+    <string name="ui_style_mode_hint">Giao diện tối hoặc sáng được chọn trong Cài đặt chế độ tối.</string>
+    <string name="ride_lean_side_left">◀ TRÁI</string>
+    <string name="ride_lean_side_right">PHẢI ▶</string>
+    <string name="ride_lean_side_level">THẲNG</string>
+    <string name="ride_gforce_dir_acc">TĂNG TỐC</string>
+    <string name="ride_gforce_dir_brake">PHANH</string>
+    <string name="drive_gforce_total">TỔNG</string>
+    <string name="update_title">Đã có phiên bản mới</string>
+    <string name="update_message">Google Play đã có phiên bản CEONIX Headunit mới hơn. Hãy cập nhật ngay để nhận các cải tiến và bản sửa lỗi mới nhất.</string>
+    <string name="update_now">Cập nhật</string>
+    <string name="ride_lock">Khóa màn hình khi di chuyển</string>
+    <string name="ride_lock_off">Tắt</string>
+    <string name="ride_lock_hint">bỏ qua thao tác chạm khi di chuyển, kể cả mưa</string>
+    <string name="ride_lock_seconds">%1$d giây</string>
+    <string name="ride_lock_value">Khóa sau %1$d giây không chạm, từ %2$s</string>
+    <string name="ride_lock_locked">Màn hình đã khóa</string>
+    <string name="ride_lock_hold">Giữ để mở khóa</string>
+    <string name="glove_mode">Chế độ găng tay</string>
+    <string name="glove_mode_description">Nút lớn hơn ở cuối màn hình Lái xe</string>
 </resources>

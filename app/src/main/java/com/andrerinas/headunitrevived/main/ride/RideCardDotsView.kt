@@ -1,5 +1,8 @@
 package com.andrerinas.headunitrevived.main.ride
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -71,8 +74,8 @@ class RideCardDotsView @JvmOverloads constructor(
         val n = count
         if (n < 2) return
 
-        val active = ContextCompat.getColor(context, R.color.m3_primary)
-        val idle = ContextCompat.getColor(context, R.color.m3_outline)
+        val active = context.themeColor(R.attr.cx_primary)
+        val idle = context.themeColor(R.attr.cx_outline)
 
         val slot = dp(PILL_W) + dp(GAP)
         val thickness = dp(THICKNESS)
@@ -87,15 +90,21 @@ class RideCardDotsView @JvmOverloads constructor(
         val covered = position.roundToInt()
         for (i in 0 until n) {
             if (i == covered) continue
-            canvas.drawCircle(i * slot + dp(PILL_W) / 2f, cy, r, paint)
+            val dx = i * slot + dp(PILL_W) / 2f
+            if (square) { pill.set(dx - r, cy - r, dx + r, cy + r); canvas.drawRoundRect(pill, corner, corner, paint) }
+            else canvas.drawCircle(dx, cy, r, paint)
         }
 
         // The pill, lerped to the fractional current position.
         val left = position.coerceIn(0f, (n - 1).toFloat()) * slot
         paint.color = active
         pill.set(left, cy - r, left + dp(PILL_W), cy + r)
-        canvas.drawRoundRect(pill, r, r, paint)
+        canvas.drawRoundRect(pill, if (square) corner else r, if (square) corner else r, paint)
     }
+
+    /** Instrument draws a square dot and a square-ended bar (design handoff 1c / 2c). */
+    private val square = ThemeStyles.gaugeStyle(context) == Settings.UiStyle.INSTRUMENT
+    private val corner get() = dp(1f)
 
     private fun dp(v: Float) = v * resources.displayMetrics.density
 

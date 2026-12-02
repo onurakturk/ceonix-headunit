@@ -46,9 +46,19 @@ internal class AapControlMedia(
                 AppLog.i("RX: Video Focus Request - mode: %s, reason: %s", focusRequest.mode, focusRequest.reason)
 
                 if (focusRequest.mode == Media.VideoFocusMode.VIDEO_FOCUS_NATIVE) {
-                    AppLog.i("Video Focus NATIVE received. User likely clicked Exit. Stopping transport.")
-                    aapTransport.wasUserExit = true
-                    aapTransport.stop()
+                    // The rider tapped Exit in Android Auto's own launcher: "back to the car's
+                    // screen". Until v1.3.63 this stopped the transport, which counted as an
+                    // unexpected drop (wasUserExit is read after the transport is gone) and Android
+                    // Auto reconnected ~7 s later, so that button never left. Now it does what a car
+                    // does: our Pause. The session, sound and navigation carry on; the AA card brings
+                    // the picture back. Nothing is torn down here any more.
+                    val pause = AapProjectionActivity.phoneAskedForNativeScreen
+                    if (pause != null) {
+                        AppLog.i("Video Focus NATIVE received (Exit in Android Auto) -> Pause")
+                        pause()
+                    } else {
+                        AppLog.i("Video Focus NATIVE received with no projection screen in front; nothing to do")
+                    }
                 }
                 return 0
             }

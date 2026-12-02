@@ -220,8 +220,9 @@
     <string name="forced_scale_description">Виправляє проблеми з масштабуванням на деяких старих пристроях, що використовують SurfaceView. Використовуйте лише якщо зображення виглядає спотвореним або зміщеним.</string>
 
     <string name="category_audio">Звук</string>
-    <string name="enable_audio_sink">Увімкнути аудіоприймач</string>
-    <string name="enable_audio_sink_description">Якщо вимкнено, головний пристрій не працюватиме як аудіоприймач. Звук відтворюватиметься з телефону.</string>
+    <string name="audio_output">Виведення звуку</string>
+    <string name="audio_output_phone">Телефон</string>
+    <string name="audio_output_headunit">Головний пристрій – звук іде з цього пристрою</string>
     <string name="separate_audio_streams">Роздільні аудіопотоки</string>
     <string name="separate_audio_streams_description">Розділяти канали звуку для музики, дзвінків та сповіщень замість єдиного мультимедійного потоку (може некоректно працювати на деяких пристроях).</string>
     <string name="use_aac_audio">Використовувати аудіокодек AAC</string>
@@ -432,10 +433,14 @@
     <string name="connecting_to_nearby">Підключення до %s…</string>
 
     <string name="exit_dialog_title">Вийти з Android Auto</string>
+    <string name="exit_hint_title">Як вийти з Android Auto</string>
+    <string name="exit_hint_gesture">Проведіть від лівого або правого краю екрана всередину. Відкриється меню виходу, де можна вийти з Android Auto або призупинити його.</string>
+    <string name="exit_hint_nav_bar">Проведіть від позначеного краю, щоб показати кнопки навігації, і торкніться «Назад». Відкриється меню виходу, де можна вийти з Android Auto або призупинити його.</string>
+    <string name="exit_hint_key">Натисніть кнопку «Назад». Відкриється меню виходу, де можна вийти з Android Auto або призупинити його.</string>
+    <string name="exit_hint_ok">Зрозуміло</string>
     <string name="exit_dialog_stop">Зупинити з\'єднання</string>
     <string name="exit_dialog_pip">Картинка в картинці (PiP)</string>
     <string name="exit_dialog_background">У фоновий режим</string>
-    <string name="gesture_hint">Порада: Проведіть двома пальцями від лівого краю, щоб відкрити меню виходу.</string>
     <string name="audio_latency_multiplier">Множник затримки аудіо</string>
     <string name="audio_latency_multiplier_description">Налаштування розміру аудіо-буфера (Менше = менше затримка, Більше = менше заїкань)</string>
     <string name="audio_queue_capacity">Ємність аудіо-черги (Backpressure)</string>
@@ -564,7 +569,7 @@
     <string name="apps_drawer_title">Додатки</string>
     <string name="apps_no_launchable">Додатків не знайдено</string>
     <string name="battery">Батарея</string>
-    <string name="ui_size">Розмір інтерфейсу</string>
+    <string name="ui_size">Розмір інтерфейсу Android Auto</string>
     <string name="units">Одиниці виміру</string>
     <string name="units_auto">Автоматично</string>
     <string name="units_metric">Метричні (km/h, m)</string>
@@ -611,13 +616,20 @@
     <string name="wifi_setup_listen">Слухати телефон</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Екран</string>
+    <string name="screen_settings">Налаштування екрана</string>
+    <string name="screen_settings_description">Темна тема, блокування екрана, розмір Android Auto та розмітка</string>
     <string name="category_connection">Підключення</string>
+    <string name="connection_settings">Налаштування підключення</string>
+    <string name="connection_settings_description">Постійний зв’язок, автозапуск і автопідключення</string>
     <string name="settings_hub_general_desc">Лаунчер, автозапуск, мова та дані транспорту</string>
-    <string name="settings_hub_display_desc">Розмір інтерфейсу, темна тема, компонування екрана, одиниці та годинник</string>
+    <string name="settings_hub_display_desc">Тема, розмір інтерфейсу, темна тема, компонування екрана, одиниці та годинник</string>
     <string name="settings_hub_audio_desc">Де відтворюється звук Android Auto</string>
     <string name="settings_hub_connection_desc">Налаштування Wi-Fi — адреса, потрібна Android Auto</string>
     <string name="settings_hub_backup_desc">Експорт та імпорт налаштувань</string>
     <string name="settings_hub_advanced_desc">Експертні налаштування, діагностика та скидання</string>
+    <string name="advanced_unlock_steps_left">Залишилося кроків до відкриття розширених налаштувань: %1$d</string>
+    <string name="advanced_unlocked">Розширені налаштування відкрито</string>
+    <string name="advanced_already_unlocked">Розширені налаштування вже відкрито</string>
     <string name="settings_hub_info_desc">Версія застосунку</string>
     <string name="settings_session_restart_notice">Android Auto відключено, щоб зміна набула чинності. Підключіться знову з головного екрана.</string>
     <string name="static_bssid_title">Статичний BSSID</string>
@@ -692,4 +704,28 @@
     <string name="drive_reset_max">Скинути максимуми</string>
     <string name="drive_set_level">Задати горизонт тут</string>
     <string name="drive_max_reset_done">Максимуми скинуто</string>
+    <string name="ui_style_title">Тема</string>
+    <string name="ui_style_material_desc">Тональні картки та заокруглені форми</string>
+    <string name="ui_style_hairline_desc">Тонкі лінії та легкі цифри</string>
+    <string name="ui_style_soft_depth_desc">Багатошарові картки та виразні цифри</string>
+    <string name="ui_style_instrument_desc">Технічні прилади з моноширинними цифрами</string>
+    <string name="ui_style_mode_hint">Темний або світлий вигляд задається в налаштуваннях темного режиму.</string>
+    <string name="ride_lean_side_left">◀ ЛІВО</string>
+    <string name="ride_lean_side_right">ПРАВО ▶</string>
+    <string name="ride_lean_side_level">РІВНО</string>
+    <string name="ride_gforce_dir_acc">РОЗГІН</string>
+    <string name="ride_gforce_dir_brake">ГАЛЬМО</string>
+    <string name="drive_gforce_total">УСЬОГО</string>
+    <string name="update_title">Доступна нова версія</string>
+    <string name="update_message">У Google Play є новіша версія CEONIX Headunit. Оновіть застосунок, щоб отримати останні покращення та виправлення.</string>
+    <string name="update_now">Оновити</string>
+    <string name="ride_lock">Блокування екрана в русі</string>
+    <string name="ride_lock_off">Вимк.</string>
+    <string name="ride_lock_hint">ігнорує дотики в русі, зокрема дощ</string>
+    <string name="ride_lock_seconds">%1$d секунд</string>
+    <string name="ride_lock_value">Блокується через %1$d секунд без дотиків, від %2$s</string>
+    <string name="ride_lock_locked">Екран заблоковано</string>
+    <string name="ride_lock_hold">Утримуйте, щоб розблокувати</string>
+    <string name="glove_mode">Режим рукавичок</string>
+    <string name="glove_mode_description">Більші кнопки внизу екрана Поїздка</string>
 </resources>

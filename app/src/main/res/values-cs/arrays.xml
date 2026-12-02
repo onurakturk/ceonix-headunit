@@ -5,7 +5,7 @@
         <item>Světlý</item>
         <item>Tmavý</item>
         <item>Manuální čas</item>
-        <item>Světelný senzor</item>
+        <item>Auto (Senzor světla)</item>
         <item>Jas obrazovky</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Extra tmavé</item>
         <item>Auto (Východ/Západ slunce)</item>
         <item>Manuální čas</item>
-        <item>Senzor světla</item>
+        <item>Auto (Senzor světla)</item>
         <item>Jas obrazovky</item>
     </string-array>
 

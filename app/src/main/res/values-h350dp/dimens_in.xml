@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instrument sizes, full height (Mi9T). -->
+<resources>
+    <dimen name="in_home_icon">38dp</dimen>
+    <dimen name="in_home_label">19sp</dimen>
+    <dimen name="in_speed_text">88sp</dimen>
+    <dimen name="in_tech_text">9.5sp</dimen>
+    <dimen name="in_lean_text">50sp</dimen>
+    <dimen name="in_max_text">18sp</dimen>
+    <dimen name="in_value_text">40sp</dimen>
+    <dimen name="in_alt_text">41sp</dimen>
+    <dimen name="in_sunset_text">31sp</dimen>
+    <dimen name="in_small_text">12sp</dimen>
+    <dimen name="in_row_text">16sp</dimen>
+    <dimen name="in_card_pad">16dp</dimen>
+</resources>

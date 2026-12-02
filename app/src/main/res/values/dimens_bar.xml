@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The fixed frame every interface style shares: the status bar on Home / Ride / Drive and the bottom
+    quick row on Ride / Drive. A style decides what these things look like, never how big they are or
+    where they sit (docs/THEME_TEMPLATE.md; checked by tools/theme/check_bars.sh).
+
+    SHORT screens (Mi A3) here; values-h350dp has the sizes for the Mi 9T and up.
+-->
+<resources>
+    <!-- Status bar -->
+    <dimen name="bar_status_h">56dp</dimen>
+    <dimen name="bar_status_pad">22dp</dimen>
+    <dimen name="bar_logo">26dp</dimen>
+    <dimen name="bar_clock_gap">12dp</dimen>
+    <dimen name="bar_clock_text">26sp</dimen>
+    <dimen name="bar_chip">38dp</dimen>
+    <dimen name="bar_chip_pad">9dp</dimen>
+    <dimen name="bar_chip_gap">10dp</dimen>
+    <dimen name="bar_divider_h">20dp</dimen>
+    <dimen name="bar_divider_start">14dp</dimen>
+    <dimen name="bar_divider_end">4dp</dimen>
+    <!-- Two widths for the battery drawing: an icon, or a row of bars (Instrument). The pill itself has a
+         fixed width, so the cluster does not shift as the percentage gains or loses a digit. -->
+    <dimen name="bar_battery_pill_w">92dp</dimen>
+    <dimen name="bar_battery_w">31dp</dimen>
+    <dimen name="bar_battery_w_icon">24dp</dimen>
+    <dimen name="bar_battery_h">22dp</dimen>
+    <dimen name="bar_battery_gap">8dp</dimen>
+    <dimen name="bar_battery_text">15sp</dimen>
+
+    <!-- Space between the status bar and the cards -->
+    <dimen name="bar_content_top">4dp</dimen>
+
+    <!--
+        Bottom row. Height and centre-to-centre distance are fixed; the width is the style's choice
+        between bar_nav (round / square) and bar_nav_wide, each with the margin that keeps the centres
+        in place (width + 2 x margin = the same for both). top + height + bottom must equal
+        glove_gap + glove + glove_gap, so that glove mode never moves the cards.
+    -->
+    <dimen name="bar_nav">44dp</dimen>
+    <dimen name="bar_nav_margin">13dp</dimen>
+    <dimen name="bar_nav_wide">60dp</dimen>
+    <dimen name="bar_nav_wide_margin">5dp</dimen>
+    <dimen name="bar_nav_pad">11dp</dimen>
+    <dimen name="bar_nav_top">8dp</dimen>
+    <dimen name="bar_nav_bottom">16dp</dimen>
+
+    <!-- Glove mode, Ride only (GloveMode) -->
+    <dimen name="bar_nav_glove">54dp</dimen>
+    <dimen name="bar_nav_glove_pad">13dp</dimen>
+    <dimen name="bar_nav_glove_gap">7dp</dimen>
+</resources>

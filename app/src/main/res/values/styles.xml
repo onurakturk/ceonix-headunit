@@ -16,6 +16,41 @@
         <item name="android:dialogTheme">@style/DarkAlertDialog</item>
         <item name="android:alertDialogTheme">@style/DarkAlertDialog</item>
         <item name="materialAlertDialogTheme">@style/DarkAlertDialog</item>
+        <!-- Interface style roles (attrs_ceonix.xml), Material values. Duplicated from
+             ThemeOverlay.Ceonix.Material on purpose: any context that never had a style overlay
+             applied (a service-created view, a translucent helper activity) still resolves every
+             ?attr/cx_* instead of crashing at inflate time. -->
+        <item name="cx_bg">@color/m3_bg</item>
+        <item name="cx_surface_container">@color/m3_surface_container</item>
+        <item name="cx_surface_container_high">@color/m3_surface_container_high</item>
+        <item name="cx_on_surface">@color/m3_on_surface</item>
+        <item name="cx_on_surface_variant">@color/m3_on_surface_variant</item>
+        <item name="cx_outline">@color/m3_outline</item>
+        <item name="cx_glow">@color/m3_glow</item>
+        <item name="cx_setting_bg">@color/setting_background_color</item>
+        <item name="cx_primary">@color/m3_primary</item>
+        <item name="cx_on_primary">@color/m3_on_primary</item>
+        <item name="cx_gold_fill">@color/m3_primary</item>
+        <item name="cx_on_gold">@color/m3_on_primary</item>
+        <item name="cx_gold_stroke">@color/m3_primary</item>
+        <item name="cx_primary_cont">@color/m3_primary_cont</item>
+        <item name="cx_on_primary_cont">@color/m3_on_primary_cont</item>
+        <item name="cx_secondary_cont">@color/m3_secondary_cont</item>
+        <item name="cx_on_secondary_cont">@color/m3_on_secondary_cont</item>
+        <item name="cx_ride_cont">@color/m3_ride_cont</item>
+        <item name="cx_on_ride_cont">@color/m3_on_ride_cont</item>
+        <item name="cx_tertiary_cont">@color/m3_tertiary_cont</item>
+        <item name="cx_on_tertiary_cont">@color/m3_on_tertiary_cont</item>
+        <item name="cx_neutral_cont">@color/m3_neutral_cont</item>
+        <item name="cx_on_neutral_cont">@color/m3_on_neutral_cont</item>
+        <item name="cx_apps_cont">@color/m3_apps_cont</item>
+        <item name="cx_on_apps_cont">@color/m3_on_apps_cont</item>
+        <item name="cx_error">@color/m3_error</item>
+        <item name="cx_warn">@color/drive_warn</item>
+        <item name="cx_sunset">@color/m3_sunset</item>
+        <item name="cx_headlight">@color/m3_headlight</item>
+        <item name="cx_brake">@color/m3_sunset</item>
+        <item name="cx_gauge_style">material</item>
     </style>
 
     <style name="AppTheme.Translucent" parent="android:Theme.Translucent.NoTitleBar" />
@@ -120,7 +155,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">8dp</item>
-        <item name="android:textColor">@color/m3_primary</item>
+        <item name="android:textColor">?attr/cx_primary</item>
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:gravity">center</item>

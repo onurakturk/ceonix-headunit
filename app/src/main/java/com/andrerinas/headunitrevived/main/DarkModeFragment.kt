@@ -206,6 +206,10 @@ class DarkModeFragment : Fragment(), SensorEventListener {
                     // rewriting the setting behind the user's back.
                     .setSingleChoiceItems(labels, appThemeEntries.indexOf(settings.appTheme)) { dialog, which ->
                         settings.appTheme = appThemeEntries[which]
+                        // The status-bar button's Auto stop comes back to this pick (v1.3.59).
+                        if (AppThemeManager.isAutoTheme(settings.appTheme)) {
+                            settings.appThemeAutoChoice = settings.appTheme
+                        }
                         // Picking a static mode clears extreme dark. Since the toggle for it is
                         // gone from this screen, this and the status-bar theme button are the
                         // only things left that can clear the flag.
@@ -221,8 +225,9 @@ class DarkModeFragment : Fragment(), SensorEventListener {
             }
         ))
 
-        // App theme sub-options: threshold slider for Light Sensor / Screen Brightness
-        if (settings.appTheme == Settings.AppTheme.LIGHT_SENSOR || settings.appTheme == Settings.AppTheme.SCREEN_BRIGHTNESS) {
+        // App theme sub-options: threshold slider for Screen Brightness. Automatic (Sensor) has
+        // fixed thresholds since v1.3.59 (AmbientLightDecider), so it offers none.
+        if (settings.appTheme == Settings.AppTheme.SCREEN_BRIGHTNESS) {
             val isSensor = settings.appTheme == Settings.AppTheme.LIGHT_SENSOR
             val currentValue = if (isSensor) settings.appThemeThresholdLux else settings.appThemeThresholdBrightness
             val title = getString(if (isSensor) R.string.threshold_light_title else R.string.threshold_brightness_title)
@@ -345,8 +350,8 @@ class DarkModeFragment : Fragment(), SensorEventListener {
             }
         ))
 
-        // Night mode sub-options: threshold slider for Light Sensor / Screen Brightness
-        if (settings.nightMode == Settings.NightMode.LIGHT_SENSOR || settings.nightMode == Settings.NightMode.SCREEN_BRIGHTNESS) {
+        // Night mode sub-options: threshold slider for Screen Brightness (Sensor: fixed, v1.3.59).
+        if (settings.nightMode == Settings.NightMode.SCREEN_BRIGHTNESS) {
             val isSensor = settings.nightMode == Settings.NightMode.LIGHT_SENSOR
             val currentValue = if (isSensor) settings.nightModeThresholdLux else settings.nightModeThresholdBrightness
             val title = getString(if (isSensor) R.string.threshold_light_title else R.string.threshold_brightness_title)

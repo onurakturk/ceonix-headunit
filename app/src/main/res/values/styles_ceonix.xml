@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Interface style overlays (see attrs_ceonix.xml). Applied with theme.applyStyle(..., true) right
+    after setTheme(AppTheme) by ThemeStyles.apply(); ThemeOverlay.ExtremeDark goes on top of them.
+    Day/night is NOT handled here: every colour below has a values-night twin, so the existing
+    DayNight resource selection switches the palette exactly as it does for the m3_* tokens.
+-->
+<resources>
+    <!-- Material: every role maps back to its m3_* token, i.e. the app exactly as it looked before
+         the style engine existed. Never point anything here at a tm_/hl_/sd_/in_ colour. -->
+    <style name="ThemeOverlay.Ceonix.Material" parent="">
+        <item name="cx_bg">@color/m3_bg</item>
+        <item name="cx_surface_container">@color/m3_surface_container</item>
+        <item name="cx_surface_container_high">@color/m3_surface_container_high</item>
+        <item name="cx_on_surface">@color/m3_on_surface</item>
+        <item name="cx_on_surface_variant">@color/m3_on_surface_variant</item>
+        <item name="cx_outline">@color/m3_outline</item>
+        <item name="cx_glow">@color/m3_glow</item>
+        <item name="cx_setting_bg">@color/setting_background_color</item>
+        <item name="cx_primary">@color/m3_primary</item>
+        <item name="cx_on_primary">@color/m3_on_primary</item>
+        <item name="cx_gold_fill">@color/m3_primary</item>
+        <item name="cx_on_gold">@color/m3_on_primary</item>
+        <item name="cx_gold_stroke">@color/m3_primary</item>
+        <item name="cx_primary_cont">@color/m3_primary_cont</item>
+        <item name="cx_on_primary_cont">@color/m3_on_primary_cont</item>
+        <item name="cx_secondary_cont">@color/m3_secondary_cont</item>
+        <item name="cx_on_secondary_cont">@color/m3_on_secondary_cont</item>
+        <item name="cx_ride_cont">@color/m3_ride_cont</item>
+        <item name="cx_on_ride_cont">@color/m3_on_ride_cont</item>
+        <item name="cx_tertiary_cont">@color/m3_tertiary_cont</item>
+        <item name="cx_on_tertiary_cont">@color/m3_on_tertiary_cont</item>
+        <item name="cx_neutral_cont">@color/m3_neutral_cont</item>
+        <item name="cx_on_neutral_cont">@color/m3_on_neutral_cont</item>
+        <item name="cx_apps_cont">@color/m3_apps_cont</item>
+        <item name="cx_on_apps_cont">@color/m3_on_apps_cont</item>
+        <item name="cx_error">@color/m3_error</item>
+        <item name="cx_warn">@color/drive_warn</item>
+        <item name="cx_sunset">@color/m3_sunset</item>
+        <item name="cx_headlight">@color/m3_headlight</item>
+        <item name="cx_brake">@color/m3_sunset</item>
+        <item name="cx_gauge_style">material</item>
+    </style>
+
+    <!-- Shared by the three handoff styles: the gold group and the semantic colours. -->
+    <style name="ThemeOverlay.Ceonix.Modern" parent="">
+        <item name="cx_glow">@android:color/transparent</item>
+        <item name="cx_primary">@color/tm_gold_text</item>
+        <item name="cx_on_primary">@color/tm_on_gold_text</item>
+        <item name="cx_gold_fill">@color/tm_gold</item>
+        <item name="cx_on_gold">@color/tm_on_gold</item>
+        <item name="cx_gold_stroke">@color/tm_gold_stroke</item>
+        <item name="cx_primary_cont">@color/tm_gold_tint</item>
+        <item name="cx_on_primary_cont">@color/tm_gold_text</item>
+        <item name="cx_on_ride_cont">@color/tm_ride</item>
+        <item name="cx_on_tertiary_cont">@color/tm_gold_text</item>
+        <item name="cx_on_apps_cont">@color/tm_apps</item>
+        <item name="cx_error">@color/tm_error</item>
+        <item name="cx_warn">@color/tm_warn</item>
+        <item name="cx_sunset">@color/tm_brake</item>
+        <item name="cx_headlight">@color/tm_headlight</item>
+        <item name="cx_brake">@color/tm_brake</item>
+        <item name="colorPrimary">@color/tm_gold_text</item>
+        <item name="colorOnPrimary">@color/tm_on_gold_text</item>
+        <item name="colorSecondary">@color/tm_gold_text</item>
+        <item name="colorOnSecondary">@color/tm_on_gold_text</item>
+        <item name="colorAccent">@color/tm_gold_text</item>
+        <item name="android:colorAccent">@color/tm_gold_text</item>
+    </style>
+
+    <style name="ThemeOverlay.Ceonix.Hairline" parent="ThemeOverlay.Ceonix.Modern">
+        <item name="cx_bg">@color/hl_bg</item>
+        <item name="cx_surface_container">@color/hl_card</item>
+        <item name="cx_surface_container_high">@color/hl_track</item>
+        <item name="cx_on_surface">@color/hl_text</item>
+        <item name="cx_on_surface_variant">@color/hl_text2</item>
+        <item name="cx_outline">@color/hl_text3</item>
+        <item name="cx_setting_bg">@color/hl_card</item>
+        <item name="cx_secondary_cont">@color/hl_card</item>
+        <item name="cx_on_secondary_cont">@color/hl_text</item>
+        <item name="cx_ride_cont">@color/hl_card</item>
+        <item name="cx_tertiary_cont">@color/hl_card</item>
+        <item name="cx_neutral_cont">@color/hl_card</item>
+        <item name="cx_on_neutral_cont">@color/hl_icon</item>
+        <item name="cx_apps_cont">@color/hl_card</item>
+        <item name="cx_gauge_style">hairline</item>
+        <item name="android:windowBackground">@color/hl_bg</item>
+        <item name="android:colorBackground">@color/hl_bg</item>
+    </style>
+
+    <style name="ThemeOverlay.Ceonix.SoftDepth" parent="ThemeOverlay.Ceonix.Modern">
+        <item name="cx_bg">@color/sd_bg</item>
+        <item name="cx_surface_container">@color/sd_card</item>
+        <item name="cx_surface_container_high">@color/sd_button</item>
+        <item name="cx_on_surface">@color/sd_text</item>
+        <item name="cx_on_surface_variant">@color/sd_text2</item>
+        <item name="cx_outline">@color/sd_text2</item>
+        <item name="cx_setting_bg">@color/sd_card</item>
+        <item name="cx_secondary_cont">@color/sd_card</item>
+        <item name="cx_on_secondary_cont">@color/sd_text</item>
+        <item name="cx_ride_cont">@color/sd_card</item>
+        <item name="cx_tertiary_cont">@color/sd_card</item>
+        <item name="cx_neutral_cont">@color/sd_card</item>
+        <item name="cx_on_neutral_cont">@color/sd_icon</item>
+        <item name="cx_apps_cont">@color/sd_card</item>
+        <item name="cx_gauge_style">softdepth</item>
+        <item name="android:windowBackground">@color/sd_bg</item>
+        <item name="android:colorBackground">@color/sd_bg</item>
+    </style>
+
+    <style name="ThemeOverlay.Ceonix.Instrument" parent="ThemeOverlay.Ceonix.Modern">
+        <item name="cx_bg">@color/in_bg</item>
+        <item name="cx_surface_container">@color/in_card</item>
+        <item name="cx_surface_container_high">@color/in_speed_track</item>
+        <item name="cx_on_surface">@color/in_text</item>
+        <item name="cx_on_surface_variant">@color/in_text2</item>
+        <item name="cx_outline">@color/in_label</item>
+        <item name="cx_setting_bg">@color/in_card</item>
+        <item name="cx_secondary_cont">@color/in_card</item>
+        <item name="cx_on_secondary_cont">@color/in_text</item>
+        <item name="cx_ride_cont">@color/in_card</item>
+        <item name="cx_tertiary_cont">@color/in_card</item>
+        <item name="cx_neutral_cont">@color/in_card</item>
+        <item name="cx_on_neutral_cont">@color/in_icon</item>
+        <item name="cx_apps_cont">@color/in_card</item>
+        <item name="cx_gauge_style">instrument</item>
+        <item name="android:windowBackground">@color/in_bg</item>
+        <item name="android:colorBackground">@color/in_bg</item>
+    </style>
+</resources>

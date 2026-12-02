@@ -3,7 +3,9 @@ package com.andrerinas.headunitrevived.app
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
+import android.view.MotionEvent
 import androidx.appcompat.app.AppCompatActivity
+import com.andrerinas.headunitrevived.main.RideLock
 import com.andrerinas.headunitrevived.utils.AppThemeManager
 import com.andrerinas.headunitrevived.utils.LocaleHelper
 import com.andrerinas.headunitrevived.utils.Settings
@@ -18,9 +20,15 @@ open class BaseActivity : AppCompatActivity() {
     private var currentAppTheme: Settings.AppTheme? = null
     private var currentNightMode: Int = 0
     private var currentUseExtremeDarkMode: Boolean = false
+    private var currentUiStyle: Settings.UiStyle? = null
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(LocaleHelper.wrapContext(newBase))
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        RideLock.onUserTouch()
+        return super.dispatchTouchEvent(ev)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,6 +38,7 @@ open class BaseActivity : AppCompatActivity() {
         currentAppTheme = settings.appTheme
         currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         currentUseExtremeDarkMode = settings.useExtremeDarkMode
+        currentUiStyle = settings.uiStyle
 
         val appliedVersion = AppThemeManager.themeVersion.value
         AppThemeManager.themeVersion.observe(this) { version ->
@@ -46,7 +55,8 @@ open class BaseActivity : AppCompatActivity() {
         if (currentLanguage != settings.appLanguage ||
             currentAppTheme != settings.appTheme ||
             currentNightMode != actualNightMode ||
-            currentUseExtremeDarkMode != settings.useExtremeDarkMode) {
+            currentUseExtremeDarkMode != settings.useExtremeDarkMode ||
+            currentUiStyle != settings.uiStyle) {
             recreate()
         }
     }

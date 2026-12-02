@@ -188,7 +188,7 @@
 
     <!-- Categories for SettingsFragment -->
     <string name="category_general">General</string>
-    <string name="ui_size">Interface size</string>
+    <string name="ui_size">Android Auto Interface Size</string>
     <string name="units">Units</string>
     <string name="units_auto">Automatic</string>
     <string name="units_metric">Metric (km/h, m)</string>
@@ -290,8 +290,9 @@
 
     <!-- Audio Settings -->
     <string name="category_audio">Audio</string>
-    <string name="enable_audio_sink">Audio Sink</string>
-    <string name="enable_audio_sink_description">If disabled, the headunit will not receive audio. Sound will play from the phone.</string>
+    <string name="audio_output">Audio output</string>
+    <string name="audio_output_phone">Phone</string>
+    <string name="audio_output_headunit">Head unit – sound comes from this device</string>
     <string name="static_audio_focus">Static Audio Focus</string>
     <string name="static_audio_focus_description">Force the phone to believe audio focus is always held, preventing audio routing losses on generic headunits. Also performs software ducking during navigation voice prompts.</string>
     <string name="separate_audio_streams">Separate Audio Streams</string>
@@ -363,13 +364,20 @@
 
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">Display</string>
+    <string name="screen_settings">Screen Settings</string>
+    <string name="screen_settings_description">Dark mode, screen lock, Android Auto size and layout</string>
     <string name="category_connection">Connection</string>
+    <string name="connection_settings">Connection Settings</string>
+    <string name="connection_settings_description">Stay connected, auto-start and auto-connect</string>
     <string name="settings_hub_general_desc">Launcher, auto-start, language and vehicle info</string>
-    <string name="settings_hub_display_desc">Interface size, dark mode, screen layout, units and clock</string>
+    <string name="settings_hub_display_desc">Theme, interface size, dark mode, screen layout, units and clock</string>
     <string name="settings_hub_audio_desc">Where Android Auto sound is played</string>
     <string name="settings_hub_connection_desc">Wi-Fi Setup — the address Android Auto needs</string>
     <string name="settings_hub_backup_desc">Export and import your settings</string>
     <string name="settings_hub_advanced_desc">Expert settings, diagnostics and reset</string>
+    <string name="advanced_unlock_steps_left">Steps left to unlock Advanced settings: %1$d</string>
+    <string name="advanced_unlocked">Advanced settings unlocked</string>
+    <string name="advanced_already_unlocked">Advanced settings are already unlocked</string>
     <string name="settings_hub_info_desc">App version</string>
     <string name="developer_settings">Developer Settings</string>
     <string name="version">Version</string>
@@ -377,7 +385,9 @@
     <string name="open_source_licence_desc">Licence, credits and source code</string>
     <!-- The legal notice is shown as written in every language: a translation would no longer be the licence's own wording. -->
     <string name="source_code_url" translatable="false">https://github.com/onurakturk/ceonix-headunit</string>
-    <string name="open_source_licence_body" translatable="false">CEONIX Headunit is a modified version of Headunit Revived by André Rinas, which is based on Headunit for Android Auto by Michael A. Reid. It is not the official Headunit Revived app and is not affiliated with or endorsed by its authors.\n\nCopyright © 2011–2015 Michael A. Reid\nCopyright © 2025–2026 André Rinas\nCopyright © 2026 CEONIX Headunit\n\nThis program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3, as published by the Free Software Foundation.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nSource code of this version:\n%1$s\n\nLicence text:\nhttps://www.gnu.org/licenses/agpl-3.0.html\n\nThis app includes FFmpeg libraries, licensed under the GNU Lesser General Public License, version 2.1 or later.</string>
+    <string name="open_source_licence_body" translatable="false">CEONIX Headunit is a modified version of Headunit Revived by André Rinas, which is based on Headunit for Android Auto by Michael A. Reid. It is not the official Headunit Revived app and is not affiliated with or endorsed by its authors.\n\nCopyright © 2011–2015 Michael A. Reid\nCopyright © 2025–2026 André Rinas\nCopyright © 2026 CEONIX Headunit\n\nThis program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3, as published by the Free Software Foundation.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nSource code of this version:\n%1$s\n\nLicence text:\nhttps://www.gnu.org/licenses/agpl-3.0.html\n\nThis app includes FFmpeg libraries, licensed under the GNU Lesser General Public License, version 2.1 or later.
+
+The Outfit, Saira Semi Condensed, Barlow and JetBrains Mono typefaces are licensed under the SIL Open Font License, version 1.1 (https://openfontlicense.org). Copyright © The Outfit, Saira, Barlow and JetBrains Mono Project Authors.</string>
 
     <!-- Safety Disclaimer -->
     <string name="disclaimer_title">Safety &amp; Liability</string>
@@ -595,12 +605,16 @@
     <string name="connecting_to_nearby">Connecting to %s…</string>
 
     <string name="exit_dialog_title">Exit Android Auto</string>
+    <string name="exit_hint_title">How to leave Android Auto</string>
+    <string name="exit_hint_gesture">Swipe in from the left or right edge of the screen. The Exit menu opens, where you can exit or pause Android Auto.</string>
+    <string name="exit_hint_nav_bar">Swipe in from the edge shown to bring up the navigation buttons, then tap Back. The Exit menu opens, where you can exit or pause Android Auto.</string>
+    <string name="exit_hint_key">Press the Back key. The Exit menu opens, where you can exit or pause Android Auto.</string>
+    <string name="exit_hint_ok">Got it</string>
     <string name="exit_dialog_stop">Stop Connection</string>
     <string name="exit_dialog_pip">Picture-in-Picture</string>
     <string name="exit_dialog_background">Move to Background</string>
     <string name="exit_dialog_settings">Quick Settings</string>
     <string name="exit_pause">Pause</string>
-    <string name="gesture_hint">Tip: Swipe from the left edge with 2 fingers to open the exit menu.</string>
     <string name="audio_latency_multiplier">Audio Latency Multiplier</string>
     <string name="audio_latency_multiplier_description">Adjust audio buffer size (Lower = Less Lag, Higher = Less Stutter)</string>
     <string name="audio_queue_capacity">Audio Queue Capacity (Backpressure)</string>
@@ -737,4 +751,43 @@
     <string name="drive_reset_max">Reset maxima</string>
     <string name="drive_set_level">Set level here</string>
     <string name="drive_max_reset_done">Maxima reset</string>
+    <!-- Interface style (Settings > Display > Theme). Style names are product names. -->
+    <string name="ui_style_material" translatable="false">Material</string>
+    <string name="ui_style_hairline" translatable="false">Hairline</string>
+    <string name="ui_style_soft_depth" translatable="false">Soft Depth</string>
+    <string name="ui_style_instrument" translatable="false">Instrument</string>
+    <string name="ui_style_title">Theme</string>
+    <string name="ui_style_material_desc">Tonal cards and rounded shapes</string>
+    <string name="ui_style_hairline_desc">Thin lines and light numbers</string>
+    <string name="ui_style_soft_depth_desc">Layered cards and bold numbers</string>
+    <string name="ui_style_instrument_desc">Technical gauges with monospace numbers</string>
+    <string name="ui_style_mode_hint">Dark or light appearance is set in Dark Mode Settings.</string>
+    <!-- Instrument style labels -->
+    <string name="ride_lean_side_left">◀ LEFT</string>
+    <string name="ride_lean_side_right">RIGHT ▶</string>
+    <string name="ride_lean_side_level">LEVEL</string>
+    <string name="ride_gforce_dir_acc">ACCEL</string>
+    <string name="ride_gforce_dir_brake">BRAKE</string>
+    <string name="ride_spd" translatable="false">SPD</string>
+    <string name="drive_gforce_total">TOTAL</string>
+    <string name="drive_hdg" translatable="false">HDG</string>
+    <string name="drive_alt" translatable="false">ALT</string>
+    <string name="update_title">New version available</string>
+    <string name="update_message">A newer version of CEONIX Headunit is on Google Play. Update now to get the latest improvements and fixes.</string>
+    <string name="update_now">Update</string>
+    <string name="update_prompt_demo" translatable="false">Show update prompt</string>
+    <string name="update_prompt_demo_value" translatable="false">Debug builds only</string>
+    <string name="ride_lock">Screen lock while moving</string>
+    <string name="ride_lock_off">Off</string>
+    <string name="ride_lock_hint">ignores touches while moving, rain included</string>
+    <string name="ride_lock_seconds">%1$d seconds</string>
+    <string name="ride_lock_value">Locks after %1$d seconds without a touch, from %2$s</string>
+    <string name="ride_lock_locked">Screen locked</string>
+    <string name="ride_lock_hold">Hold to unlock</string>
+    <string name="ride_lock_speed_kmh" translatable="false">25 km/h</string>
+    <string name="ride_lock_speed_mph" translatable="false">16 mph</string>
+    <string name="ride_lock_demo" translatable="false">Screen lock demo</string>
+    <string name="ride_lock_demo_description" translatable="false">Debug builds only. Pretends to move at 40 km/h so the screen lock can be tried on the bench (set the delay under Display first). Switching it off reads as standing still: the lock opens after 60 seconds. Nothing is stored.</string>
+    <string name="glove_mode">Glove mode</string>
+    <string name="glove_mode_description">Larger buttons at the bottom of the Ride screen</string>
 </resources>

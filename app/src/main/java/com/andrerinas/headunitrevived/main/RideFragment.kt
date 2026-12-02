@@ -1,5 +1,7 @@
 package com.andrerinas.headunitrevived.main
 
+import com.andrerinas.headunitrevived.utils.themeColorList
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -31,6 +33,7 @@ import com.andrerinas.headunitrevived.aap.AapProjectionActivity
 import com.andrerinas.headunitrevived.aap.AapService
 import com.andrerinas.headunitrevived.connection.CommManager
 import com.andrerinas.headunitrevived.license.LicenseGuard
+import com.andrerinas.headunitrevived.main.ride.GloveMode
 import com.andrerinas.headunitrevived.main.ride.RideCardsController
 import com.andrerinas.headunitrevived.main.ride.RideDemo
 import com.andrerinas.headunitrevived.main.ride.RideTelemetry
@@ -68,6 +71,8 @@ class RideFragment : Fragment() {
     private lateinit var statusBar: StatusBarController
     private lateinit var leanGauge: LeanGaugeView
     private lateinit var tvSpeed: TextView
+    /** Shrinks a three-digit speed to fit narrow cards in the styles that do not autosize. */
+    private var speedFit: com.andrerinas.headunitrevived.utils.WidthFit? = null
     private lateinit var tvSpeedUnit: TextView
     private lateinit var tvDemo: TextView
     /** Debug builds: the synthetic ride, non-null while Dashboard demo is on. */
@@ -75,12 +80,19 @@ class RideFragment : Fragment() {
     /** mph / ft on screen; read on resume. Everything underneath stays km/h and metres. */
     private var imperial = false
     private lateinit var tvLean: TextView
+    /** Optional style-specific pieces (absent from the Material layout). */
+    private var leanReadout: View? = null
+    private var tvLeanDeg: TextView? = null
+    private var tvLeanSide: TextView? = null
+    private var speedBar: View? = null
+    private var lastLeanSide = Int.MIN_VALUE
     private lateinit var tvMaxLeft: TextView
     private lateinit var tvMaxRight: TextView
     private lateinit var quickAndroidAuto: ImageView
 
     /** The pageable third slot (sunset, and whatever else lands there later). */
     private lateinit var rideCards: RideCardsController
+    private lateinit var gloveMode: GloveMode
 
     /** One reused instance — the frame loop runs at ~60 Hz, so this must not allocate. */
     private val telemetry = RideTelemetry()
@@ -112,7 +124,10 @@ class RideFragment : Fragment() {
         }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
-        inflater.inflate(R.layout.fragment_ride, container, false)
+        inflater.inflate(ThemeStyles.layout(requireContext(), R.layout.fragment_ride,
+            hairline = R.layout.fragment_ride_hairline,
+            softDepth = R.layout.fragment_ride_softdepth,
+            instrument = R.layout.fragment_ride_instrument), container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -120,12 +135,19 @@ class RideFragment : Fragment() {
         statusBar = StatusBarController(view).also { it.attach() }
         leanGauge = view.findViewById(R.id.lean_gauge)
         tvSpeed = view.findViewById(R.id.tv_speed)
+        speedFit = com.andrerinas.headunitrevived.utils.WidthFit(tvSpeed)
         tvSpeedUnit = view.findViewById(R.id.tv_speed_unit)
         tvDemo = view.findViewById(R.id.tv_ride_demo)
         tvLean = view.findViewById(R.id.tv_lean)
         tvMaxLeft = view.findViewById(R.id.tv_max_left)
         tvMaxRight = view.findViewById(R.id.tv_max_right)
+        leanReadout = view.findViewById(R.id.lean_readout)
+        tvLeanDeg = view.findViewById(R.id.tv_lean_deg)
+        tvLeanSide = view.findViewById(R.id.tv_lean_side)
+        speedBar = view.findViewById(R.id.speed_bar_fill)
+        lastLeanSide = Int.MIN_VALUE
         rideCards = RideCardsController(view, App.provide(requireContext()).settings).also { it.attach() }
+        gloveMode = GloveMode(view).also { it.set(App.provide(requireContext()).settings.rideGloveMode) }
 
         // Long-press the lean gauge: reset the recorded left/right maxima. (The mount reference is
         // learned automatically while riding straight — there is no manual calibration.)
@@ -197,23 +219,22 @@ class RideFragment : Fragment() {
         val alpha: Float
         when {
             commManager.isConnected -> {
-                background = R.color.m3_primary
-                icon = R.color.m3_on_primary
+                background = R.attr.cx_primary
+                icon = R.attr.cx_on_primary
                 alpha = 1.0f
             }
             connecting -> {
-                background = R.color.m3_surface_container_high
-                icon = R.color.m3_primary
+                background = R.attr.cx_surface_container_high
+                icon = R.attr.cx_primary
                 alpha = 0.6f
             }
             else -> {
-                background = R.color.m3_surface_container_high
-                icon = R.color.m3_on_surface
+                background = R.attr.cx_surface_container_high
+                icon = R.attr.cx_on_surface
                 alpha = 1.0f
             }
         }
-        quickAndroidAuto.backgroundTintList = ContextCompat.getColorStateList(ctx, background)
-        ImageViewCompat.setImageTintList(quickAndroidAuto, ContextCompat.getColorStateList(ctx, icon))
+        ChipStyler.paint(quickAndroidAuto, active = commManager.isConnected, glyph = icon, idleBg = background)
         quickAndroidAuto.alpha = alpha
     }
 
@@ -227,7 +248,9 @@ class RideFragment : Fragment() {
             (activity as? MainActivity)?.checkSetupFlow()
             return
         }
+        if (handOverIfWrongDashboard()) return
         statusBar.start()
+        gloveMode.set(App.provide(requireContext()).settings.rideGloveMode)
         applyUnits()
         LeanEstimator.acquire("ride", requireContext())
         rideCards.start(requireContext())
@@ -317,12 +340,25 @@ class RideFragment : Fragment() {
     }
 
     private fun render() {
-        tvSpeed.text = (if (imperial) dispSpeed * KMH_TO_MPH else dispSpeed).roundToInt().coerceAtLeast(0).toString()
+        val shownSpeed = (if (imperial) dispSpeed * KMH_TO_MPH else dispSpeed).coerceAtLeast(0f)
+        tvSpeed.text = shownSpeed.roundToInt().toString()
+        speedFit?.apply()
+        // Instrument: 0-200 bar under the figure (in the units shown).
+        speedBar?.scaleX = (shownSpeed / SPEED_BAR_FULL).coerceIn(0f, 1f)
 
         leanGauge.lean = dispLean
         leanGauge.maxLeft = maxLeft
         leanGauge.maxRight = maxRight
-        tvLean.text = "${abs(dispLean).roundToInt()}°"
+        val leanInt = abs(dispLean).roundToInt()
+        // Styles with their own degree sign (smaller / coloured) get the number alone.
+        tvLean.text = if (tvLeanDeg != null) leanInt.toString() else "$leanInt°"
+        tvLeanSide?.let { side ->
+            val dir = when { dispLean < -0.5f -> -1; dispLean > 0.5f -> 1; else -> 0 }
+            if (dir != lastLeanSide) {
+                lastLeanSide = dir
+                side.setText(when (dir) { -1 -> R.string.ride_lean_side_left; 1 -> R.string.ride_lean_side_right; else -> R.string.ride_lean_side_level })
+            }
+        }
         tvMaxLeft.text = "$maxLeft°"
         tvMaxRight.text = "$maxRight°"
 
@@ -340,13 +376,14 @@ class RideFragment : Fragment() {
      * stays inside the gauge box — sitting as low as it can without being clipped or crossing the arc.
      */
     private fun centerLeanReadoutOnFloor() {
-        if (tvLean.height == 0 || leanGauge.height == 0) return
-        val half = tvLean.height / 2f
+        val readout = leanReadout ?: tvLean
+        if (readout.height == 0 || leanGauge.height == 0) return
+        val half = readout.height / 2f
         val margin = resources.displayMetrics.density * 6f
         // The readout and the gauge share the same top, so work in the gauge's own coordinates:
         // centre the number on the base line, clamped so it never leaves the gauge box.
         val center = leanGauge.baseLineY().coerceAtMost(leanGauge.height - half - margin)
-        tvLean.translationY = center - half   // default centre is at 'half' (gravity top)
+        readout.translationY = center - half   // default centre is at 'half' (gravity top)
     }
 
     // ===== GPS: speed + card positions =====
@@ -536,6 +573,9 @@ class RideFragment : Fragment() {
         private const val TAU_SPEED = 0.35f
         private const val KMH_TO_MPH = 0.621371f
         private const val TAU_LEAN = 0.22f
+
+        /** Full scale of the Instrument speed bar, in the units on screen (design: 0-200). */
+        private const val SPEED_BAR_FULL = 200f
 
         /**
          * Coarse providers for the sunset card, best first. Written as literals rather than

@@ -57,6 +57,9 @@ object GpsFixMonitor {
     private val _state = MutableStateFlow(GpsFix.UNAVAILABLE)
     val state: StateFlow<GpsFix> = _state
 
+    /** Speed of every fix that carries one, on the main thread. Set by RideLock. */
+    var onSpeedKmh: ((Float) -> Unit)? = null
+
     private val owners = mutableSetOf<String>()
     private val handler = Handler(Looper.getMainLooper())
 
@@ -84,6 +87,7 @@ object GpsFixMonitor {
             if (lastFixMs - lastPersistMs >= PERSIST_INTERVAL_MS) persistPendingFix()
         }
         publish()
+        if (loc.hasSpeed()) onSpeedKmh?.invoke(loc.speed * 3.6f)
     }
 
     private fun persistPendingFix() {

@@ -5,7 +5,7 @@
         <item>Claro</item>
         <item>Oscuro</item>
         <item>Hora manual</item>
-        <item>Sensor de luz</item>
+        <item>Automático (Sensor de luz)</item>
         <item>Brillo de pantalla</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Oscuro extremo</item>
         <item>Auto (Amanecer/Atardecer)</item>
         <item>Hora manual</item>
-        <item>Sensor de luz</item>
+        <item>Automático (Sensor de luz)</item>
         <item>Brillo de pantalla</item>
     </string-array>
 

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ride, Hairline style (design handoff 1a / 2a). Same view ids as fragment_ride.xml, so
+    RideFragment, StatusBarController and RideCardsController do not care which one they got.
+    Speed | Lean | pager card in the handoff's 300 : 452 : 330 split, flat cards with a 1dp edge,
+    one pill for the bottom row.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ride_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hl_bg">
+
+    <!-- ===== STATUS BAR (Hairline) - same ids as the Material layouts ===== -->
+    <LinearLayout
+        android:id="@+id/status_bar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/bar_status_h"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/bar_status_pad"
+        android:paddingEnd="@dimen/bar_status_pad"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/status_logo"
+            android:layout_width="@dimen/bar_logo"
+            android:layout_height="@dimen/bar_logo"
+            android:src="@drawable/ic_ceonix_mark_mono"
+            android:contentDescription="@string/app_name"
+            app:tint="?attr/cx_gold_stroke" />
+
+        <TextView
+            android:id="@+id/tv_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/bar_clock_gap"
+            android:fontFamily="@font/outfit_extralight"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/hl_text"
+            android:textSize="@dimen/bar_clock_text"
+            tools:text="12:45" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/gps_indicator"
+            android:tag="chip_ring"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_hl_chip_ring"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="GPS"
+            android:src="@drawable/ic_hl_gps"
+            tools:ignore="HardcodedText" />
+
+        <ImageView
+            android:id="@+id/bt_indicator"
+            android:tag="chip_ring"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_hl_chip_ring"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/ic_hl_bt" />
+
+        <ImageView
+            android:id="@+id/theme_toggle"
+            android:tag="chip_ring"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_hl_chip_ring"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/change_app_theme"
+            android:src="@drawable/ic_hl_auto" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="@dimen/bar_divider_h"
+            android:layout_marginStart="@dimen/bar_divider_start"
+            android:layout_marginEnd="@dimen/bar_divider_end"
+            android:background="@color/hl_button_border" />
+
+        <LinearLayout
+            android:id="@+id/battery_pill"
+            android:layout_width="@dimen/bar_battery_pill_w"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/bg_hl_pill">
+
+            <com.andrerinas.headunitrevived.main.BatteryView
+                android:id="@+id/battery_view"
+                android:layout_width="@dimen/bar_battery_w_icon"
+                android:layout_height="@dimen/bar_battery_h"
+                android:contentDescription="@string/battery" />
+
+            <TextView
+                android:id="@+id/tv_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/bar_battery_gap"
+                android:fontFamily="@font/outfit_light"
+                android:textColor="@color/hl_text"
+                android:textSize="@dimen/bar_battery_text"
+                tools:text="82%" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ride_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="@dimen/bar_content_top"
+        app:layout_constraintTop_toBottomOf="@id/status_bar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <!-- SPEED -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="@color/hl_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/hl_card_border"
+                app:strokeWidth="1dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/tv_speed"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:fontFamily="@font/outfit_extralight"
+                            android:fontFeatureSettings="tnum"
+                            android:letterSpacing="-0.04"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/hl_text"
+                            android:textSize="@dimen/hl_speed_text"
+                            tools:text="92" />
+
+                        <TextView
+                            android:id="@+id/tv_speed_unit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/hl_unit_gap"
+                            android:fontFamily="@font/outfit_medium"
+                            android:letterSpacing="0.3"
+                            android:text="@string/ride_speed_unit"
+                            android:textColor="?attr/cx_primary"
+                            android:textSize="@dimen/hl_unit_text" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_ride_demo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="14dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:background="@drawable/bg_hl_pill"
+                        android:fontFamily="@font/outfit_medium"
+                        android:letterSpacing="0.2"
+                        android:text="@string/drive_demo_badge"
+                        android:textColor="?attr/cx_primary"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- LEAN -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.5"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="@color/hl_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/hl_card_border"
+                app:strokeWidth="1dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/hl_card_pad">
+
+                    <com.andrerinas.headunitrevived.main.LeanGaugeView
+                        android:id="@+id/lean_gauge"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:fontFamily="@font/outfit_medium"
+                        android:letterSpacing="0.24"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/ride_lean"
+                        android:textColor="@color/hl_text2"
+                        android:textSize="@dimen/hl_label_text" />
+
+                    <!-- positioned by RideFragment on LeanGaugeView.baseLineY() -->
+                    <LinearLayout
+                        android:id="@+id/lean_readout"
+                        android:layout_width="wrap_content"
+                        android:baselineAligned="false"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_lean"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/outfit_extralight"
+                            android:fontFeatureSettings="tnum"
+                            android:letterSpacing="-0.03"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/hl_text"
+                            android:textSize="@dimen/hl_lean_text"
+                            tools:text="14" />
+
+                        <TextView
+                            android:id="@+id/tv_lean_deg"
+                            android:layout_width="wrap_content"
+                            android:layout_gravity="top"
+                            android:layout_marginTop="@dimen/hl_deg_offset"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:fontFamily="@font/outfit_extralight"
+                            android:includeFontPadding="false"
+                            android:text="°"
+                            android:textColor="@color/hl_text2"
+                            android:textSize="@dimen/hl_degree_text"
+                            tools:ignore="HardcodedText" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_max_left"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/outfit_light"
+                            android:textColor="?attr/cx_primary"
+                            android:textSize="@dimen/hl_max_text"
+                            tools:text="23°" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/outfit_medium"
+                            android:letterSpacing="0.22"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/ride_max_left"
+                            android:textColor="@color/hl_text3"
+                            android:textSize="9sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|end"
+                        android:orientation="vertical"
+                        android:gravity="end">
+
+                        <TextView
+                            android:id="@+id/tv_max_right"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/outfit_light"
+                            android:textColor="?attr/cx_primary"
+                            android:textSize="@dimen/hl_max_text"
+                            tools:text="20°" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/outfit_medium"
+                            android:letterSpacing="0.22"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/ride_max_right"
+                            android:textColor="@color/hl_text3"
+                            android:textSize="9sp" />
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- PAGER (G-Force / Altitude + Sunset) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:layout_marginStart="6dp"
+                app:cardBackgroundColor="@color/hl_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/hl_card_border"
+                app:strokeWidth="1dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/ride_card_pager"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:saveEnabled="false" />
+
+                    <com.andrerinas.headunitrevived.main.ride.RideCardDotsView
+                        android:id="@+id/ride_card_dots"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="@dimen/hl_card_pad"
+                        android:layout_marginEnd="@dimen/hl_card_pad"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- bottom row: one pill, four items; the Android Auto item turns gold while connected -->
+        <LinearLayout
+            android:id="@+id/quick_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/bar_nav_bottom"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/bar_nav_top"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_hl_nav_bar">
+
+            <ImageView
+                android:id="@+id/quick_home"
+                android:layout_width="@dimen/bar_nav_wide"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginStart="@dimen/bar_nav_wide_margin"
+                android:layout_marginEnd="@dimen/bar_nav_wide_margin"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_hl_home"
+                android:contentDescription="@string/home"
+                app:tint="@color/hl_icon" />
+
+            <ImageView
+                android:id="@+id/quick_android_auto"
+                android:tag="nav_item"
+                android:layout_width="@dimen/bar_nav_wide"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginEnd="@dimen/bar_nav_wide_margin"
+                android:layout_marginStart="@dimen/bar_nav_wide_margin"
+                android:background="@drawable/bg_hl_nav_item"
+                android:backgroundTint="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_hl_nav"
+                android:contentDescription="@string/android_auto"
+                app:tint="@color/hl_icon" />
+
+            <ImageView
+                android:id="@+id/quick_apps"
+                android:layout_width="@dimen/bar_nav_wide"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginEnd="@dimen/bar_nav_wide_margin"
+                android:layout_marginStart="@dimen/bar_nav_wide_margin"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_hl_grid"
+                android:contentDescription="@string/apps"
+                app:tint="@color/hl_icon" />
+
+            <ImageView
+                android:id="@+id/quick_settings"
+                android:layout_width="@dimen/bar_nav_wide"
+                android:layout_height="@dimen/bar_nav"
+                android:layout_marginEnd="@dimen/bar_nav_wide_margin"
+                android:layout_marginStart="@dimen/bar_nav_wide_margin"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:scaleType="fitCenter"
+                android:padding="@dimen/bar_nav_pad"
+                android:src="@drawable/ic_hl_sliders"
+                android:contentDescription="@string/settings"
+                app:tint="@color/hl_icon" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

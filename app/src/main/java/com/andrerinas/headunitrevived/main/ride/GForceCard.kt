@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import com.andrerinas.headunitrevived.license.LicenseGuard
 import com.andrerinas.headunitrevived.sensors.GForceEstimator
 import java.util.Locale
@@ -25,10 +26,18 @@ import kotlin.math.roundToInt
  */
 class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
 
+    override fun layoutFor(context: Context): Int = ThemeStyles.layout(context, layoutRes,
+        hairline = R.layout.item_ride_card_gforce_hairline,
+        softDepth = R.layout.item_ride_card_gforce_softdepth,
+        instrument = R.layout.item_ride_card_gforce_instrument)
+
     private var gauge: GForceGaugeView? = null
     private var tvValue: TextView? = null
     private var tvMaxAcc: TextView? = null
     private var tvMaxBrake: TextView? = null
+    /** Instrument: ACCEL / BRAKE word above the value. Absent elsewhere. */
+    private var tvDir: TextView? = null
+    private var lastDir = 0
 
     /** Eased for display: the engine emits at ~20 Hz and the screen draws at ~60. */
     private var disp = 0f
@@ -44,6 +53,8 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
         tvValue = v.findViewById(R.id.tv_gforce)
         tvMaxAcc = v.findViewById(R.id.tv_gforce_max_acc)
         tvMaxBrake = v.findViewById(R.id.tv_gforce_max_brake)
+        tvDir = v.findViewById(R.id.tv_gforce_dir)
+        lastDir = 0
         lastCenti = Int.MIN_VALUE
         lastMaxAccCenti = Int.MIN_VALUE
         lastMaxBrakeCenti = Int.MIN_VALUE
@@ -63,6 +74,7 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
         tvValue = null
         tvMaxAcc = null
         tvMaxBrake = null
+        tvDir = null
     }
 
     override fun onPageActive(context: Context) {
@@ -89,6 +101,14 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
             it.value = shown
             it.maxAcc = maxAccG
             it.maxBrake = maxBrakeG
+        }
+
+        tvDir?.let { d ->
+            val dir = if (shown < 0f) -1 else 1
+            if (dir != lastDir) {
+                lastDir = dir
+                d.setText(if (dir < 0) R.string.ride_gforce_dir_brake else R.string.ride_gforce_dir_acc)
+            }
         }
 
         val tv = tvValue ?: return

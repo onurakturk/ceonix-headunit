@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home, Soft Depth style (design handoff). Same view ids as fragment_home.xml. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_buttons_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_sd_screen">
+
+    <!-- ===== STATUS BAR (Soft Depth) - same ids as the Material layouts ===== -->
+    <LinearLayout
+        android:id="@+id/status_bar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/bar_status_h"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/bar_status_pad"
+        android:paddingEnd="@dimen/bar_status_pad"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/status_logo"
+            android:layout_width="@dimen/bar_logo"
+            android:layout_height="@dimen/bar_logo"
+            android:src="@drawable/ic_ceonix_mark_mono"
+            android:contentDescription="@string/app_name"
+            app:tint="?attr/cx_gold_stroke" />
+
+        <TextView
+            android:id="@+id/tv_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/bar_clock_gap"
+            android:fontFamily="@font/saira_semibold"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/sd_text"
+            android:textSize="@dimen/bar_clock_text"
+            tools:text="12:45" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/gps_indicator"
+            android:tag="sd_fill"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_m3_chip"
+            android:backgroundTint="@color/sd_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="GPS"
+            android:src="@drawable/ic_sd_gps"
+            tools:ignore="HardcodedText" />
+
+        <ImageView
+            android:id="@+id/bt_indicator"
+            android:tag="sd_fill"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_m3_chip"
+            android:backgroundTint="@color/sd_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/ic_sd_bt" />
+
+        <ImageView
+            android:id="@+id/theme_toggle"
+            android:tag="sd_fill"
+            android:layout_width="@dimen/bar_chip"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:padding="@dimen/bar_chip_pad"
+            android:scaleType="fitCenter"
+            android:background="@drawable/bg_m3_chip"
+            android:backgroundTint="@color/sd_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/change_app_theme"
+            android:src="@drawable/ic_sd_auto" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="@dimen/bar_divider_h"
+            android:layout_marginStart="@dimen/bar_divider_start"
+            android:layout_marginEnd="@dimen/bar_divider_end"
+            android:background="@color/sd_divider" />
+
+        <LinearLayout
+            android:id="@+id/battery_pill"
+            android:layout_width="@dimen/bar_battery_pill_w"
+            android:layout_height="@dimen/bar_chip"
+            android:layout_marginStart="@dimen/bar_chip_gap"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/bg_sd_pill">
+
+            <com.andrerinas.headunitrevived.main.BatteryView
+                android:id="@+id/battery_view"
+                android:layout_width="@dimen/bar_battery_w_icon"
+                android:layout_height="@dimen/bar_battery_h"
+                android:contentDescription="@string/battery" />
+
+            <TextView
+                android:id="@+id/tv_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/bar_battery_gap"
+                android:fontFamily="@font/saira_semibold"
+                android:textColor="@color/sd_text"
+                android:textSize="@dimen/bar_battery_text"
+                tools:text="82%" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/self_mode_button"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="7dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/status_bar"
+        app:layout_constraintVertical_bias="0.36"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/ride_button"
+        app:layout_constraintHeight_percent="0.52"
+        app:layout_constraintHeight_max="230dp"
+        android:background="@drawable/bg_sd_home_aa"
+        android:elevation="3dp"
+        android:foreground="?attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/sd_home_circle"
+                android:layout_height="@dimen/sd_home_circle"
+                android:background="@drawable/bg_sd_circle_aa"
+                android:padding="17dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/android_auto"
+                android:src="@drawable/ic_sd_nav"
+                app:tint="@color/sd_aa_icon" />
+
+            <TextView
+                android:id="@+id/self_mode_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/saira_semibold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/android_auto"
+                android:textColor="@color/sd_aa_label"
+                android:textSize="@dimen/sd_home_label" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/ride_button"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="7dp"
+        android:layout_marginEnd="7dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="@id/self_mode_button"
+        app:layout_constraintTop_toTopOf="@id/self_mode_button"
+        app:layout_constraintStart_toEndOf="@id/self_mode_button"
+        app:layout_constraintEnd_toStartOf="@id/apps_button"
+        app:layout_constraintHeight_percent="0.52"
+        app:layout_constraintHeight_max="230dp"
+        android:background="@drawable/bg_sd_home_ride"
+        android:elevation="3dp"
+        android:foreground="?attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/ride_icon"
+                android:tag="sd_icon"
+                android:layout_width="@dimen/sd_home_circle"
+                android:layout_height="@dimen/sd_home_circle"
+                android:background="@drawable/bg_sd_circle_ride"
+                android:padding="17dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/ride"
+                android:src="@drawable/ic_sd_motorcycle"
+                app:tint="@color/sd_ride_icon" />
+
+            <TextView
+                android:id="@+id/ride_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/saira_semibold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/ride"
+                android:textColor="@color/sd_ride_label"
+                android:textSize="@dimen/sd_home_label" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/apps_button"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="7dp"
+        android:layout_marginEnd="7dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="@id/self_mode_button"
+        app:layout_constraintTop_toTopOf="@id/self_mode_button"
+        app:layout_constraintStart_toEndOf="@id/ride_button"
+        app:layout_constraintEnd_toStartOf="@id/settings_button"
+        app:layout_constraintHeight_percent="0.52"
+        app:layout_constraintHeight_max="230dp"
+        android:background="@drawable/bg_sd_home_apps"
+        android:elevation="3dp"
+        android:foreground="?attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/sd_home_circle"
+                android:layout_height="@dimen/sd_home_circle"
+                android:background="@drawable/bg_sd_circle_apps"
+                android:padding="17dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/apps"
+                android:src="@drawable/ic_sd_grid"
+                app:tint="@color/sd_apps_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/saira_semibold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/apps"
+                android:textColor="@color/sd_apps_label"
+                android:textSize="@dimen/sd_home_label" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/settings_button"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="7dp"
+        android:layout_marginEnd="22dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="@id/self_mode_button"
+        app:layout_constraintTop_toTopOf="@id/self_mode_button"
+        app:layout_constraintStart_toEndOf="@id/apps_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.52"
+        app:layout_constraintHeight_max="230dp"
+        android:background="@drawable/bg_sd_home_set"
+        android:elevation="3dp"
+        android:foreground="?attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/sd_home_circle"
+                android:layout_height="@dimen/sd_home_circle"
+                android:background="@drawable/bg_sd_circle_set"
+                android:padding="17dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/settings"
+                android:src="@drawable/ic_sd_sliders"
+                app:tint="@color/sd_set_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/saira_semibold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/settings"
+                android:textColor="@color/sd_set_label"
+                android:textSize="@dimen/sd_home_label" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/exit_button"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="22dp"
+        android:layout_marginBottom="16dp"
+        android:fontFamily="@font/saira_semibold"
+        android:text="@string/exit"
+        android:textColor="@color/sd_text"
+        android:textSize="16sp"
+        app:cornerRadius="22dp"
+        app:strokeColor="@color/sd_divider"
+        app:strokeWidth="1dp"
+        app:icon="@drawable/ic_sd_logout"
+        app:iconGravity="textStart"
+        app:iconTint="@color/sd_icon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

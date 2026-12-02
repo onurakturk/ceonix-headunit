@@ -116,6 +116,7 @@ class AutomationActivity : AppCompatActivity() {
             "day" -> appSettings.nightMode = Settings.NightMode.DAY
             "night" -> appSettings.nightMode = Settings.NightMode.NIGHT
             "auto" -> appSettings.nightMode = Settings.NightMode.AUTO
+            "system" -> appSettings.nightMode = Settings.NightMode.SYSTEM
         }
         val updateIntent = Intent(this, AapService::class.java).apply {
             this.action = AapService.ACTION_REQUEST_NIGHT_MODE_UPDATE

@@ -1,5 +1,10 @@
 package com.andrerinas.headunitrevived.main.ride
 
+import com.andrerinas.headunitrevived.utils.themeColor
+import com.andrerinas.headunitrevived.utils.Settings
+import com.andrerinas.headunitrevived.utils.ThemeStyles
+import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
@@ -10,6 +15,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.andrerinas.headunitrevived.R
 import kotlin.math.abs
+import kotlin.math.min
 
 /**
  * Longitudinal g meter: a vertical bar pinned at 0.0 in the middle, growing up under braking and
@@ -63,6 +69,14 @@ class GForceGaugeView @JvmOverloads constructor(
 
     private val rect = RectF()
 
+    /** Which drawing the active interface style asks for. Read once; a style change recreates the view. */
+    private val gaugeStyle: Settings.UiStyle = ThemeStyles.gaugeStyle(context)
+    private val styleFont: Typeface? = when (gaugeStyle) {
+        Settings.UiStyle.HAIRLINE -> font(R.font.outfit_light)
+        Settings.UiStyle.INSTRUMENT -> font(R.font.jbmono_regular)
+        else -> null
+    }
+
     init {
         isLongClickable = true
     }
@@ -71,11 +85,17 @@ class GForceGaugeView @JvmOverloads constructor(
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        when (gaugeStyle) {
+            Settings.UiStyle.HAIRLINE -> { drawHairline(canvas, w, h); return }
+            Settings.UiStyle.SOFT_DEPTH -> { drawSoftDepth(canvas, w, h); return }
+            Settings.UiStyle.INSTRUMENT -> { drawInstrument(canvas, w, h); return }
+            Settings.UiStyle.MATERIAL -> Unit
+        }
 
-        val gold = ContextCompat.getColor(context, R.color.m3_primary)
-        val trackCol = ContextCompat.getColor(context, R.color.m3_surface_container_high)
-        val muted = ContextCompat.getColor(context, R.color.m3_on_surface_variant)
-        val amber = ContextCompat.getColor(context, R.color.m3_on_tertiary_cont)
+        val gold = context.themeColor(R.attr.cx_primary)
+        val trackCol = context.themeColor(R.attr.cx_surface_container_high)
+        val muted = context.themeColor(R.attr.cx_on_surface_variant)
+        val amber = context.themeColor(R.attr.cx_on_tertiary_cont)
 
         // The scale strip is sized to the text it has to hold; the bar takes everything else.
         scalePaint.textSize = (h * 0.075f).coerceIn(dp(8f), dp(12f))
@@ -138,6 +158,143 @@ class GForceGaugeView @JvmOverloads constructor(
             canvas.drawText(SCALE_LABELS[i], scaleX, y + scalePaint.textSize * 0.35f, scalePaint)
         }
     }
+
+    /**
+     * Hairline (design handoff 1a/2a): a 3dp track, a short zero tick and a thin scale. The fill is
+     * gold while accelerating and brake-orange while braking; the direction is still [BRAKE_UP].
+     * Recorded maxima are thin brake-orange lines across the bar, as on the Material bar.
+     */
+    private fun drawHairline(canvas: Canvas, w: Float, h: Float) {
+        val track = context.themeColor(R.attr.cx_surface_container_high)
+        val muted = context.themeColor(R.attr.cx_outline)
+        val zeroCol = ContextCompat.getColor(context, R.color.hl_icon)
+        scalePaint.typeface = styleFont
+        scalePaint.textSize = (h * 0.07f).coerceIn(dp(8f), dp(11f))
+        val endPad = scalePaint.textSize * 0.6f
+        val top = endPad
+        val bottom = h - endPad
+        if (bottom <= top) return
+        val mid = (top + bottom) / 2f
+        val span = (bottom - top) / 2f
+        val dirSign = if (BRAKE_UP) -1f else 1f
+
+        val barW = dp(3f)
+        val barLeft = dp(5f)
+        trackPaint.color = track
+        rect.set(barLeft, top, barLeft + barW, bottom)
+        canvas.drawRoundRect(rect, barW / 2f, barW / 2f, trackPaint)
+
+        val travel = dirSign * (value / MAX_G) * span
+        if (abs(travel) > 0.5f) {
+            fillPaint.color = context.themeColor(if (value >= 0f) R.attr.cx_gold_stroke else R.attr.cx_brake)
+            if (travel > 0f) rect.set(barLeft, mid - travel, barLeft + barW, mid)
+            else rect.set(barLeft, mid, barLeft + barW, mid - travel)
+            canvas.drawRoundRect(rect, barW / 2f, barW / 2f, fillPaint)
+        }
+
+        zeroPaint.pathEffect = null
+        zeroPaint.color = muted
+        zeroPaint.strokeWidth = dp(1f)
+        canvas.drawLine(barLeft - dp(4f), mid, barLeft + barW + dp(4f), mid, zeroPaint)
+
+        markerPaint.color = context.themeColor(R.attr.cx_brake)
+        markerPaint.strokeWidth = dp(2f)
+        if (maxAcc > 0f) drawMarker(canvas, mid - dirSign * (maxAcc / MAX_G).coerceAtMost(1f) * span, barLeft, barW, dp(4f))
+        if (maxBrake > 0f) drawMarker(canvas, mid + dirSign * (maxBrake / MAX_G).coerceAtMost(1f) * span, barLeft, barW, dp(4f))
+
+        val scaleX = barLeft + barW + dp(8f)
+        for (i in SCALE_VALUES.indices) {
+            val y = mid - dirSign * (SCALE_VALUES[i] / MAX_G) * span
+            scalePaint.color = if (SCALE_VALUES[i] == 0f) zeroCol else muted
+            val label = if (SCALE_VALUES[i] == 0f) "0" else SCALE_LABELS[i]
+            canvas.drawText(label, scaleX, y + scalePaint.textSize * 0.35f, scalePaint)
+        }
+    }
+
+    /**
+     * Soft Depth (1b / 2b): a capsule track filling the view width, the fill inset inside it and
+     * rounded, a 2-unit zero line across. Gold accelerating, brake-orange braking; [BRAKE_UP].
+     */
+    private fun drawSoftDepth(canvas: Canvas, w: Float, h: Float) {
+        val dirSign = if (BRAKE_UP) -1f else 1f
+        trackPaint.color = ContextCompat.getColor(context, R.color.sd_inner)
+        rect.set(0f, 0f, w, h)
+        canvas.drawRoundRect(rect, w / 2f, w / 2f, trackPaint)
+        val inset = w * (6f / 52f)
+        val mid = h / 2f
+        val span = mid - inset
+        val travel = dirSign * (value / MAX_G) * span
+        if (abs(travel) > 0.5f) {
+            fillPaint.color = context.themeColor(if (value >= 0f) R.attr.cx_gold_fill else R.attr.cx_brake)
+            if (travel > 0f) rect.set(inset, mid - travel, w - inset, mid)
+            else rect.set(inset, mid, w - inset, mid - travel)
+            val rr = min((w - 2f * inset) / 2f, abs(travel) / 2f)
+            canvas.drawRoundRect(rect, rr, rr, fillPaint)
+        }
+        zeroPaint.pathEffect = null
+        zeroPaint.color = ContextCompat.getColor(context, R.color.sd_tick)
+        zeroPaint.strokeWidth = dp(1.5f)
+        canvas.drawLine(0f, mid, w, mid, zeroPaint)
+
+        // Recorded maxima: rounded brake-orange lines across the capsule's inner width.
+        markerPaint.color = context.themeColor(R.attr.cx_brake)
+        markerPaint.strokeWidth = dp(3f)
+        if (maxAcc > 0f) { val y = mid - dirSign * (maxAcc / MAX_G).coerceAtMost(1f) * span; canvas.drawLine(inset, y, w - inset, y, markerPaint) }
+        if (maxBrake > 0f) { val y = mid + dirSign * (maxBrake / MAX_G).coerceAtMost(1f) * span; canvas.drawLine(inset, y, w - inset, y, markerPaint) }
+    }
+
+    /**
+     * Instrument (1c / 2c): a 20-segment ladder, 0.1 g per segment, ten each way with a gap at zero,
+     * and a monospace scale beside it. A segment lights once the reading is within 0.05 g of its
+     * level. Braking lights the upper half (in brake orange), accelerating the lower half in gold.
+     */
+    private fun drawInstrument(canvas: Canvas, w: Float, h: Float) {
+        scalePaint.typeface = styleFont
+        scalePaint.textSize = dp(9f)
+        val labelW = scalePaint.measureText("1.0")
+        val colW = (w - labelW - dp(8f)).coerceAtLeast(dp(10f))
+        val gapZero = dp(4.5f)
+        val segH = (h * 0.026f).coerceAtLeast(dp(3f))
+        val step = (h - gapZero - segH) / 19f
+        val off = ContextCompat.getColor(context, R.color.in_g_segment_off)
+        val gold = context.themeColor(R.attr.cx_gold_fill)
+        val brake = context.themeColor(R.attr.cx_brake)
+        val upIsBrake = BRAKE_UP
+        for (i in 0 until 20) {
+            val upper = i < 10
+            val level = if (upper) (10 - i) / 10f else (i - 9) / 10f
+            val upperOn = if (upIsBrake) value < 0f && -value >= level - 0.05f else value > 0f && value >= level - 0.05f
+            val lowerOn = if (upIsBrake) value > 0f && value >= level - 0.05f else value < 0f && -value >= level - 0.05f
+            val on = if (upper) upperOn else lowerOn
+            val onColor = if (upper == upIsBrake) brake else gold
+            fillPaint.color = if (on) onColor else off
+            val y = i * step + (if (upper) 0f else gapZero)
+            rect.set(0f, y, colW, y + segH)
+            canvas.drawRoundRect(rect, dp(1.5f), dp(1.5f), fillPaint)
+        }
+        // Peak hold: the segment at each recorded maximum gets a brake-orange outline, lit or not.
+        markerPaint.color = brake
+        markerPaint.strokeWidth = dp(1.5f)
+        val accUpper = !upIsBrake
+        for ((mx, upperSide) in arrayOf(maxAcc to accUpper, maxBrake to upIsBrake)) {
+            val k = Math.round(mx * 10f).coerceAtMost(10)
+            if (k < 1) continue
+            val i = if (upperSide) 10 - k else 9 + k
+            val y = i * step + (if (upperSide) 0f else gapZero)
+            rect.set(0f, y, colW, y + segH)
+            canvas.drawRoundRect(rect, dp(1.5f), dp(1.5f), markerPaint)
+        }
+        val x = colW + dp(8f)
+        val lab = ContextCompat.getColor(context, R.color.in_label)
+        val ys = floatArrayOf(segH, h / 4f, h / 2f, h * 3f / 4f, h - segH)
+        val txt = arrayOf("1.0", "0.5", "0", "0.5", "1.0")
+        for (k in 0 until 5) {
+            scalePaint.color = if (k == 2) gold else lab
+            canvas.drawText(txt[k], x, ys[k] + scalePaint.textSize * 0.35f, scalePaint)
+        }
+    }
+
+    private fun font(id: Int): Typeface? = try { ResourcesCompat.getFont(context, id) } catch (_: Exception) { null }
 
     private fun drawMarker(canvas: Canvas, y: Float, barLeft: Float, barW: Float, overhang: Float) {
         canvas.drawLine(barLeft - overhang, y, barLeft + barW + overhang, y, markerPaint)

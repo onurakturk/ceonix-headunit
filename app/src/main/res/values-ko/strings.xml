@@ -232,8 +232,9 @@
 
     <!-- Audio Settings -->
     <string name="category_audio">오디오</string>
-    <string name="enable_audio_sink">오디오 수신</string>
-    <string name="enable_audio_sink_description">비활성화되면 헤드 유닛이 오디오를 수신하지 않습니다. 소리는 휴대폰에서 재생됩니다.</string>
+    <string name="audio_output">오디오 출력</string>
+    <string name="audio_output_phone">휴대폰</string>
+    <string name="audio_output_headunit">헤드 유닛 – 이 기기에서 소리가 나옵니다</string>
     <string name="separate_audio_streams">오디오 스트림 분리</string>
     <string name="separate_audio_streams_description">하나의 멀티미디어 스트림 대신 음악, 통화, 알림에 별도의 오디오 채널을 사용합니다(일부 기기에서는 정상적으로 작동하지 않을 수 있음).</string>
     <string name="use_aac_audio">AAC 오디오 사용</string>
@@ -446,10 +447,14 @@
     <string name="connecting_to_nearby">%s에 연결 중…</string>
 
     <string name="exit_dialog_title">Android Auto 종료</string>
+    <string name="exit_hint_title">Android Auto 종료 방법</string>
+    <string name="exit_hint_gesture">화면 왼쪽 또는 오른쪽 가장자리에서 안쪽으로 스와이프하세요. 종료 메뉴가 열리며 Android Auto를 종료하거나 일시정지할 수 있습니다.</string>
+    <string name="exit_hint_nav_bar">표시된 가장자리에서 스와이프해 탐색 버튼을 표시한 다음 뒤로를 누르세요. 종료 메뉴가 열리며 Android Auto를 종료하거나 일시정지할 수 있습니다.</string>
+    <string name="exit_hint_key">뒤로 키를 누르세요. 종료 메뉴가 열리며 Android Auto를 종료하거나 일시정지할 수 있습니다.</string>
+    <string name="exit_hint_ok">확인</string>
     <string name="exit_dialog_stop">연결 해제</string>
     <string name="exit_dialog_pip">PIP 모드</string>
     <string name="exit_dialog_background">백그라운드로 이동</string>
-    <string name="gesture_hint">팁: 왼쪽 가장자리에서 두 손가락으로 스와이프하면 종료 메뉴가 열립니다</string>
     <string name="audio_latency_multiplier">오디오 지연 배율</string>
     <string name="audio_latency_multiplier_description">오디오 버퍼 크기를 조정합니다(낮음 = 지연 감소, 높음 = 끊김 감소)</string>
     <string name="audio_queue_capacity">오디오 큐 용량(백프레셔)</string>
@@ -570,7 +575,7 @@
     <string name="apps_drawer_title">앱</string>
     <string name="apps_no_launchable">앱을 찾을 수 없음</string>
     <string name="battery">배터리</string>
-    <string name="ui_size">인터페이스 크기</string>
+    <string name="ui_size">Android Auto 인터페이스 크기</string>
     <string name="units">단위</string>
     <string name="units_auto">자동</string>
     <string name="units_metric">미터법 (km/h, m)</string>
@@ -617,13 +622,20 @@
     <string name="wifi_setup_listen">휴대전화 대기</string>
     <!-- Settings hub: the category cards on the main settings screen -->
     <string name="category_display">화면</string>
+    <string name="screen_settings">화면 설정</string>
+    <string name="screen_settings_description">다크 모드, 화면 잠금, Android Auto 크기 및 레이아웃</string>
     <string name="category_connection">연결</string>
+    <string name="connection_settings">연결 설정</string>
+    <string name="connection_settings_description">연결 유지, 자동 시작, 자동 연결</string>
     <string name="settings_hub_general_desc">런처, 자동 시작, 언어 및 차량 정보</string>
-    <string name="settings_hub_display_desc">인터페이스 크기, 다크 모드, 화면 레이아웃, 단위, 시계</string>
+    <string name="settings_hub_display_desc">테마, 인터페이스 크기, 다크 모드, 화면 레이아웃, 단위, 시계</string>
     <string name="settings_hub_audio_desc">Android Auto 소리를 재생할 위치</string>
     <string name="settings_hub_connection_desc">Wi-Fi 설정 — Android Auto에 필요한 주소</string>
     <string name="settings_hub_backup_desc">설정 내보내기 및 가져오기</string>
     <string name="settings_hub_advanced_desc">고급 설정, 진단 및 초기화</string>
+    <string name="advanced_unlock_steps_left">고급 설정 잠금 해제까지 남은 단계: %1$d</string>
+    <string name="advanced_unlocked">고급 설정이 잠금 해제되었습니다</string>
+    <string name="advanced_already_unlocked">고급 설정이 이미 잠금 해제되어 있습니다</string>
     <string name="settings_hub_info_desc">앱 버전</string>
     <string name="settings_session_restart_notice">이 설정을 적용하기 위해 Android Auto 연결을 끊었습니다. 홈 화면에서 다시 연결하세요.</string>
     <string name="static_bssid_title">고정 BSSID</string>
@@ -698,4 +710,28 @@
     <string name="drive_reset_max">최대값 초기화</string>
     <string name="drive_set_level">현재 위치를 수평으로 설정</string>
     <string name="drive_max_reset_done">최대값이 초기화되었습니다</string>
+    <string name="ui_style_title">테마</string>
+    <string name="ui_style_material_desc">톤 카드와 둥근 모양</string>
+    <string name="ui_style_hairline_desc">얇은 선과 가벼운 숫자</string>
+    <string name="ui_style_soft_depth_desc">겹친 카드와 굵은 숫자</string>
+    <string name="ui_style_instrument_desc">고정폭 숫자의 계기판 디자인</string>
+    <string name="ui_style_mode_hint">어두운/밝은 화면은 다크 모드 설정에서 정합니다.</string>
+    <string name="ride_lean_side_left">◀ 왼쪽</string>
+    <string name="ride_lean_side_right">오른쪽 ▶</string>
+    <string name="ride_lean_side_level">수평</string>
+    <string name="ride_gforce_dir_acc">가속</string>
+    <string name="ride_gforce_dir_brake">감속</string>
+    <string name="drive_gforce_total">합계</string>
+    <string name="update_title">새 버전이 있습니다</string>
+    <string name="update_message">Google Play에 CEONIX Headunit의 새 버전이 있습니다. 지금 업데이트하여 최신 개선 사항과 수정 사항을 받으세요.</string>
+    <string name="update_now">업데이트</string>
+    <string name="ride_lock">주행 중 화면 잠금</string>
+    <string name="ride_lock_off">끔</string>
+    <string name="ride_lock_hint">주행 중 터치와 빗방울을 무시합니다</string>
+    <string name="ride_lock_seconds">%1$d초</string>
+    <string name="ride_lock_value">%2$s 이상에서 %1$d초간 터치가 없으면 잠김</string>
+    <string name="ride_lock_locked">화면 잠김</string>
+    <string name="ride_lock_hold">길게 눌러 잠금 해제</string>
+    <string name="glove_mode">장갑 모드</string>
+    <string name="glove_mode_description">주행 화면 하단의 버튼을 크게 표시합니다</string>
 </resources>

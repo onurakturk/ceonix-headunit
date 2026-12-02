@@ -14,8 +14,11 @@ import android.os.Looper
  *
  * Used to time online checks so they are attempted when they can succeed, instead of on a fixed
  * schedule. Needs ACCESS_NETWORK_STATE, which the host app declares.
+ *
+ * With [validatedOnly] (API 23+) a network counts once Android has confirmed it reaches the internet,
+ * not as soon as it is up.
  */
-class NetworkWatch(context: Context) {
+class NetworkWatch(context: Context, private val validatedOnly: Boolean = false) {
     private val cm = context.applicationContext
         .getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     private val main = Handler(Looper.getMainLooper())
@@ -42,6 +45,11 @@ class NetworkWatch(context: Context) {
         cancel()
         val request = NetworkRequest.Builder()
             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            .apply {
+                if (validatedOnly && Build.VERSION.SDK_INT >= 23) {
+                    addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                }
+            }
             .build()
         val cb = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {

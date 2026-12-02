@@ -1,5 +1,6 @@
 package com.andrerinas.headunitrevived.main.permissions
 
+import com.andrerinas.headunitrevived.utils.themeColor
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -68,13 +69,13 @@ class PermissionCardAdapter(
             // connection. Without the split, Continue turning gold with two red cards on screen
             // reads as a bug.
             val statusColor = when {
-                item.isSatisfied -> R.color.m3_headlight
-                item.spec.kind == PermissionKind.REQUIRED -> R.color.m3_error
-                else -> R.color.m3_sunset
+                item.isSatisfied -> R.attr.cx_headlight
+                item.spec.kind == PermissionKind.REQUIRED -> R.attr.cx_error
+                else -> R.attr.cx_sunset
             }
             ImageViewCompat.setImageTintList(
                 status,
-                android.content.res.ColorStateList.valueOf(ContextCompat.getColor(context, statusColor))
+                android.content.res.ColorStateList.valueOf(context.themeColor(statusColor))
             )
 
             // Nothing to do on a satisfied card, so it stops advertising itself as tappable.

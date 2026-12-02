@@ -28,12 +28,14 @@ import com.andrerinas.headunitrevived.aap.AapService
 import com.andrerinas.headunitrevived.app.BaseActivity
 import com.andrerinas.headunitrevived.connection.CommManager
 import com.andrerinas.headunitrevived.license.LicenseGuard
+import com.andrerinas.headunitrevived.update.UpdateChecker
 import com.andrerinas.headunitrevived.main.permissions.PermissionItem
 import com.andrerinas.headunitrevived.utils.AppLog
 import android.content.res.Configuration
 import com.andrerinas.headunitrevived.utils.Settings
 import android.os.SystemClock
 import com.andrerinas.headunitrevived.utils.SystemUI
+import com.andrerinas.headunitrevived.utils.ThemeStyles
 import com.bumptech.glide.Glide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -127,6 +129,7 @@ class MainActivity : BaseActivity() {
         }
 
         setTheme(R.style.AppTheme)
+        ThemeStyles.apply(this)
         val mainSettings = Settings(this)
         val isNightActive = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         if (mainSettings.appTheme == Settings.AppTheme.EXTREME_DARK ||
@@ -172,6 +175,12 @@ class MainActivity : BaseActivity() {
             // top. Posted, because navigating from inside this callback is not allowed.
             if (LicenseGuard.enforced && destination.id == R.id.homeFragment) {
                 window.decorView.post { navigateToLicenseLockIfNeeded() }
+            }
+            // A newer version was found while the rider was on another screen: mention it now.
+            if (UpdateChecker.isPending && destination.id == R.id.homeFragment) {
+                window.decorView.post {
+                    if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) checkSetupFlow()
+                }
             }
         }
 
@@ -226,6 +235,7 @@ class MainActivity : BaseActivity() {
         if (savedInstanceState == null) {
             permissionSetupNavigatedThisRun = false
             setupGuideShownThisRun = false
+            UpdateChecker.newRun()
         }
         viewModel.register()
         handleLaunchIntent(intent)
@@ -747,6 +757,7 @@ class MainActivity : BaseActivity() {
         ) {
             permissionSetupNavigatedThisRun = false
             setupGuideShownThisRun = false
+            UpdateChecker.newRun()
         }
         handleLaunchIntent(intent)
     }
@@ -844,6 +855,7 @@ class MainActivity : BaseActivity() {
         setFullscreen()
 
         checkSetupFlow()
+        UpdateChecker.resume(this) { checkSetupFlow() }
 
         requestedOrientation = Settings(this).screenOrientation.androidOrientation
         ContextCompat.registerReceiver(this, orientationReceiver, android.content.IntentFilter(AapService.ACTION_ORIENTATION_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
@@ -873,6 +885,7 @@ class MainActivity : BaseActivity() {
 
     override fun onPause() {
         super.onPause()
+        UpdateChecker.pause()
         if (isOrientationReceiverRegistered) {
             unregisterReceiver(orientationReceiver)
             isOrientationReceiverRegistered = false
@@ -898,7 +911,26 @@ class MainActivity : BaseActivity() {
             return
         }
 
-        showSetupGuideIfNeeded(appSettings)
+        if (showSetupGuideIfNeeded(appSettings)) return
+        showUpdatePromptIfNeeded()
+    }
+
+    /**
+     * After the setup chain: Google Play has a newer version (Play build only, see [UpdateChecker]).
+     *
+     * Only on Home and never over a live session, like the setup guide. Whatever the rider answers,
+     * it is not repeated in this run; the next run with internet brings it back.
+     */
+    private fun showUpdatePromptIfNeeded() {
+        if (!UpdateChecker.isPending || RideLock.isLocked) return
+        if (App.provide(this).commManager.isConnected) return
+        if (navController?.currentDestination?.id != R.id.homeFragment) return
+        if (supportFragmentManager.isStateSaved) return
+
+        UpdateChecker.markShown()
+        findViewById<View>(R.id.splash_overlay)?.visibility = View.GONE
+        AppLog.i("UPDATE: showing the prompt")
+        UpdateDialog.show(supportFragmentManager)
     }
 
     /**
@@ -913,19 +945,23 @@ class MainActivity : BaseActivity() {
      *  - Once a Static BSSID is stored, by the helper or by hand, it never shows again.
      *
      * Only on Home, like every other step of the chain, and never over a live session.
+     *
+     * @return true while the card is on screen.
      */
-    private fun showSetupGuideIfNeeded(appSettings: Settings) {
-        if (setupGuideShownThisRun) return
-        if (!SetupGuide.shouldOffer(appSettings)) return
-        if (App.provide(this).commManager.isConnected) return
-        val nav = navController ?: return
-        if (nav.currentDestination?.id != R.id.homeFragment) return
-        if (supportFragmentManager.isStateSaved) return
+    private fun showSetupGuideIfNeeded(appSettings: Settings): Boolean {
+        if (supportFragmentManager.findFragmentByTag(SetupGuideDialog.TAG) != null) return true
+        if (setupGuideShownThisRun) return false
+        if (!SetupGuide.shouldOffer(appSettings)) return false
+        if (App.provide(this).commManager.isConnected) return false
+        val nav = navController ?: return false
+        if (nav.currentDestination?.id != R.id.homeFragment) return false
+        if (supportFragmentManager.isStateSaved) return false
 
         setupGuideShownThisRun = true
         findViewById<View>(R.id.splash_overlay)?.visibility = View.GONE
         AppLog.i("SETUP: offering the CEONIX Setup guide (skips so far ${appSettings.setupGuideSkipCount})")
         SetupGuideDialog.show(supportFragmentManager)
+        return true
     }
 
     /**

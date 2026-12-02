@@ -5,7 +5,7 @@
         <item>Licht</item>
         <item>Donker</item>
         <item>Handmatige tijd</item>
-        <item>Lichtsensor</item>
+        <item>Auto (Lichtsensor)</item>
         <item>Schermhelderheid</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Extra donker</item>
         <item>Auto (Zonsopgang/Ondergang)</item>
         <item>Handmatige tijd</item>
-        <item>Lichtsensor</item>
+        <item>Auto (Lichtsensor)</item>
         <item>Schermhelderheid</item>
     </string-array>
 

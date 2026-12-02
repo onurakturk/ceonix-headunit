@@ -5,7 +5,7 @@
         <item>라이트 모드</item>
         <item>다크 모드</item>
         <item>수동 설정 시간</item>
-        <item>조도 센서</item>
+        <item>자동(조도 센서)</item>
         <item>화면 밝기</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>완전 블랙 모드</item>
         <item>자동(일출/일몰 시간 참조)</item>
         <item>수동 설정 시간</item>
-        <item>조도 센서</item>
+        <item>자동(조도 센서)</item>
         <item>화면 밝기</item>
     </string-array>
 

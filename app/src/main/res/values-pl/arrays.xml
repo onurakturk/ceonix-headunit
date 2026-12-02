@@ -5,7 +5,7 @@
         <item>Jasny</item>
         <item>Ciemny</item>
         <item>Ręczny czas</item>
-        <item>Czujnik światła</item>
+        <item>Auto (Czujnik światła)</item>
         <item>Jasność ekranu</item>
     </string-array>
 
@@ -16,7 +16,7 @@
         <item>Ekstremalnie ciemny</item>
         <item>Auto (Wschód/Zachód słońca)</item>
         <item>Ręczny czas</item>
-        <item>Czujnik światła</item>
+        <item>Auto (Czujnik światła)</item>
         <item>Jasność ekranu</item>
     </string-array>
 
