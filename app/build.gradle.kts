@@ -97,8 +97,8 @@ android {
         applicationId = "com.ceonix.headunit"
         minSdk = 16
         targetSdk = 36
-        versionCode = 224
-        versionName = "1.4.6"
+        versionCode = 225
+        versionName = "1.5.0"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true

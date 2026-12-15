@@ -4,6 +4,25 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## 1.5.0 (2026-12-15)
+
+- Android Auto sets itself up without CEONIX Setup on most head units: with no Static BSSID
+  stored, the head unit reads its own Wi-Fi Direct address from the IPv6 link-local address of
+  the group interface (EUI-64). Head units that already have a Static BSSID skip this entirely
+  and behave as before; if the read fails, the earlier fallbacks run as they did.
+- The CEONIX Setup card (QR code) on the home screen appears only where both ways failed: no
+  Static BSSID and no address from the IPv6 read for a group that was actually up.
+- Settings › Connection now says it is the place to go if Android Auto does not connect on its own.
+- Bluetooth pairing help: with no paired device, the Android Auto card opens a short card with a
+  button to Bluetooth settings (instead of a toast), and the device list has "Pair a new device".
+- Location sent to the phone carries bearing, speed and altitude only when the fix has them, so
+  the arrow no longer turns north when stopped. GPS goes to the phone once a second on time alone,
+  so a parked bike keeps reporting instead of Android Auto falling back to the phone's GPS; the
+  stored last location is rewritten only when it changed.
+- Connection: the one-second wait before the Wi-Fi details go to the phone is gone, a low-latency
+  Wi-Fi lock is held while the head unit is in front with the screen on (Android 10+), and a
+  one-byte last video fragment no longer counts as an error.
+
 ## CEONIX Setup 3.1 (2026-12-15)
 
 - Setup is now the fallback: from CEONIX Headunit 1.4.3 on, most head units read their own
