@@ -23,7 +23,10 @@ class GpsLocation constructor(private val context: Context): LocationListener {
         AppLog.i("Request location updates")
         if (PermissionChecker.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PermissionChecker.PERMISSION_GRANTED
                 && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 400, 5.0f, this)
+            // Time only, 1 Hz. The old 400 ms AND 5 m gate delivered one fix to a standing bike and
+            // then nothing, and Android Auto, seeing the car's GPS go quiet, fell back to the
+            // phone's own. Ported from Open Headunit cf9e50d1 (without its resend backstop).
+            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this)
             val location = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
             AppLog.i("Last known location:  ${location?.toString() ?: "Unknown"}")
             requested = true

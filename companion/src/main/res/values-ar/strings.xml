@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">قبل أن تبدأ</string>
-    <string name="intro">لا تستطيع الوحدة الرئيسية قراءة عنوان Wi-Fi الخاص بها، لأن Android يخفيه عن التطبيقات. هذا الهاتف يستطيع رؤيته، لذا يبحث هذا التطبيق عنه ويسلّمه لها.\n\nافتح <b>الإعدادات › إعداد Wi-Fi</b> على الوحدة الرئيسية، وتأكد من أن Android Auto <b>غير</b> متصل.</string>
+    <string name="intro">تعثر معظم الشاشات على عنوان Wi-Fi الخاص بها وتتصل دون هذا التطبيق. استخدمه فقط إذا لم يتصل Android Auto: يمكن لهذا الهاتف رؤية العنوان، فيعثر عليه التطبيق ويرسله.\n\nافتح <b>الإعدادات › الاتصال</b> على الوحدة الرئيسية، وتأكد من أن Android Auto <b>غير</b> متصل.</string>
     <string name="working">جارٍ البحث… يستغرق ذلك نحو نصف دقيقة.</string>
     <string name="busy_label">جارٍ العمل…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">تعذّرت رؤية الوحدة الرئيسية</string>
     <string name="not_found_body">بحث هذا الهاتف بالطريقتين المتاحتين له ولم يجد شبكة الوحدة الرئيسية. تأكد من أن:</string>
     <string name="check_power">الوحدة الرئيسية قيد التشغيل</string>
-    <string name="check_screen">شاشة الإعدادات › إعداد Wi-Fi مفتوحة عليها</string>
+    <string name="check_screen">شاشة الإعدادات › الاتصال مفتوحة عليها</string>
     <string name="check_auto">Android Auto غير متصل</string>
     <string name="near_miss">أقرب ما رآه هذا الهاتف كان %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">شغّل الموقع من إعدادات الهاتف. لا يعرض Android أي شبكات Wi-Fi ما دام متوقفًا.</string>
     <string name="error_wifi_off">شغّل Wi-Fi على هذا الهاتف ليتمكن من رؤية شبكة الوحدة الرئيسية.</string>
     <string name="error_bluetooth_off">Bluetooth متوقف، لذا لا يمكن تسليم العنوان. شغّله وحاول مجددًا، أو اكتب العنوان يدويًا على الوحدة الرئيسية.</string>
-    <string name="error_no_listener">الوحدة الرئيسية لا تستمع. افتح <b>الإعدادات › إعداد Wi-Fi</b> عليها وحاول مجددًا.</string>
+    <string name="error_no_listener">الوحدة الرئيسية لا تستمع. افتح <b>الإعدادات › الاتصال</b> عليها وحاول مجددًا.</string>
     <string name="error_connection">انقطع اتصال Bluetooth بالوحدة الرئيسية. حاول مجددًا أو اكتب العنوان يدويًا على الوحدة الرئيسية.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">طريقة الإعداد</string>
     <string name="guide_entry_desc">خطوة بخطوة، مع صور</string>
-    <string name="guide_intro">يتم ذلك مرة واحدة فقط، والوحدة الرئيسية وهذا الهاتف بجانب بعضهما. يستغرق نحو خمس دقائق.</string>
+    <string name="guide_intro">مطلوب فقط إذا لم يتصل Android Auto تلقائيًا. يتم ذلك مرة واحدة فقط، والوحدة الرئيسية وهذا الهاتف بجانب بعضهما. يستغرق نحو خمس دقائق.</string>
     <string name="guide_back">رجوع</string>
     <string name="guide_got_it">فهمت</string>
     <string name="guide_section_head_unit">على الوحدة الرئيسية</string>

@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Antes de começar</string>
-    <string name="intro">Sua central não consegue ler o próprio endereço Wi-Fi: o Android o esconde dos apps. Este telefone consegue vê-lo, então este app o procura e o entrega.\n\nAbra <b>Configurações › Configuração de Wi-Fi</b> na central e confirme que o Android Auto <b>não</b> está conectado.</string>
+    <string name="intro">A maioria das centrais encontra o próprio endereço Wi-Fi e conecta sem este app. Use-o só se o Android Auto não conectar: este celular vê o endereço, e o app o encontra e entrega.\n\nAbra <b>Configurações › Conexão</b> na central e confirme que o Android Auto <b>não</b> está conectado.</string>
     <string name="working">Procurando… leva cerca de meio minuto.</string>
     <string name="busy_label">Trabalhando…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">Não foi possível ver a central</string>
     <string name="not_found_body">Este telefone procurou das duas formas que consegue e não encontrou a rede da central. Verifique se:</string>
     <string name="check_power">a central está ligada</string>
-    <string name="check_screen">a tela Configurações › Configuração de Wi-Fi está aberta nela</string>
+    <string name="check_screen">a tela Configurações › Conexão está aberta nela</string>
     <string name="check_auto">o Android Auto não está conectado</string>
     <string name="near_miss">O mais próximo que este telefone viu foi %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Ative a Localização nas configurações do telefone. O Android não retorna redes Wi-Fi enquanto ela está desativada.</string>
     <string name="error_wifi_off">Ative o Wi-Fi neste telefone para que ele possa ver a rede da central.</string>
     <string name="error_bluetooth_off">O Bluetooth está desativado, então o endereço não pode ser entregue. Ative-o e tente de novo, ou digite o endereço manualmente na central.</string>
-    <string name="error_no_listener">A central não está escutando. Abra <b>Configurações › Configuração de Wi-Fi</b> nela e tente de novo.</string>
+    <string name="error_no_listener">A central não está escutando. Abra <b>Configurações › Conexão</b> nela e tente de novo.</string>
     <string name="error_connection">A conexão Bluetooth com a central foi perdida. Tente de novo ou digite o endereço manualmente na central.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Como configurar</string>
     <string name="guide_entry_desc">Passo a passo, com imagens</string>
-    <string name="guide_intro">Faça isso uma vez só, com a central e este telefone lado a lado. Leva cerca de cinco minutos.</string>
+    <string name="guide_intro">Só é necessário se o Android Auto não conectar sozinho. Faça isso uma vez só, com a central e este telefone lado a lado. Leva cerca de cinco minutos.</string>
     <string name="guide_back">Voltar</string>
     <string name="guide_got_it">Entendi</string>
     <string name="guide_section_head_unit">Na central</string>

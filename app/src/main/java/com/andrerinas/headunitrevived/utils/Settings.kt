@@ -469,6 +469,15 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putInt("setup-guide-skip-count", value).apply() }
 
     /**
+     * Whether the IPv6 (EUI-64) read found the Wi-Fi Direct address on this device:
+     * 0 not known yet, 1 yes, 2 no. See [com.andrerinas.headunitrevived.connection.BssidAutoDetect].
+     * Device state, not a preference: deliberately left out of the settings backup.
+     */
+    var bssidAutoStatus: Int
+        get() = prefs.getInt("bssid-auto-status", 0)
+        set(value) { prefs.edit().putInt("bssid-auto-status", value).apply() }
+
+    /**
      * Every runtime permission we have ever put a system dialog in front of.
      *
      * This exists because `shouldShowRequestPermissionRationale` cannot tell "never asked" from

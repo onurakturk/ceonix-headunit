@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Zanim zaczniesz</string>
-    <string name="intro">Jednostka główna nie może odczytać własnego adresu Wi-Fi – Android ukrywa go przed aplikacjami. Ten telefon go widzi, więc ta aplikacja wyszukuje go i przekazuje.\n\nOtwórz na jednostce <b>Ustawienia › Konfiguracja Wi-Fi</b> i upewnij się, że Android Auto <b>nie</b> jest połączone.</string>
+    <string name="intro">Większość ekranów sama znajduje swój adres Wi-Fi i łączy się bez tej aplikacji. Użyj jej tylko wtedy, gdy Android Auto się nie łączy: ten telefon widzi adres, a aplikacja go znajduje i przekazuje.\n\nOtwórz na jednostce <b>Ustawienia › Połączenie</b> i upewnij się, że Android Auto <b>nie</b> jest połączone.</string>
     <string name="working">Szukam… to potrwa około pół minuty.</string>
     <string name="busy_label">Pracuję…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">Nie widać jednostki głównej</string>
     <string name="not_found_body">Ten telefon szukał na oba dostępne sposoby i nie znalazł sieci jednostki. Sprawdź, czy:</string>
     <string name="check_power">jednostka jest włączona</string>
-    <string name="check_screen">jest na niej otwarty ekran Ustawienia › Konfiguracja Wi-Fi</string>
+    <string name="check_screen">jest na niej otwarty ekran Ustawienia › Połączenie</string>
     <string name="check_auto">Android Auto nie jest połączone</string>
     <string name="near_miss">Najbliższe, co widział ten telefon, to %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Włącz Lokalizację w ustawieniach telefonu. Gdy jest wyłączona, Android nie zwraca żadnych sieci Wi-Fi.</string>
     <string name="error_wifi_off">Włącz Wi-Fi w tym telefonie, aby mógł zobaczyć sieć jednostki.</string>
     <string name="error_bluetooth_off">Bluetooth jest wyłączony, więc nie można przekazać adresu. Włącz go i spróbuj ponownie albo wpisz adres ręcznie na jednostce.</string>
-    <string name="error_no_listener">Jednostka nie nasłuchuje. Otwórz na niej <b>Ustawienia › Konfiguracja Wi-Fi</b> i spróbuj ponownie.</string>
+    <string name="error_no_listener">Jednostka nie nasłuchuje. Otwórz na niej <b>Ustawienia › Połączenie</b> i spróbuj ponownie.</string>
     <string name="error_connection">Utracono połączenie Bluetooth z jednostką. Spróbuj ponownie albo wpisz adres ręcznie na jednostce.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Jak skonfigurować</string>
     <string name="guide_entry_desc">Krok po kroku, z obrazkami</string>
-    <string name="guide_intro">Zrób to raz, z jednostką i tym telefonem obok siebie. Zajmuje to około pięciu minut.</string>
+    <string name="guide_intro">Potrzebne tylko wtedy, gdy Android Auto nie łączy się samo. Zrób to raz, z jednostką i tym telefonem obok siebie. Zajmuje to około pięciu minut.</string>
     <string name="guide_back">Wstecz</string>
     <string name="guide_got_it">Rozumiem</string>
     <string name="guide_section_head_unit">Na jednostce głównej</string>

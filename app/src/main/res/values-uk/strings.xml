@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">Запуск при увімкненні екрана</string>
     <string name="auto_start_screen_on_description">Відкривати додаток щоразу, коли вмикається екран. Ідеально для автомагнітол, які ніколи повністю не вимикаються або використовують режими швидкого запуску, де інші параметри автозапуску не працюють. Не рекомендується для телефонів та планшетів.</string>
     <string name="select_bt_device">Вибрати Bluetooth-пристрій</string>
+    <string name="bt_pair_title">Спершу створіть пару з телефоном</string>
+    <string name="bt_pair_message">Android Auto запускається через Bluetooth. Відкрийте налаштування Bluetooth на цьому пристрої та на телефоні, створіть пару й знову натисніть Android Auto.</string>
+    <string name="bt_open_settings">Відкрити налаштування Bluetooth</string>
+    <string name="bt_pair_new_device">Створити пару з новим пристроєм</string>
     <string name="bt_device_not_set">Не задано</string>
     <string name="bt_permission_denied_title">Потрібен дозвіл Bluetooth</string>
     <string name="bt_permission_denied_message">Дозвіл Bluetooth необхідний для вибору сполучених пристроїв. Надайте його в налаштуваннях застосунку.</string>
@@ -624,7 +628,7 @@
     <string name="settings_hub_general_desc">Лаунчер, автозапуск, мова та дані транспорту</string>
     <string name="settings_hub_display_desc">Тема, розмір інтерфейсу, темна тема, компонування екрана, одиниці та годинник</string>
     <string name="settings_hub_audio_desc">Де відтворюється звук Android Auto</string>
-    <string name="settings_hub_connection_desc">Налаштування Wi-Fi — адреса, потрібна Android Auto</string>
+    <string name="settings_hub_connection_desc">Налаштуйте тут, якщо Android Auto не підключається сам</string>
     <string name="settings_hub_backup_desc">Експорт та імпорт налаштувань</string>
     <string name="settings_hub_advanced_desc">Експертні налаштування, діагностика та скидання</string>
     <string name="advanced_unlock_steps_left">Залишилося кроків до відкриття розширених налаштувань: %1$d</string>

@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">Iniciar ao ligar a tela</string>
     <string name="auto_start_screen_on_description">Abrir o app sempre que a tela ligar. Ideal para centrais multimídia que nunca desligam completamente ou usam modos de inicialização rápida onde as outras opções de início automático não funcionam. Não recomendado para celulares ou tablets.</string>
     <string name="select_bt_device">Selecionar dispositivo Bluetooth</string>
+    <string name="bt_pair_title">Primeiro pareie seu celular</string>
+    <string name="bt_pair_message">O Android Auto inicia pelo Bluetooth. Abra as configurações de Bluetooth neste dispositivo e no celular, pareie os dois e toque de novo em Android Auto.</string>
+    <string name="bt_open_settings">Abrir configurações de Bluetooth</string>
+    <string name="bt_pair_new_device">Parear novo dispositivo</string>
     <string name="bt_device_not_set">Não definido</string>
     <string name="bt_permission_denied_title">Permissão de Bluetooth necessária</string>
     <string name="bt_permission_denied_message">A permissão de Bluetooth é necessária para selecionar dispositivos pareados. Conceda-a nas configurações do app.</string>
@@ -624,7 +628,7 @@
     <string name="settings_hub_general_desc">Inicializador, início automático, idioma e dados do veículo</string>
     <string name="settings_hub_display_desc">Tema, tamanho da interface, modo escuro, layout da tela, unidades e relógio</string>
     <string name="settings_hub_audio_desc">Onde o som do Android Auto é reproduzido</string>
-    <string name="settings_hub_connection_desc">Configuração de Wi-Fi — o endereço que o Android Auto precisa</string>
+    <string name="settings_hub_connection_desc">Configure aqui se o Android Auto não conectar sozinho</string>
     <string name="settings_hub_backup_desc">Exportar e importar suas configurações</string>
     <string name="settings_hub_advanced_desc">Configurações avançadas, diagnóstico e redefinição</string>
     <string name="advanced_unlock_steps_left">Etapas restantes para desbloquear as configurações avançadas: %1$d</string>

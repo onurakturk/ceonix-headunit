@@ -174,6 +174,10 @@
     <string name="auto_start_screen_on_label">화면 켜짐 시 자동 실행</string>
     <string name="auto_start_screen_on_description">화면이 켜질 때마다 앱을 자동으로 실행합니다. 완전히 종료되지 않거나 빠른 부팅 모드를 사용해 다른 자동 실행 옵션이 작동하지 않는 헤드 유닛에 적합합니다. 휴대전화나 태블릿에서는 권장하지 않습니다.</string>
     <string name="select_bt_device">Bluetooth 기기 선택</string>
+    <string name="bt_pair_title">먼저 휴대전화를 페어링하세요</string>
+    <string name="bt_pair_message">Android Auto는 블루투스로 시작됩니다. 이 기기와 휴대전화에서 블루투스 설정을 열어 두 기기를 페어링한 다음 Android Auto를 다시 누르세요.</string>
+    <string name="bt_open_settings">블루투스 설정 열기</string>
+    <string name="bt_pair_new_device">새 기기 페어링</string>
     <string name="bt_device_not_set">설정 안 됨</string>
     <string name="bt_permission_denied_title">Bluetooth 권한 필요</string>
     <string name="bt_permission_denied_message">페어링된 기기를 선택하려면 Bluetooth 권한이 필요합니다. 앱 설정에서 권한을 허용하세요.</string>
@@ -630,7 +634,7 @@
     <string name="settings_hub_general_desc">런처, 자동 시작, 언어 및 차량 정보</string>
     <string name="settings_hub_display_desc">테마, 인터페이스 크기, 다크 모드, 화면 레이아웃, 단위, 시계</string>
     <string name="settings_hub_audio_desc">Android Auto 소리를 재생할 위치</string>
-    <string name="settings_hub_connection_desc">Wi-Fi 설정 — Android Auto에 필요한 주소</string>
+    <string name="settings_hub_connection_desc">Android Auto가 자동으로 연결되지 않으면 여기서 설정하세요</string>
     <string name="settings_hub_backup_desc">설정 내보내기 및 가져오기</string>
     <string name="settings_hub_advanced_desc">고급 설정, 진단 및 초기화</string>
     <string name="advanced_unlock_steps_left">고급 설정 잠금 해제까지 남은 단계: %1$d</string>

@@ -180,6 +180,10 @@
     <string name="auto_start_screen_on_label">Avvia all\'accensione dello schermo</string>
     <string name="auto_start_screen_on_description">Apri l\'app ogni volta che lo schermo si accende. Ideale per head unit che non si spengono mai completamente o utilizzano modalità di avvio rapido dove le altre opzioni di avvio automatico non funzionano. Non raccomandato per telefoni o tablet.</string>
     <string name="select_bt_device">Seleziona dispositivo Bluetooth</string>
+    <string name="bt_pair_title">Prima associa il telefono</string>
+    <string name="bt_pair_message">Android Auto si avvia tramite Bluetooth. Apri le impostazioni Bluetooth su questo dispositivo e sul telefono, associali, poi premi di nuovo Android Auto.</string>
+    <string name="bt_open_settings">Apri impostazioni Bluetooth</string>
+    <string name="bt_pair_new_device">Associa nuovo dispositivo</string>
     <string name="bt_device_not_set">Non impostato</string>
     <string name="bt_permission_denied_title">Permesso Bluetooth richiesto</string>
     <string name="bt_permission_denied_message">Il permesso Bluetooth è necessario per selezionare i dispositivi associati. Per favore, concedilo nelle impostazioni dell\'app.</string>
@@ -630,7 +634,7 @@
     <string name="settings_hub_general_desc">Avvio, avvio automatico, lingua e info veicolo</string>
     <string name="settings_hub_display_desc">Tema, dimensione dell\'interfaccia, tema scuro, layout dello schermo, unità e ora</string>
     <string name="settings_hub_audio_desc">Dove viene riprodotto l\'audio di Android Auto</string>
-    <string name="settings_hub_connection_desc">Configurazione Wi-Fi: l\'indirizzo richiesto da Android Auto</string>
+    <string name="settings_hub_connection_desc">Configura qui se Android Auto non si connette da solo</string>
     <string name="settings_hub_backup_desc">Esporta e importa le tue impostazioni</string>
     <string name="settings_hub_advanced_desc">Impostazioni avanzate, diagnostica e ripristino</string>
     <string name="advanced_unlock_steps_left">Passaggi rimanenti per sbloccare le impostazioni avanzate: %1$d</string>

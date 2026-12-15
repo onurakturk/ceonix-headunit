@@ -730,7 +730,7 @@ class HomeFragment : Fragment() {
 
         val bondedDevices = adapter.bondedDevices?.toList() ?: emptyList()
         if (bondedDevices.isEmpty()) {
-            Toast.makeText(requireContext(), "No paired Bluetooth devices found", Toast.LENGTH_SHORT).show()
+            showPairPhoneDialog()
             return
         }
 
@@ -753,6 +753,28 @@ class HomeFragment : Fragment() {
                 }
                 ContextCompat.startForegroundService(requireContext(), intent)
                 Toast.makeText(requireContext(), "Searching for ${device.name}...", Toast.LENGTH_SHORT).show()
+            }
+            // The phone may not be in the list yet (only headphones, a watch…): one tap to pair it.
+            .setNeutralButton(R.string.bt_pair_new_device) { _, _ ->
+                AppLog.i("HomeFragment: opening Bluetooth settings from the device list")
+                openSystemSettings(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    /**
+     * 1.4.6: Android Auto starts over Bluetooth, so with nothing paired the Android Auto card cannot
+     * do anything. Instead of the old one-line toast, say so and offer the Bluetooth settings.
+     * Shown only on that tap and only while nothing is paired, so it needs no flag of its own.
+     */
+    private fun showPairPhoneDialog() {
+        AppLog.i("HomeFragment: no paired Bluetooth device — offering the Bluetooth settings")
+        activeDialog = MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+            .setTitle(R.string.bt_pair_title)
+            .setMessage(R.string.bt_pair_message)
+            .setPositiveButton(R.string.bt_open_settings) { _, _ ->
+                openSystemSettings(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

@@ -173,6 +173,10 @@
     <string name="auto_start_screen_on_label">გაშვება ეკრანის ჩართვისას</string>
     <string name="auto_start_screen_on_description">აპლიკაციის გახსნა ეკრანის ყოველ ჩართვაზე. იდეალურია იმ მონიტორებისთვის, რომლებიც არასდროს ითიშება სრულად ან იყენებენ სწრაფი ჩატვირთვის რეჟიმებს, სადაც ავტო-გაშვების სხვა ვარიანტები არ მუშაობს. არ არის რეკომენდებული ტელეფონებისა და ტაბლეტებისთვის.</string>
     <string name="select_bt_device">აირჩიეთ Bluetooth მოწყობილობა</string>
+    <string name="bt_pair_title">ჯერ დააწყვილეთ ტელეფონი</string>
+    <string name="bt_pair_message">Android Auto Bluetooth-ით ირთვება. გახსენით Bluetooth-ის პარამეტრები ამ მოწყობილობასა და ტელეფონზე, დააწყვილეთ ისინი და კვლავ დააჭირეთ Android Auto-ს.</string>
+    <string name="bt_open_settings">Bluetooth-ის პარამეტრების გახსნა</string>
+    <string name="bt_pair_new_device">ახალი მოწყობილობის დაწყვილება</string>
     <string name="bt_device_not_set">არ არის მითითებული</string>
     <string name="auto_start_wifi_label">ავტო-გაშვება WiFi-ით</string>
     <string name="auto_start_wifi_description">CEONIX Headunit-ის ავტომატური გახსნა კონკრეტულ WiFi SSID-თან დაკავშირებისას.</string>
@@ -610,7 +614,7 @@
     <string name="settings_hub_general_desc">გამშვები, ავტოგაშვება, ენა და მანქანის მონაცემები</string>
     <string name="settings_hub_display_desc">თემა, ინტერფეისის ზომა, მუქი რეჟიმი, ეკრანის განლაგება, ერთეულები და საათი</string>
     <string name="settings_hub_audio_desc">სად უკრავს Android Auto-ს ხმა</string>
-    <string name="settings_hub_connection_desc">Wi-Fi კონფიგურაცია — მისამართი, რომელიც Android Auto-ს სჭირდება</string>
+    <string name="settings_hub_connection_desc">დააყენეთ აქ, თუ Android Auto თავად არ უკავშირდება</string>
     <string name="settings_hub_backup_desc">პარამეტრების ექსპორტი და იმპორტი</string>
     <string name="settings_hub_advanced_desc">გაფართოებული პარამეტრები, დიაგნოსტიკა და განულება</string>
     <string name="advanced_unlock_steps_left">გაფართოებული პარამეტრების გახსნამდე დარჩა: %1$d</string>

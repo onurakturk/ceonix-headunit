@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">التشغيل عند تشغيل الشاشة</string>
     <string name="auto_start_screen_on_description">فتح التطبيق في كل مرة يتم فيها تشغيل الشاشة. مثالي لأجهزة الراديو التي لا تنطفئ تمامًا أو تستخدم أوضاع التشغيل السريع حيث لا تعمل خيارات التشغيل التلقائي الأخرى. غير موصى به للهواتف أو الأجهزة اللوحية.</string>
     <string name="select_bt_device">اختر جهاز البلوتوث</string>
+    <string name="bt_pair_title">اقرن هاتفك أولاً</string>
+    <string name="bt_pair_message">يبدأ Android Auto عبر البلوتوث. افتح إعدادات البلوتوث على هذا الجهاز وعلى هاتفك، واقرن الجهازين، ثم اضغط على Android Auto مرة أخرى.</string>
+    <string name="bt_open_settings">فتح إعدادات البلوتوث</string>
+    <string name="bt_pair_new_device">إقران جهاز جديد</string>
     <string name="bt_device_not_set">غير محدد</string>
     <string name="bt_permission_denied_title">مطلوب إذن البلوتوث</string>
     <string name="bt_permission_denied_message">إذن البلوتوث مطلوب لاختيار الأجهزة المقترنة. يرجى منحه في إعدادات التطبيق.</string>
@@ -623,7 +627,7 @@
     <string name="settings_hub_general_desc">المشغّل، البدء التلقائي، اللغة ومعلومات المركبة</string>
     <string name="settings_hub_display_desc">السمة، حجم الواجهة، الوضع الداكن، تخطيط الشاشة، الوحدات والساعة</string>
     <string name="settings_hub_audio_desc">أين يُشغَّل صوت Android Auto</string>
-    <string name="settings_hub_connection_desc">إعداد Wi-Fi — العنوان الذي يحتاجه Android Auto</string>
+    <string name="settings_hub_connection_desc">اضبطه من هنا إذا لم يتصل Android Auto تلقائيًا</string>
     <string name="settings_hub_backup_desc">تصدير الإعدادات واستيرادها</string>
     <string name="settings_hub_advanced_desc">إعدادات متقدمة وتشخيص وإعادة تعيين</string>
     <string name="advanced_unlock_steps_left">الخطوات المتبقية لفتح الإعدادات المتقدمة: %1$d</string>

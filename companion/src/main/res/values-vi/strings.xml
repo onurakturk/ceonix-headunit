@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Trước khi bắt đầu</string>
-    <string name="intro">Đầu máy không thể đọc địa chỉ Wi-Fi của chính nó vì Android ẩn địa chỉ này với các ứng dụng. Điện thoại này nhìn thấy được, nên ứng dụng sẽ tìm và chuyển địa chỉ đó sang.\n\nMở <b>Cài đặt › Thiết lập Wi-Fi</b> trên đầu máy và đảm bảo Android Auto <b>không</b> được kết nối.</string>
+    <string name="intro">Hầu hết đầu máy tự tìm địa chỉ Wi-Fi của mình và kết nối mà không cần ứng dụng này. Chỉ dùng khi Android Auto không kết nối: điện thoại này thấy được địa chỉ, ứng dụng sẽ tìm và chuyển nó.\n\nMở <b>Cài đặt › Kết nối</b> trên đầu máy và đảm bảo Android Auto <b>không</b> được kết nối.</string>
     <string name="working">Đang tìm… mất khoảng nửa phút.</string>
     <string name="busy_label">Đang xử lý…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">Không thấy đầu máy</string>
     <string name="not_found_body">Điện thoại này đã tìm bằng cả hai cách có thể và không thấy mạng của đầu máy. Hãy kiểm tra:</string>
     <string name="check_power">đầu máy đã bật</string>
-    <string name="check_screen">màn hình Cài đặt › Thiết lập Wi-Fi đang mở trên đầu máy</string>
+    <string name="check_screen">màn hình Cài đặt › Kết nối đang mở trên đầu máy</string>
     <string name="check_auto">Android Auto không được kết nối</string>
     <string name="near_miss">Thứ gần giống nhất mà điện thoại này thấy là %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Hãy bật Vị trí trong phần cài đặt của điện thoại. Khi tắt, Android không trả về mạng Wi-Fi nào.</string>
     <string name="error_wifi_off">Hãy bật Wi-Fi trên điện thoại này để nó thấy được mạng của đầu máy.</string>
     <string name="error_bluetooth_off">Bluetooth đang tắt nên không thể chuyển địa chỉ. Hãy bật lên và thử lại, hoặc tự nhập địa chỉ vào đầu máy.</string>
-    <string name="error_no_listener">Đầu máy không lắng nghe. Hãy mở <b>Cài đặt › Thiết lập Wi-Fi</b> trên đầu máy rồi thử lại.</string>
+    <string name="error_no_listener">Đầu máy không lắng nghe. Hãy mở <b>Cài đặt › Kết nối</b> trên đầu máy rồi thử lại.</string>
     <string name="error_connection">Mất kết nối Bluetooth với đầu máy. Hãy thử lại hoặc tự nhập địa chỉ vào đầu máy.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Cách thiết lập</string>
     <string name="guide_entry_desc">Từng bước, có hình minh họa</string>
-    <string name="guide_intro">Chỉ cần làm một lần, khi đặt đầu máy và điện thoại này cạnh nhau. Mất khoảng năm phút.</string>
+    <string name="guide_intro">Chỉ cần khi Android Auto không tự kết nối. Chỉ cần làm một lần, khi đặt đầu máy và điện thoại này cạnh nhau. Mất khoảng năm phút.</string>
     <string name="guide_back">Quay lại</string>
     <string name="guide_got_it">Đã hiểu</string>
     <string name="guide_section_head_unit">Trên đầu máy</string>

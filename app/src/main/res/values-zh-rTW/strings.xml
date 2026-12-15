@@ -161,6 +161,10 @@
     <string name="auto_start_screen_on_label">螢幕開啟時啟動</string>
     <string name="auto_start_screen_on_description">每次螢幕開啟時開啟應用程式。適用於從未完全關機或使用快速開機模式的車機，其中其他自動啟動選項無法使用。不建議用於手機或平板電腦。</string>
     <string name="select_bt_device">選擇藍牙裝置</string>
+    <string name="bt_pair_title">請先配對手機</string>
+    <string name="bt_pair_message">Android Auto 透過藍牙啟動。請在這台裝置和手機上開啟藍牙設定，將兩者配對後再按一次 Android Auto。</string>
+    <string name="bt_open_settings">開啟藍牙設定</string>
+    <string name="bt_pair_new_device">配對新裝置</string>
     <string name="bt_device_not_set">未設定</string>
     <string name="bt_permission_denied_title">需要藍牙權限</string>
     <string name="bt_permission_denied_message">需要藍牙權限才能選擇已配對的裝置。請在應用程式設定中授予權限。</string>
@@ -623,7 +627,7 @@
     <string name="settings_hub_general_desc">啟動器、自動啟動、語言與車輛資訊</string>
     <string name="settings_hub_display_desc">主題、介面大小、深色模式、畫面配置、單位與時鐘</string>
     <string name="settings_hub_audio_desc">Android Auto 音訊的播放位置</string>
-    <string name="settings_hub_connection_desc">Wi-Fi 設定 — Android Auto 所需的位址</string>
+    <string name="settings_hub_connection_desc">若 Android Auto 未自動連線，請在此設定</string>
     <string name="settings_hub_backup_desc">匯出與匯入設定</string>
     <string name="settings_hub_advanced_desc">進階設定、診斷與重設</string>
     <string name="advanced_unlock_steps_left">還差 %1$d 步即可解鎖進階設定</string>

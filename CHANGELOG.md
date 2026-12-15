@@ -4,6 +4,14 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## CEONIX Setup 3.1 (2026-12-15)
+
+- Setup is now the fallback: from CEONIX Headunit 1.4.3 on, most head units read their own
+  Wi-Fi Direct address, so the opening text and the guide say the app is needed only if Android
+  Auto does not connect on its own.
+- The head unit screen it sends you to is called Settings › Connection (it still said "Wi-Fi
+  Setup"). The guide's steps and pictures are unchanged.
+
 ## 1.4.0 (2026-12-02)
 
 - Interface styles: Settings › Display › Theme offers Material (the classic look), Hairline, Soft

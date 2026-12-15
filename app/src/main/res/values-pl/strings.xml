@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">Uruchom przy włączeniu ekranu</string>
     <string name="auto_start_screen_on_description">Otwieraj aplikację za każdym razem, gdy ekran się włącza. Idealne dla radioodtwarzaczy samochodowych, które nigdy się całkowicie nie wyłączają lub używają trybów szybkiego uruchamiania, gdzie inne opcje automatycznego startu nie działają. Niezalecane dla telefonów i tabletów.</string>
     <string name="select_bt_device">Wybierz urządzenie Bluetooth</string>
+    <string name="bt_pair_title">Najpierw sparuj telefon</string>
+    <string name="bt_pair_message">Android Auto uruchamia się przez Bluetooth. Otwórz ustawienia Bluetooth na tym urządzeniu i w telefonie, sparuj je, a potem ponownie naciśnij Android Auto.</string>
+    <string name="bt_open_settings">Otwórz ustawienia Bluetooth</string>
+    <string name="bt_pair_new_device">Sparuj nowe urządzenie</string>
     <string name="bt_device_not_set">Nie ustawiono</string>
     <string name="bt_permission_denied_title">Wymagane uprawnienie Bluetooth</string>
     <string name="bt_permission_denied_message">Uprawnienie Bluetooth jest wymagane do wyboru sparowanych urządzeń. Przyznaj je w ustawieniach aplikacji.</string>
@@ -624,7 +628,7 @@
     <string name="settings_hub_general_desc">Program uruchamiający, autostart, język i dane pojazdu</string>
     <string name="settings_hub_display_desc">Motyw, rozmiar interfejsu, tryb ciemny, układ ekranu, jednostki i zegar</string>
     <string name="settings_hub_audio_desc">Gdzie odtwarzany jest dźwięk Android Auto</string>
-    <string name="settings_hub_connection_desc">Konfiguracja Wi-Fi — adres wymagany przez Android Auto</string>
+    <string name="settings_hub_connection_desc">Skonfiguruj tutaj, jeśli Android Auto nie łączy się samo</string>
     <string name="settings_hub_backup_desc">Eksportuj i importuj ustawienia</string>
     <string name="settings_hub_advanced_desc">Ustawienia zaawansowane, diagnostyka i reset</string>
     <string name="advanced_unlock_steps_left">Pozostałe kroki do odblokowania ustawień zaawansowanych: %1$d</string>

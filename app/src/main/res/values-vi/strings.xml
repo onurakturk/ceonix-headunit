@@ -166,6 +166,10 @@
     <string name="auto_start_screen_on_label">Khởi động khi bật màn hình</string>
     <string name="auto_start_screen_on_description">Mở ứng dụng mỗi lần màn hình bật. Phù hợp với headunit không bao giờ tắt hẳn hoặc dùng khởi động nhanh khi các tuỳ chọn tự khởi động khác không hoạt động. Không khuyến nghị cho điện thoại hay máy tính bảng.</string>
     <string name="select_bt_device">Chọn thiết bị Bluetooth</string>
+    <string name="bt_pair_title">Hãy ghép nối điện thoại trước</string>
+    <string name="bt_pair_message">Android Auto khởi động qua Bluetooth. Mở cài đặt Bluetooth trên thiết bị này và trên điện thoại, ghép nối hai thiết bị rồi nhấn lại Android Auto.</string>
+    <string name="bt_open_settings">Mở cài đặt Bluetooth</string>
+    <string name="bt_pair_new_device">Ghép nối thiết bị mới</string>
     <string name="bt_device_not_set">Chưa đặt</string>
     <string name="bt_devices_selected">thiết bị đã chọn</string>
     <string name="auto_start_wifi_label">Tự khởi động khi có WiFi</string>
@@ -629,7 +633,7 @@
     <string name="settings_hub_general_desc">Trình khởi chạy, tự khởi động, ngôn ngữ và thông tin xe</string>
     <string name="settings_hub_display_desc">Chủ đề, cỡ giao diện, chế độ tối, bố cục màn hình, đơn vị và đồng hồ</string>
     <string name="settings_hub_audio_desc">Nơi phát âm thanh Android Auto</string>
-    <string name="settings_hub_connection_desc">Thiết lập Wi-Fi — địa chỉ mà Android Auto cần</string>
+    <string name="settings_hub_connection_desc">Thiết lập tại đây nếu Android Auto không tự kết nối</string>
     <string name="settings_hub_backup_desc">Xuất và nhập cài đặt</string>
     <string name="settings_hub_advanced_desc">Cài đặt chuyên sâu, chẩn đoán và đặt lại</string>
     <string name="advanced_unlock_steps_left">Còn %1$d bước để mở khóa cài đặt nâng cao</string>

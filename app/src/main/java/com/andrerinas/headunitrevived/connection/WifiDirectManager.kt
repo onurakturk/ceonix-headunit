@@ -267,6 +267,40 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
     private var groupInfoRetries = 0
 
     @SuppressLint("MissingPermission")
+    // SSID of the last group the EUI-64 probe ran for; group info arrives several times per group.
+    @Volatile private var eui64ProbedSsid: String? = null
+
+    /**
+     * B1 measurement, 1.4.2: derives the group's MAC from the interface's IPv6 link-local address
+     * (see [com.andrerinas.headunitrevived.utils.Eui64Bssid]) and logs it beside the stored Static
+     * BSSID. Since 1.4.3 the chain in onGroupInfoAvailable uses the same reading when no Static BSSID
+     * is stored; this line stays as the per-group check. Once per group, on its own thread, because the
+     * link-local address can appear a moment after the group (duplicate address detection).
+     */
+    private fun logEui64BssidOnce(ssid: String, iface: String?, staticBssid: String?) {
+        if (ssid.isEmpty() || ssid == eui64ProbedSsid) return
+        eui64ProbedSsid = ssid
+        val name = iface?.takeIf { it.isNotBlank() } ?: "p2p0"
+        Thread({
+            var reading = com.andrerinas.headunitrevived.utils.Eui64Bssid.read(name)
+            var attempts = 1
+            while (reading.mac == null && attempts < 6) {
+                try { Thread.sleep(1000) } catch (e: InterruptedException) { return@Thread }
+                reading = com.andrerinas.headunitrevived.utils.Eui64Bssid.read(name)
+                attempts++
+            }
+            val stored = staticBssid?.takeIf { it.isNotBlank() && it != "0" }
+            val verdict = when {
+                reading.mac == null -> "NONE"
+                stored == null -> "NO_STATIC"
+                stored.equals(reading.mac, ignoreCase = true) -> "MATCH"
+                else -> "DIFFERS"
+            }
+            AppLog.i("BSSID-EUI64: $verdict iface=${reading.iface} derived=${reading.mac ?: "-"} " +
+                "static=${stored ?: "unset"} ssid=$ssid attempts=$attempts (${reading.reason})")
+        }, "Eui64BssidProbe").start()
+    }
+
     override fun onGroupInfoAvailable(group: android.net.wifi.p2p.WifiP2pGroup?) {
         val appSettings = com.andrerinas.headunitrevived.App.provide(context).settings
         if (group != null) {
@@ -345,12 +379,28 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
 
 
 
+            // 1.4.4: whether this group needed the address looked up, and what the IPv6 read gave,
+            // for BssidAutoDetect (decides if the first-run CEONIX Setup card is offered at all).
+            var lookedForBssid = false
+            var chainEui64: String? = null
+
             // [FIX] Robust BSSID detection for masked MACs (00:00 or 02:00)
             if (bssid == "00:00:00:00:00:00" || bssid == "02:00:00:00:00:00") {
                 AppLog.i("WifiDirectManager: BSSID is masked. Starting fallbacks...")
+                val eui64Now = run { com.andrerinas.headunitrevived.utils.Eui64Bssid.read(iface?.takeIf { it.isNotBlank() } ?: "p2p0") }
+                lookedForBssid = true
+                chainEui64 = eui64Now.mac
 
+                // Fallback 0 (B1, 1.4.3): the MAC inside the interface's IPv6 link-local address.
+                // Only reached with no Static BSSID, since a stored address skips this whole chain.
+                // First, ahead of the process cache below: it is read live for every group, so it
+                // follows a P2P reset that changes the MAC, where lastKnownBssid would go stale.
+                if (eui64Now.mac != null) {
+                    AppLog.i("WifiDirectManager: Fallback 0 - Using the EUI-64 MAC from ${eui64Now.iface}'s IPv6 link-local: ${eui64Now.mac}")
+                    bssid = eui64Now.mac!!
+                }
                 // Fallback 1: Use last known valid BSSID
-                if (!lastKnownBssid.isNullOrEmpty() && lastKnownBssid != "00:00:00:00:00:00" && lastKnownBssid != "02:00:00:00:00:00") {
+                else if (!lastKnownBssid.isNullOrEmpty() && lastKnownBssid != "00:00:00:00:00:00" && lastKnownBssid != "02:00:00:00:00:00") {
                     AppLog.i("WifiDirectManager: Fallback 1 - Using lastKnownBssid: $lastKnownBssid")
                     bssid = lastKnownBssid!!
                 }
@@ -436,11 +486,16 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
                     return
                 }
                 AppLog.i("WifiDirectManager: Native AA group up on $band (${if (frequency > 0) "$frequency MHz" else "frequency unknown"}), $nativeGroupCreationMode, SSID=$ssid")
+                logEui64BssidOnce(ssid, iface, appSettings.staticBSSID)
             }
 
             if (ssid.isNotEmpty()) {
+                val chainBssid = bssid
+                val chainLooked = lookedForBssid
+                val chainEui = chainEui64
                 // Wait for the IP address to be assigned to the interface
                 Thread {
+                    var deliverBssid = chainBssid
                     try {
                         var ip = getWifiDirectIp(iface)
                         var retries = 0
@@ -451,11 +506,40 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
                             retries++
                         }
 
+                        // B1, 1.4.3: the link-local address can trail the group by a moment
+                        // (duplicate address detection), so a masked BSSID gets a few more
+                        // EUI-64 reads here before the credentials go out. 1.4.4: also when an older
+                        // fallback (the process cache) covered for a first read that gave nothing,
+                        // since the live read is the one that decides whether Setup is needed.
+                        var euiFound = chainEui != null
+                        if (deliverBssid == "00:00:00:00:00:00" || deliverBssid == "02:00:00:00:00:00" ||
+                            (chainLooked && chainEui == null)) {
+                            val name = iface?.takeIf { it.isNotBlank() } ?: "p2p0"
+                            var late = com.andrerinas.headunitrevived.utils.Eui64Bssid.read(name)
+                            var tries = 1
+                            while (late.mac == null && tries < 5) {
+                                Thread.sleep(1000)
+                                late = com.andrerinas.headunitrevived.utils.Eui64Bssid.read(name)
+                                tries++
+                            }
+                            if (late.mac != null) {
+                                AppLog.i("WifiDirectManager: Fallback 0 (late) - Using the EUI-64 MAC from ${late.iface}'s IPv6 link-local: ${late.mac} (attempt $tries)")
+                                deliverBssid = late.mac
+                                lastKnownBssid = late.mac
+                                euiFound = true
+                            } else {
+                                AppLog.w("WifiDirectManager: EUI-64 gave nothing either (${late.reason}); BSSID from the other fallbacks: $deliverBssid — Static BSSID needed.")
+                            }
+                        }
+                        if (chainLooked && isNativeAaMode()) {
+                            BssidAutoDetect.record(context, euiFound)
+                        }
+
                         // For Native AA, we almost always expect 192.168.49.1 if we are GO
                         val finalIp = ip ?: (if (isOwner) "192.168.49.1" else null)
-                        if (finalIp != null && bssid != null) {
-                            AppLog.i("WifiDirectManager: SUCCESS - Providing credentials to listener. SSID=$ssid, IP=$finalIp, BSSID=$bssid")
-                            onCredentialsReady?.invoke(ssid, psk, finalIp, bssid)
+                        if (finalIp != null && deliverBssid != null) {
+                            AppLog.i("WifiDirectManager: SUCCESS - Providing credentials to listener. SSID=$ssid, IP=$finalIp, BSSID=$deliverBssid")
+                            onCredentialsReady?.invoke(ssid, psk, finalIp, deliverBssid)
                         } else {
                             AppLog.e("WifiDirectManager: FAILED to get valid IP for credentials delivery.")
                         }

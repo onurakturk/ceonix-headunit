@@ -206,6 +206,7 @@ class AapService : Service(), UsbReceiver.Listener {
     private var accessoryHandshakeFailures = 0
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
     private var wifiLock: WifiManager.WifiLock? = null
+    private var lowLatencyWifiLock: WifiManager.WifiLock? = null
     private var isCarKeyReceiverRegistered = false
 
     private var wifiReadyCallback: ConnectivityManager.NetworkCallback? = null
@@ -1752,17 +1753,39 @@ class AapService : Service(), UsbReceiver.Listener {
     }
 
     private fun acquireWifiLock() {
+        val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
         if (wifiLock == null) {
-            val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
             wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "HeadunitRevived:Connection")
         }
         if (wifiLock?.isHeld == false) {
             wifiLock?.acquire()
             AppLog.i("WifiLock acquired (HIGH_PERF)")
         }
+        // LOW_LATENCY turns off the radio's power-save batching, and the platform applies it only
+        // while this app is in front with the screen on, so it costs nothing in the pocket or
+        // parked. HIGH_PERF stays for the other times. Ported from Open Headunit 57ab5169.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                if (lowLatencyWifiLock == null) {
+                    lowLatencyWifiLock = wifiManager.createWifiLock(
+                        WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "HeadunitRevived:LowLatency"
+                    ).apply { setReferenceCounted(false) }
+                }
+                if (lowLatencyWifiLock?.isHeld == false) {
+                    lowLatencyWifiLock?.acquire()
+                    AppLog.i("WifiLock acquired (LOW_LATENCY, active while in front with the screen on)")
+                }
+            } catch (e: RuntimeException) {
+                AppLog.w("Low-latency WiFi lock unavailable; keeping HIGH_PERF: ${e.message}")
+            }
+        }
     }
 
     private fun releaseWifiLock() {
+        if (lowLatencyWifiLock?.isHeld == true) {
+            lowLatencyWifiLock?.release()
+            AppLog.i("Low-latency WifiLock released")
+        }
         if (wifiLock?.isHeld == true) {
             wifiLock?.release()
             AppLog.i("WifiLock released")

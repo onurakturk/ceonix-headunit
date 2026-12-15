@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Перед началом</string>
-    <string name="intro">Головное устройство не может прочитать собственный адрес Wi-Fi — Android скрывает его от приложений. Этот телефон его видит, поэтому приложение находит адрес и передаёт его.\n\nОткройте на головном устройстве <b>Настройки › Настройка Wi-Fi</b> и убедитесь, что Android Auto <b>не</b> подключён.</string>
+    <string name="intro">Большинство головных устройств сами находят свой адрес Wi-Fi и подключаются без этого приложения. Используйте его, только если Android Auto не подключается: этот телефон видит адрес, приложение находит его и передаёт.\n\nОткройте на головном устройстве <b>Настройки › Подключение</b> и убедитесь, что Android Auto <b>не</b> подключён.</string>
     <string name="working">Поиск… это займёт около полминуты.</string>
     <string name="busy_label">Выполняется…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">Головное устройство не обнаружено</string>
     <string name="not_found_body">Телефон искал обоими доступными способами и не нашёл сеть головного устройства. Проверьте, что:</string>
     <string name="check_power">головное устройство включено</string>
-    <string name="check_screen">на нём открыт экран Настройки › Настройка Wi-Fi</string>
+    <string name="check_screen">на нём открыт экран Настройки › Подключение</string>
     <string name="check_auto">Android Auto не подключён</string>
     <string name="near_miss">Самое похожее, что увидел телефон: %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Включите геолокацию в настройках телефона. Пока она выключена, Android не возвращает сети Wi-Fi.</string>
     <string name="error_wifi_off">Включите Wi-Fi на этом телефоне, чтобы он мог увидеть сеть головного устройства.</string>
     <string name="error_bluetooth_off">Bluetooth выключен, поэтому адрес нельзя передать. Включите его и повторите попытку или введите адрес на головном устройстве вручную.</string>
-    <string name="error_no_listener">Головное устройство не слушает. Откройте на нём <b>Настройки › Настройка Wi-Fi</b> и повторите попытку.</string>
+    <string name="error_no_listener">Головное устройство не слушает. Откройте на нём <b>Настройки › Подключение</b> и повторите попытку.</string>
     <string name="error_connection">Соединение Bluetooth с головным устройством потеряно. Повторите попытку или введите адрес на головном устройстве вручную.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Как настроить</string>
     <string name="guide_entry_desc">Пошагово, с картинками</string>
-    <string name="guide_intro">Это делается один раз, когда головное устройство и этот телефон лежат рядом. Занимает около пяти минут.</string>
+    <string name="guide_intro">Нужно, только если Android Auto не подключается сам. Это делается один раз, когда головное устройство и этот телефон лежат рядом. Занимает около пяти минут.</string>
     <string name="guide_back">Назад</string>
     <string name="guide_got_it">Понятно</string>
     <string name="guide_section_head_unit">На головном устройстве</string>

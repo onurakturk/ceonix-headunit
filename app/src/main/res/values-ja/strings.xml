@@ -180,6 +180,10 @@
     <string name="auto_start_screen_on_label">オンスクリーンで開始</string>
     <string name="auto_start_screen_on_description">画面が点灯するたびにアプリを起動します。完全にシャットダウンしないヘッドユニットや、他の自動起動オプションが機能しない高速起動モードを使用するヘッドユニットに最適です。スマートフォンやタブレットには推奨しません。</string>
     <string name="select_bt_device">Bluetooth デバイスの選択</string>
+    <string name="bt_pair_title">先にスマートフォンをペアリング</string>
+    <string name="bt_pair_message">Android Auto は Bluetooth で開始します。このデバイスとスマートフォンの両方で Bluetooth 設定を開いてペアリングし、もう一度 Android Auto を押してください。</string>
+    <string name="bt_open_settings">Bluetooth 設定を開く</string>
+    <string name="bt_pair_new_device">新しいデバイスをペアリング</string>
     <string name="bt_device_not_set">未設定</string>
     <string name="bt_permission_denied_title">Bluetooth 許可が必要です</string>
     <string name="bt_permission_denied_message">ペアリング済みデバイスを選択するには、Bluetoothのアクセス許可が必要です。アプリの設定で許可してください。</string>
@@ -631,7 +635,7 @@
     <string name="settings_hub_general_desc">ランチャー、自動起動、言語、車両情報</string>
     <string name="settings_hub_display_desc">テーマ、インターフェースのサイズ、ダークモード、画面レイアウト、単位、時刻</string>
     <string name="settings_hub_audio_desc">Android Auto の音声を再生する場所</string>
-    <string name="settings_hub_connection_desc">Wi-Fi セットアップ — Android Auto に必要なアドレス</string>
+    <string name="settings_hub_connection_desc">Android Auto が自動で接続しない場合はここで設定</string>
     <string name="settings_hub_backup_desc">設定のエクスポートとインポート</string>
     <string name="settings_hub_advanced_desc">詳細設定、診断、リセット</string>
     <string name="advanced_unlock_steps_left">詳細設定のロック解除まで残り %1$d 回</string>

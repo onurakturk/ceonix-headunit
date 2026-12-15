@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">Iniciar al encender pantalla</string>
     <string name="auto_start_screen_on_description">Abrir la app cada vez que la pantalla se enciende. Ideal para radios que nunca se apagan completamente o usan modos de encendido rápido donde las otras opciones de inicio automático no funcionan. No recomendado para teléfonos o tablets.</string>
     <string name="select_bt_device">Seleccionar dispositivo Bluetooth</string>
+    <string name="bt_pair_title">Primero empareja tu teléfono</string>
+    <string name="bt_pair_message">Android Auto se inicia por Bluetooth. Abre los ajustes de Bluetooth en este dispositivo y en tu teléfono, empareja los dos y vuelve a pulsar Android Auto.</string>
+    <string name="bt_open_settings">Abrir ajustes de Bluetooth</string>
+    <string name="bt_pair_new_device">Emparejar un dispositivo nuevo</string>
     <string name="bt_device_not_set">No establecido</string>
     <string name="bt_permission_denied_title">Permiso de Bluetooth requerido</string>
     <string name="bt_permission_denied_message">Se necesita el permiso de Bluetooth para seleccionar dispositivos emparejados. Concédalo en los ajustes de la app.</string>
@@ -631,7 +635,7 @@
     <string name="settings_hub_general_desc">Lanzador, inicio automático, idioma e información del vehículo</string>
     <string name="settings_hub_display_desc">Tema, tamaño de la interfaz, modo oscuro, diseño de pantalla, unidades y hora</string>
     <string name="settings_hub_audio_desc">Dónde se reproduce el sonido de Android Auto</string>
-    <string name="settings_hub_connection_desc">Configuración de Wi-Fi: la dirección que necesita Android Auto</string>
+    <string name="settings_hub_connection_desc">Configúralo aquí si Android Auto no se conecta solo</string>
     <string name="settings_hub_backup_desc">Exporta e importa tus ajustes</string>
     <string name="settings_hub_advanced_desc">Ajustes avanzados, diagnóstico y restablecimiento</string>
     <string name="advanced_unlock_steps_left">Pasos restantes para desbloquear los ajustes avanzados: %1$d</string>

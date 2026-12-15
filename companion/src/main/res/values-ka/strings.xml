@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">დაწყებამდე</string>
-    <string name="intro">მთავარი მოწყობილობა ვერ კითხულობს საკუთარ Wi-Fi მისამართს — Android მას აპებისგან მალავს. ეს ტელეფონი მას ხედავს, ამიტომ ეს აპი პოულობს მისამართს და გადასცემს.\n\nგახსენით მთავარ მოწყობილობაზე <b>პარამეტრები › Wi-Fi კონფიგურაცია</b> და დარწმუნდით, რომ Android Auto დაკავშირებული <b>არ</b> არის.</string>
+    <string name="intro">მოწყობილობების უმეტესობა თავად პოულობს Wi-Fi მისამართს და ამ აპის გარეშე უკავშირდება. გამოიყენეთ მხოლოდ მაშინ, თუ Android Auto არ უკავშირდება: ეს ტელეფონი ხედავს მისამართს, აპი პოულობს და გადასცემს.\n\nგახსენით მთავარ მოწყობილობაზე <b>პარამეტრები › კავშირი</b> და დარწმუნდით, რომ Android Auto დაკავშირებული <b>არ</b> არის.</string>
     <string name="working">მიმდინარეობს ძებნა… დაახლოებით ნახევარი წუთი სჭირდება.</string>
     <string name="busy_label">მუშავდება…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">მთავარი მოწყობილობა ვერ მოიძებნა</string>
     <string name="not_found_body">ამ ტელეფონმა ორივე შესაძლო გზით მოძებნა და მთავარი მოწყობილობის ქსელი ვერ იპოვა. შეამოწმეთ, რომ:</string>
     <string name="check_power">მთავარი მოწყობილობა ჩართულია</string>
-    <string name="check_screen">მასზე გახსნილია ეკრანი პარამეტრები › Wi-Fi კონფიგურაცია</string>
+    <string name="check_screen">მასზე გახსნილია ეკრანი პარამეტრები › კავშირი</string>
     <string name="check_auto">Android Auto დაკავშირებული არ არის</string>
     <string name="near_miss">ყველაზე ახლოს, რაც ამ ტელეფონმა ნახა, იყო %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">ჩართეთ მდებარეობა ტელეფონის პარამეტრებში. სანამ ის გამორთულია, Android Wi-Fi ქსელებს არ აბრუნებს.</string>
     <string name="error_wifi_off">ჩართეთ Wi-Fi ამ ტელეფონზე, რომ მთავარი მოწყობილობის ქსელი დაინახოს.</string>
     <string name="error_bluetooth_off">Bluetooth გამორთულია, ამიტომ მისამართის გადაცემა ვერ ხერხდება. ჩართეთ და სცადეთ ხელახლა, ან მისამართი ხელით შეიყვანეთ მთავარ მოწყობილობაზე.</string>
-    <string name="error_no_listener">მთავარი მოწყობილობა არ უსმენს. გახსენით მასზე <b>პარამეტრები › Wi-Fi კონფიგურაცია</b> და სცადეთ ხელახლა.</string>
+    <string name="error_no_listener">მთავარი მოწყობილობა არ უსმენს. გახსენით მასზე <b>პარამეტრები › კავშირი</b> და სცადეთ ხელახლა.</string>
     <string name="error_connection">მთავარ მოწყობილობასთან Bluetooth კავშირი გაწყდა. სცადეთ ხელახლა ან მისამართი ხელით შეიყვანეთ მთავარ მოწყობილობაზე.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">როგორ დავაყენოთ</string>
     <string name="guide_entry_desc">ნაბიჯ-ნაბიჯ, სურათებით</string>
-    <string name="guide_intro">ეს ერთხელ კეთდება, როცა მთავარი მოწყობილობა და ეს ტელეფონი ერთმანეთთან ახლოსაა. დაახლოებით ხუთ წუთს გრძელდება.</string>
+    <string name="guide_intro">საჭიროა მხოლოდ მაშინ, თუ Android Auto თავად არ უკავშირდება. ეს ერთხელ კეთდება, როცა მთავარი მოწყობილობა და ეს ტელეფონი ერთმანეთთან ახლოსაა. დაახლოებით ხუთ წუთს გრძელდება.</string>
     <string name="guide_back">უკან</string>
     <string name="guide_got_it">გასაგებია</string>
     <string name="guide_section_head_unit">მთავარ მოწყობილობაზე</string>

@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">はじめる前に</string>
-    <string name="intro">ヘッドユニットは自分の Wi-Fi アドレスを読み取れません。Android がアプリから隠しているためです。このスマートフォンからは見えるので、このアプリがアドレスを調べて渡します。\n\nヘッドユニットで<b>設定 › Wi-Fi セットアップ</b>を開き、Android Auto が接続されて<b>いない</b>ことを確認してください。</string>
+    <string name="intro">ほとんどのヘッドユニットは自分の Wi-Fi アドレスを見つけ、このアプリなしで接続します。Android Auto が接続しない場合にだけ使ってください。このスマートフォンはアドレスを確認できるので、アプリがそれを見つけて渡します。\n\nヘッドユニットで<b>設定 › 接続</b>を開き、Android Auto が接続されて<b>いない</b>ことを確認してください。</string>
     <string name="working">検索中… 30 秒ほどかかります。</string>
     <string name="busy_label">処理中…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">ヘッドユニットが見つかりません</string>
     <string name="not_found_body">このスマートフォンは可能な 2 通りの方法で探しましたが、ヘッドユニットのネットワークは見つかりませんでした。次を確認してください:</string>
     <string name="check_power">ヘッドユニットの電源が入っている</string>
-    <string name="check_screen">設定 › Wi-Fi セットアップ画面が開いている</string>
+    <string name="check_screen">設定 › 接続画面が開いている</string>
     <string name="check_auto">Android Auto が接続されていない</string>
     <string name="near_miss">このスマートフォンが見つけた最も近いものは %1$s（%2$s）でした。</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">スマートフォンの設定で位置情報をオンにしてください。オフの間、Android は Wi-Fi ネットワークを返しません。</string>
     <string name="error_wifi_off">ヘッドユニットのネットワークが見えるよう、このスマートフォンの Wi-Fi をオンにしてください。</string>
     <string name="error_bluetooth_off">Bluetooth がオフのため、アドレスを渡せません。オンにしてもう一度試すか、アドレスをヘッドユニットに手入力してください。</string>
-    <string name="error_no_listener">ヘッドユニットが待ち受けていません。ヘッドユニットで<b>設定 › Wi-Fi セットアップ</b>を開いて、もう一度お試しください。</string>
+    <string name="error_no_listener">ヘッドユニットが待ち受けていません。ヘッドユニットで<b>設定 › 接続</b>を開いて、もう一度お試しください。</string>
     <string name="error_connection">ヘッドユニットとの Bluetooth 接続が切れました。もう一度試すか、アドレスをヘッドユニットに手入力してください。</string>
 
     <!-- Setup guide -->
     <string name="guide_title">設定のしかた</string>
     <string name="guide_entry_desc">画像つきで順番に説明</string>
-    <string name="guide_intro">ヘッドユニットとこの電話を並べて、一度だけ行います。所要時間は約5分です。</string>
+    <string name="guide_intro">Android Auto が自動で接続しない場合にのみ必要です。ヘッドユニットとこの電話を並べて、一度だけ行います。所要時間は約5分です。</string>
     <string name="guide_back">戻る</string>
     <string name="guide_got_it">OK</string>
     <string name="guide_section_head_unit">ヘッドユニットで</string>

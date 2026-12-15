@@ -5,7 +5,7 @@ import com.andrerinas.headunitrevived.aap.protocol.MsgType
 import com.andrerinas.headunitrevived.utils.AppLog
 
 internal class AapMessageIncoming(header: EncryptedHeader, ba: ByteArrayWithLimit)
-    : AapMessage(header.chan, header.flags.toByte(), Utils.bytesToInt(ba.data, 0, true), calcOffset(header), ba.limit, ba.data) {
+    : AapMessage(header.chan, header.flags.toByte(), typeOf(ba), calcOffset(header), ba.limit, ba.data) {
 
     internal class EncryptedHeader {
 
@@ -40,8 +40,16 @@ internal class AapMessageIncoming(header: EncryptedHeader, ba: ByteArrayWithLimi
 
             val ba = ssl.decrypt(offset, header.enc_len, buf) ?: return null
 
-            if (ba.data.size < 2) {
-                AppLog.e("Decrypted payload too short: " + ba.data.size)
+            // Only a message with flag bit 0x01 (a frame's first or only fragment) carries the
+            // 2-byte type. A video frame's middle (0x08) or last (0x0A) fragment carries raw
+            // bytes, and a last fragment of a single byte is legal whenever the access unit's
+            // size mod 16384 is 1; dropping it cost the frame and every P-frame after it (seen
+            // in our own ride logs, about once an hour). AapVideo appends those fragments from
+            // offset 0. Other channels keep the old guard: their fragment handling was not
+            // checked. Ported from Open Headunit b2975093.
+            val untypedVideoFragment = header.chan == Channel.ID_VID && (header.flags and 0x01) == 0
+            if (ba.limit < 2 && !untypedVideoFragment) {
+                AppLog.e("Decrypted payload too short: " + ba.limit)
                 return null
             }
 
@@ -52,6 +60,14 @@ internal class AapMessageIncoming(header: EncryptedHeader, ba: ByteArrayWithLimi
             }
             return msg
         }
+
+        /**
+         * The 2-byte message type, or -1 for a payload too short to hold one (an untyped video
+         * fragment). Not 0: AapMessageHandlerType acks a video message whose type reads 0 or 1,
+         * and a frame must not be acked twice.
+         */
+        private fun typeOf(ba: ByteArrayWithLimit): Int =
+            if (ba.limit >= 2) Utils.bytesToInt(ba.data, 0, true) else -1
 
         fun calcOffset(header: EncryptedHeader): Int {
             return 2

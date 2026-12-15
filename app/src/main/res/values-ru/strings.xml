@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">Запуск при включении экрана</string>
     <string name="auto_start_screen_on_description">Открывать приложение каждый раз при включении экрана. Идеально для головных устройств, которые никогда полностью не выключаются или используют режимы быстрого запуска, где другие параметры автозапуска не работают. Не рекомендуется для телефонов и планшетов.</string>
     <string name="select_bt_device">Выбрать Bluetooth-устройство</string>
+    <string name="bt_pair_title">Сначала подключите телефон</string>
+    <string name="bt_pair_message">Android Auto запускается через Bluetooth. Откройте настройки Bluetooth на этом устройстве и на телефоне, выполните сопряжение и снова нажмите Android Auto.</string>
+    <string name="bt_open_settings">Открыть настройки Bluetooth</string>
+    <string name="bt_pair_new_device">Подключить новое устройство</string>
     <string name="bt_device_not_set">Не задано</string>
     <string name="bt_permission_denied_title">Требуется разрешение Bluetooth</string>
     <string name="bt_permission_denied_message">Разрешение Bluetooth необходимо для выбора сопряжённых устройств. Предоставьте его в настройках приложения.</string>
@@ -622,7 +626,7 @@
     <string name="settings_hub_general_desc">Лаунчер, автозапуск, язык и данные транспорта</string>
     <string name="settings_hub_display_desc">Тема, размер интерфейса, тёмная тема, компоновка экрана, единицы и часы</string>
     <string name="settings_hub_audio_desc">Где воспроизводится звук Android Auto</string>
-    <string name="settings_hub_connection_desc">Настройка Wi-Fi — адрес, нужный Android Auto</string>
+    <string name="settings_hub_connection_desc">Настройте здесь, если Android Auto не подключается сам</string>
     <string name="settings_hub_backup_desc">Экспорт и импорт настроек</string>
     <string name="settings_hub_advanced_desc">Экспертные настройки, диагностика и сброс</string>
     <string name="advanced_unlock_steps_left">Осталось шагов до открытия расширенных настроек: %1$d</string>

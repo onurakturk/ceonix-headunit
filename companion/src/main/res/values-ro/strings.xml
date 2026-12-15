@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Înainte de a începe</string>
-    <string name="intro">Unitatea ta nu își poate citi propria adresă Wi-Fi: Android o ascunde de aplicații. Acest telefon o poate vedea, așa că aplicația o caută și i-o transmite.\n\nDeschide <b>Setări › Configurare Wi-Fi</b> pe unitate și asigură-te că Android Auto <b>nu</b> este conectat.</string>
+    <string name="intro">Majoritatea unităților își găsesc singure adresa Wi-Fi și se conectează fără această aplicație. Folosiți-o doar dacă Android Auto nu se conectează: acest telefon vede adresa, iar aplicația o găsește și o transmite.\n\nDeschide <b>Setări › Conexiune</b> pe unitate și asigură-te că Android Auto <b>nu</b> este conectat.</string>
     <string name="working">Se caută… durează aproximativ o jumătate de minut.</string>
     <string name="busy_label">Se lucrează…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">Unitatea nu a putut fi văzută</string>
     <string name="not_found_body">Acest telefon a căutat în ambele moduri posibile și nu a găsit rețeaua unității. Verifică dacă:</string>
     <string name="check_power">unitatea este pornită</string>
-    <string name="check_screen">ecranul Setări › Configurare Wi-Fi este deschis pe ea</string>
+    <string name="check_screen">ecranul Setări › Conexiune este deschis pe ea</string>
     <string name="check_auto">Android Auto nu este conectat</string>
     <string name="near_miss">Cel mai apropiat lucru văzut de acest telefon a fost %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Activează Locația din setările telefonului. Android nu returnează rețele Wi-Fi cât timp este dezactivată.</string>
     <string name="error_wifi_off">Activează Wi-Fi pe acest telefon ca să poată vedea rețeaua unității.</string>
     <string name="error_bluetooth_off">Bluetooth este oprit, deci adresa nu poate fi transmisă. Pornește-l și încearcă din nou sau tastează adresa manual pe unitate.</string>
-    <string name="error_no_listener">Unitatea nu ascultă. Deschide <b>Setări › Configurare Wi-Fi</b> pe ea și încearcă din nou.</string>
+    <string name="error_no_listener">Unitatea nu ascultă. Deschide <b>Setări › Conexiune</b> pe ea și încearcă din nou.</string>
     <string name="error_connection">Conexiunea Bluetooth cu unitatea s-a pierdut. Încearcă din nou sau tastează adresa manual pe unitate.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Cum configurezi</string>
     <string name="guide_entry_desc">Pas cu pas, cu imagini</string>
-    <string name="guide_intro">Se face o singură dată, cu unitatea și acest telefon unul lângă altul. Durează cam cinci minute.</string>
+    <string name="guide_intro">Necesar doar dacă Android Auto nu se conectează singur. Se face o singură dată, cu unitatea și acest telefon unul lângă altul. Durează cam cinci minute.</string>
     <string name="guide_back">Înapoi</string>
     <string name="guide_got_it">Am înțeles</string>
     <string name="guide_section_head_unit">Pe unitate</string>

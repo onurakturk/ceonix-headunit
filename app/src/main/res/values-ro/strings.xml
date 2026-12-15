@@ -178,6 +178,10 @@
     <string name="auto_start_screen_on_label">Pornire la aprinderea ecranului</string>
     <string name="auto_start_screen_on_description">Deschide aplicația de fiecare dată când ecranul se aprinde. Ideal pentru unitățile auto care nu se opresc niciodată complet sau folosesc moduri de pornire rapidă unde celelalte opțiuni de pornire automată nu funcționează. Nu este recomandat pentru telefoane sau tablete.</string>
     <string name="select_bt_device">Selectează dispozitivul Bluetooth</string>
+    <string name="bt_pair_title">Mai întâi asociați telefonul</string>
+    <string name="bt_pair_message">Android Auto pornește prin Bluetooth. Deschideți setările Bluetooth pe acest dispozitiv și pe telefon, asociați-le, apoi apăsați din nou Android Auto.</string>
+    <string name="bt_open_settings">Deschideți setările Bluetooth</string>
+    <string name="bt_pair_new_device">Asociați un dispozitiv nou</string>
     <string name="bt_device_not_set">Nesetat</string>
     <string name="bt_permission_denied_title">Permisiune Bluetooth necesară</string>
     <string name="bt_permission_denied_message">E nevoie de permisiunea Bluetooth pentru a selecta dispozitivele asociate. Te rog să o acorzi din setările aplicației.</string>
@@ -624,7 +628,7 @@
     <string name="settings_hub_general_desc">Lansator, pornire automată, limbă și informații despre vehicul</string>
     <string name="settings_hub_display_desc">Temă, dimensiunea interfeței, modul întunecat, aspectul ecranului, unități și ceas</string>
     <string name="settings_hub_audio_desc">Unde se redă sunetul Android Auto</string>
-    <string name="settings_hub_connection_desc">Configurare Wi-Fi — adresa de care are nevoie Android Auto</string>
+    <string name="settings_hub_connection_desc">Configurați aici dacă Android Auto nu se conectează singur</string>
     <string name="settings_hub_backup_desc">Exportă și importă setările</string>
     <string name="settings_hub_advanced_desc">Setări avansate, diagnosticare și resetare</string>
     <string name="advanced_unlock_steps_left">Pași rămași până la deblocarea setărilor avansate: %1$d</string>

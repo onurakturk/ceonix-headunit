@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.connection.BssidAutoDetect
 import com.andrerinas.headunitrevived.utils.QrCodeGenerator
 import com.andrerinas.headunitrevived.utils.Settings
 
@@ -37,10 +38,18 @@ object SetupGuide {
         return bssid.isNullOrEmpty() || bssid == "0"
     }
 
-    /** Whether the first-run card should be offered at all, ignoring where the rider is. */
+    /**
+     * Whether the first-run card should be offered at all, ignoring where the rider is.
+     *
+     * Since 1.4.4 only on a device where both ways to the address came up empty: no Static BSSID,
+     * and the IPv6 read ([BssidAutoDetect]) gave nothing for a group that was actually up. Where
+     * that read works Android Auto sets itself up, and while no group has come up yet the answer is
+     * not known, so the card waits ([MainActivity] brings it up once the read fails).
+     */
     fun shouldOffer(settings: Settings): Boolean =
         Build.VERSION.SDK_INT >= MIN_SDK_NEEDING_HELPER &&
             isBssidMissing(settings) &&
+            BssidAutoDetect.current(settings) == BssidAutoDetect.FAILED &&
             settings.setupGuideSkipCount < MAX_SKIPS
 
     /** Fills a `layout_setup_guide_content` view. */

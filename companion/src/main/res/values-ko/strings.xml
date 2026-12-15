@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">시작하기 전에</string>
-    <string name="intro">헤드유닛은 자신의 Wi-Fi 주소를 읽을 수 없습니다. Android가 앱에서 이를 숨기기 때문입니다. 이 휴대전화는 그 주소를 볼 수 있으므로, 이 앱이 주소를 찾아 전달합니다.\n\n헤드유닛에서 <b>설정 › Wi-Fi 설정</b>을 열고 Android Auto가 연결되어 있지 <b>않은지</b> 확인하세요.</string>
+    <string name="intro">대부분의 헤드 유닛은 자체 Wi-Fi 주소를 찾아 이 앱 없이 연결됩니다. Android Auto가 연결되지 않을 때만 사용하세요. 이 휴대전화는 주소를 볼 수 있으므로 앱이 찾아서 전달합니다.\n\n헤드유닛에서 <b>설정 › 연결</b>을 열고 Android Auto가 연결되어 있지 <b>않은지</b> 확인하세요.</string>
     <string name="working">찾는 중… 약 30초 걸립니다.</string>
     <string name="busy_label">작업 중…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">헤드유닛을 찾을 수 없습니다</string>
     <string name="not_found_body">이 휴대전화가 가능한 두 가지 방법으로 모두 찾아보았지만 헤드유닛의 네트워크를 찾지 못했습니다. 다음을 확인하세요:</string>
     <string name="check_power">헤드유닛의 전원이 켜져 있음</string>
-    <string name="check_screen">설정 › Wi-Fi 설정 화면이 열려 있음</string>
+    <string name="check_screen">설정 › 연결 화면이 열려 있음</string>
     <string name="check_auto">Android Auto가 연결되어 있지 않음</string>
     <string name="near_miss">이 휴대전화가 본 것 중 가장 비슷한 것은 %1$s(%2$s)였습니다.</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">휴대전화 설정에서 위치를 켜세요. 위치가 꺼져 있으면 Android가 Wi-Fi 네트워크를 반환하지 않습니다.</string>
     <string name="error_wifi_off">헤드유닛의 네트워크를 볼 수 있도록 이 휴대전화의 Wi-Fi를 켜세요.</string>
     <string name="error_bluetooth_off">Bluetooth가 꺼져 있어 주소를 전달할 수 없습니다. 켜고 다시 시도하거나 헤드유닛에 주소를 직접 입력하세요.</string>
-    <string name="error_no_listener">헤드유닛이 수신 대기 중이 아닙니다. 헤드유닛에서 <b>설정 › Wi-Fi 설정</b>을 열고 다시 시도하세요.</string>
+    <string name="error_no_listener">헤드유닛이 수신 대기 중이 아닙니다. 헤드유닛에서 <b>설정 › 연결</b>을 열고 다시 시도하세요.</string>
     <string name="error_connection">헤드유닛과의 Bluetooth 연결이 끊어졌습니다. 다시 시도하거나 헤드유닛에 주소를 직접 입력하세요.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">설정 방법</string>
     <string name="guide_entry_desc">그림과 함께 단계별로</string>
-    <string name="guide_intro">헤드유닛과 이 휴대전화를 나란히 두고 한 번만 하면 됩니다. 약 5분 걸립니다.</string>
+    <string name="guide_intro">Android Auto가 자동으로 연결되지 않을 때만 필요합니다. 헤드유닛과 이 휴대전화를 나란히 두고 한 번만 하면 됩니다. 약 5분 걸립니다.</string>
     <string name="guide_back">뒤로</string>
     <string name="guide_got_it">확인</string>
     <string name="guide_section_head_unit">헤드유닛에서</string>

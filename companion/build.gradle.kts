@@ -16,8 +16,8 @@ android {
         // Runs on the rider's phone, which is also the phone running Android Auto.
         minSdk = 21
         targetSdk = 36
-        versionCode = 10
-        versionName = "3.0"
+        versionCode = 11
+        versionName = "3.1"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         // Ship only the languages this app is actually translated into. Without this the
         // libraries' own translations ride along and Play lists ~80 languages as supported.

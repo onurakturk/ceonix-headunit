@@ -161,6 +161,10 @@
     <string name="auto_start_screen_on_label">Indítás képernyő bekapcsolásakor</string>
     <string name="auto_start_screen_on_description">Az alkalmazás megnyitása minden alkalommal, amikor a képernyő bekapcsol. Ideális olyan autórádiókhoz, amelyek soha nem kapcsolnak ki teljesen, vagy gyorsindítási módot használnak, ahol a többi automatikus indítási lehetőség nem működik. Telefonokhoz és táblagépekhez nem ajánlott.</string>
     <string name="select_bt_device">Bluetooth eszköz kiválasztása</string>
+    <string name="bt_pair_title">Először párosítsa a telefonját</string>
+    <string name="bt_pair_message">Az Android Auto Bluetooth-on keresztül indul. Nyissa meg a Bluetooth-beállításokat ezen az eszközön és a telefonján, párosítsa őket, majd nyomja meg újra az Android Auto gombot.</string>
+    <string name="bt_open_settings">Bluetooth-beállítások megnyitása</string>
+    <string name="bt_pair_new_device">Új eszköz párosítása</string>
     <string name="bt_device_not_set">Nincs beállítva</string>
     <string name="bt_permission_denied_title">Bluetooth-engedély szükséges</string>
     <string name="bt_permission_denied_message">A párosított eszközök kiválasztásához Bluetooth-engedély szükséges. Kérjük, engedélyezze az alkalmazás beállításaiban.</string>
@@ -622,7 +626,7 @@
     <string name="settings_hub_general_desc">Indító, automatikus indítás, nyelv és járműadatok</string>
     <string name="settings_hub_display_desc">Téma, felületméret, sötét mód, képernyőelrendezés, mértékegységek és óra</string>
     <string name="settings_hub_audio_desc">Hol szól az Android Auto hangja</string>
-    <string name="settings_hub_connection_desc">Wi-Fi beállítás — a cím, amire az Android Autónak szüksége van</string>
+    <string name="settings_hub_connection_desc">Itt állítsa be, ha az Android Auto nem csatlakozik magától</string>
     <string name="settings_hub_backup_desc">Beállítások exportálása és importálása</string>
     <string name="settings_hub_advanced_desc">Haladó beállítások, diagnosztika és visszaállítás</string>
     <string name="advanced_unlock_steps_left">Hátralévő lépések a speciális beállítások feloldásáig: %1$d</string>

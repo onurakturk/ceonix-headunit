@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Mielőtt elkezdené</string>
-    <string name="intro">A fejegység nem tudja kiolvasni a saját Wi-Fi-címét – az Android elrejti az alkalmazások elől. Ez a telefon látja, ezért ez az alkalmazás megkeresi és átadja.\n\nNyissa meg a fejegységen a <b>Beállítások › Wi-Fi beállítás</b> képernyőt, és győződjön meg róla, hogy az Android Auto <b>nincs</b> csatlakoztatva.</string>
+    <string name="intro">A legtöbb fejegység maga megtalálja a Wi-Fi-címét, és az alkalmazás nélkül csatlakozik. Csak akkor használja, ha az Android Auto nem csatlakozik: ez a telefon látja a címet, az alkalmazás megkeresi és átadja.\n\nNyissa meg a fejegységen a <b>Beállítások › Kapcsolat</b> képernyőt, és győződjön meg róla, hogy az Android Auto <b>nincs</b> csatlakoztatva.</string>
     <string name="working">Keresés… körülbelül fél percig tart.</string>
     <string name="busy_label">Folyamatban…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">A fejegység nem látható</string>
     <string name="not_found_body">Ez a telefon mindkét lehetséges módon keresett, és nem találta a fejegység hálózatát. Ellenőrizze, hogy:</string>
     <string name="check_power">a fejegység be van kapcsolva</string>
-    <string name="check_screen">nyitva van rajta a Beállítások › Wi-Fi beállítás képernyő</string>
+    <string name="check_screen">nyitva van rajta a Beállítások › Kapcsolat képernyő</string>
     <string name="check_auto">az Android Auto nincs csatlakoztatva</string>
     <string name="near_miss">A legközelebbi, amit ez a telefon látott: %1$s (%2$s).</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Kapcsolja be a Helymeghatározást a telefon beállításaiban. Amíg ki van kapcsolva, az Android nem ad vissza Wi-Fi-hálózatokat.</string>
     <string name="error_wifi_off">Kapcsolja be a Wi-Fi-t ezen a telefonon, hogy láthassa a fejegység hálózatát.</string>
     <string name="error_bluetooth_off">A Bluetooth ki van kapcsolva, ezért a cím nem adható át. Kapcsolja be és próbálja újra, vagy írja be kézzel a címet a fejegységen.</string>
-    <string name="error_no_listener">A fejegység nem figyel. Nyissa meg rajta a <b>Beállítások › Wi-Fi beállítás</b> képernyőt, és próbálja újra.</string>
+    <string name="error_no_listener">A fejegység nem figyel. Nyissa meg rajta a <b>Beállítások › Kapcsolat</b> képernyőt, és próbálja újra.</string>
     <string name="error_connection">Megszakadt a Bluetooth-kapcsolat a fejegységgel. Próbálja újra, vagy írja be kézzel a címet a fejegységen.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Beállítás lépésről lépésre</string>
     <string name="guide_entry_desc">Képekkel, lépésenként</string>
-    <string name="guide_intro">Ezt csak egyszer kell elvégezni, egymás mellé téve a fejegységet és ezt a telefont. Körülbelül öt percig tart.</string>
+    <string name="guide_intro">Csak akkor kell, ha az Android Auto nem csatlakozik magától. Ezt csak egyszer kell elvégezni, egymás mellé téve a fejegységet és ezt a telefont. Körülbelül öt percig tart.</string>
     <string name="guide_back">Vissza</string>
     <string name="guide_got_it">Értem</string>
     <string name="guide_section_head_unit">A fejegységen</string>

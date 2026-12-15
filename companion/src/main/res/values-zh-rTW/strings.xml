@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">開始之前</string>
-    <string name="intro">主機無法讀取自己的 Wi-Fi 位址，因為 Android 會對應用程式隱藏它。這支手機看得到，所以這個應用程式會找出位址並交給主機。\n\n請在主機上開啟<b>設定 › Wi-Fi 設定</b>，並確認 Android Auto <b>沒有</b>連線。</string>
+    <string name="intro">大多數主機會自行找到 Wi-Fi 位址，不需要這個 App 就能連線。只有 Android Auto 無法連線時才需要使用：這支手機看得到位址，App 會找到並傳給主機。\n\n請在主機上開啟<b>設定 › 連線</b>，並確認 Android Auto <b>沒有</b>連線。</string>
     <string name="working">搜尋中… 大約需要半分鐘。</string>
     <string name="busy_label">處理中…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">找不到主機</string>
     <string name="not_found_body">這支手機已用兩種可行的方式搜尋，但沒有找到主機的網路。請確認：</string>
     <string name="check_power">主機已開機</string>
-    <string name="check_screen">主機已開啟「設定 › Wi-Fi 設定」畫面</string>
+    <string name="check_screen">主機已開啟「設定 › 連線」畫面</string>
     <string name="check_auto">Android Auto 沒有連線</string>
     <string name="near_miss">這支手機看到最接近的是 %1$s（%2$s）。</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">請在手機設定中開啟定位。定位關閉時，Android 不會回傳任何 Wi-Fi 網路。</string>
     <string name="error_wifi_off">請開啟這支手機的 Wi-Fi，才能看到主機的網路。</string>
     <string name="error_bluetooth_off">藍牙已關閉，因此無法交付位址。請開啟後再試一次，或手動在主機上輸入位址。</string>
-    <string name="error_no_listener">主機沒有在等候。請在主機上開啟<b>設定 › Wi-Fi 設定</b>後再試一次。</string>
+    <string name="error_no_listener">主機沒有在等候。請在主機上開啟<b>設定 › 連線</b>後再試一次。</string>
     <string name="error_connection">與主機的藍牙連線已中斷。請再試一次，或手動在主機上輸入位址。</string>
 
     <!-- Setup guide -->
     <string name="guide_title">設定方式</string>
     <string name="guide_entry_desc">逐步說明，附圖片</string>
-    <string name="guide_intro">只需要做一次，請把主機和這支手機放在一起。大約需要五分鐘。</string>
+    <string name="guide_intro">僅在 Android Auto 未自動連線時需要。只需要做一次，請把主機和這支手機放在一起。大約需要五分鐘。</string>
     <string name="guide_back">返回</string>
     <string name="guide_got_it">知道了</string>
     <string name="guide_section_head_unit">在主機上</string>

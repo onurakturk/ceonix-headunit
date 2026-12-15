@@ -50,8 +50,15 @@ class AapBroadcastReceiver : BroadcastReceiver() {
                 component.commManager.send(LocationUpdateEvent(location))
             }
 
+            // A standing bike now gets a fix every second; each write rewrites the whole prefs
+            // file, so the same position is not written again.
             if (location.latitude != 0.0 && location.longitude != 0.0) {
-                component.settings.lastKnownLocation = location
+                val settings = component.settings
+                val stored = if (settings.hasLastKnownLocation) settings.lastKnownLocation else null
+                if (stored == null || stored.latitude != location.latitude ||
+                    stored.longitude != location.longitude) {
+                    settings.lastKnownLocation = location
+                }
             }
         } else if (intent.action == MediaKeyIntent.action) {
             val event: KeyEvent? = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {

@@ -193,6 +193,10 @@
     <string name="auto_start_screen_on_label">Ekran açıldığında başlat</string>
     <string name="auto_start_screen_on_description">Ekran her açıldığında uygulamayı açar. Tamamen kapanmayan veya diğer otomatik başlatma seçeneklerinin çalışmadığı hızlı önyükleme modlarını kullanan sistemler için idealdir. Telefonlar veya tabletler için önerilmez.</string>
     <string name="select_bt_device">Bluetooth Cihazı Seç</string>
+    <string name="bt_pair_title">Önce telefonunuzu eşleştirin</string>
+    <string name="bt_pair_message">Android Auto Bluetooth üzerinden başlar. Bu cihazda ve telefonunuzda Bluetooth ayarlarını açın, iki cihazı eşleştirin, sonra Android Auto\'ya tekrar basın.</string>
+    <string name="bt_open_settings">Bluetooth ayarlarını aç</string>
+    <string name="bt_pair_new_device">Yeni cihaz eşleştir</string>
     <string name="bt_device_not_set">Ayarlanmadı</string>
     <string name="bt_permission_denied_title">Bluetooth İzni Gerekli</string>
     <string name="bt_permission_denied_message">Eşleşmiş cihazları seçmek için Bluetooth izni gereklidir. Lütfen uygulama ayarlarından izin verin.</string>
@@ -627,7 +631,7 @@
     <string name="settings_hub_general_desc">Başlatıcı, otomatik başlatma, dil ve araç bilgisi</string>
     <string name="settings_hub_display_desc">Tema, arayüz boyutu, koyu tema, ekran düzeni, birimler ve saat</string>
     <string name="settings_hub_audio_desc">Android Auto sesinin nereden çalınacağı</string>
-    <string name="settings_hub_connection_desc">Wi-Fi Kurulumu — Android Auto\'nun ihtiyaç duyduğu adres</string>
+    <string name="settings_hub_connection_desc">Android Auto kendiliğinden bağlanmazsa buradan kurun</string>
     <string name="settings_hub_backup_desc">Ayarlarınızı dışa ve içe aktarın</string>
     <string name="settings_hub_advanced_desc">Uzman ayarları, teşhis ve sıfırlama</string>
     <string name="advanced_unlock_steps_left">Gelişmiş ayarların açılmasına kalan adım: %1$d</string>

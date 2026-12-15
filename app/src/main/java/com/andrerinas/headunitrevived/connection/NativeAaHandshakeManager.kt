@@ -465,8 +465,11 @@ class NativeAaHandshakeManager(
 
             if (response.type == 2) {
                 AppLog.i("NativeAA: Phone ready for WiFi association. Delivering credentials...")
-                AppLog.i("NativeAA: [TX] Sending WifiInfoResponse (Type 3) with full credentials in 1000ms...")
-                delay(1000) // [FIX] Increased delay to give phone more processing time
+                // Sent at once. The fixed 1 s pause that stood here was a guess at "processing time"
+                // the phone never asked for: its Type 2 already says it is ready. Open Headunit
+                // dropped it on both transports (506bd59b). If a phone ever stops joining after
+                // this line, put `delay(1000)` back here first.
+                AppLog.i("NativeAA: [TX] Sending WifiInfoResponse (Type 3) with full credentials")
                 sendWifiSecurityResponse(output, ssid, psk, bssid)
                 AppLog.i("NativeAA: Handshake completed successfully on Bluetooth side.")
                 watchForMissingWifiJoin(ssid, bssid)

@@ -1,6 +1,6 @@
 <resources>
     <string name="step_heading">Başlamadan önce</string>
-    <string name="intro">Kafa üniteniz kendi Wi-Fi adresini okuyamaz; Android bunu uygulamalardan gizler. Bu telefon adresi görebilir, bu uygulama da onu bulup kafa ünitesine iletir.\n\nKafa ünitesinde <b>Ayarlar › Wi-Fi Kurulumu</b> ekranını açın ve Android Auto\'nun bağlı <b>olmadığından</b> emin olun.</string>
+    <string name="intro">Çoğu kafa ünitesi kendi Wi-Fi adresini bulur ve bu uygulama olmadan bağlanır. Yalnız Android Auto bağlanmazsa kullanın: bu telefon adresi görebilir, bu uygulama da onu bulup kafa ünitesine iletir.\n\nKafa ünitesinde <b>Ayarlar › Bağlantı</b> ekranını açın ve Android Auto\'nun bağlı <b>olmadığından</b> emin olun.</string>
     <string name="working">Aranıyor… yaklaşık yarım dakika sürer.</string>
     <string name="busy_label">Çalışıyor…</string>
 
@@ -22,7 +22,7 @@
     <string name="not_found_heading">Kafa ünitesi görülemedi</string>
     <string name="not_found_body">Bu telefon elindeki iki yolla da aradı ve kafa ünitesinin ağını bulamadı. Şunları kontrol edin:</string>
     <string name="check_power">kafa ünitesi açık</string>
-    <string name="check_screen">üzerinde Ayarlar › Wi-Fi Kurulumu ekranı açık</string>
+    <string name="check_screen">üzerinde Ayarlar › Bağlantı ekranı açık</string>
     <string name="check_auto">Android Auto bağlı değil</string>
     <string name="near_miss">Bu telefonun gördüğü en yakın şey %1$s (%2$s) oldu.</string>
 
@@ -42,13 +42,13 @@
     <string name="error_location_off">Telefon ayarlarından Konum\'u açın. Konum kapalıyken Android hiçbir Wi-Fi ağı döndürmez.</string>
     <string name="error_wifi_off">Kafa ünitesinin ağını görebilmesi için bu telefonda Wi-Fi\'yi açın.</string>
     <string name="error_bluetooth_off">Bluetooth kapalı, bu yüzden adres iletilemiyor. Açıp tekrar deneyin ya da adresi kafa ünitesine elle yazın.</string>
-    <string name="error_no_listener">Kafa ünitesi dinlemiyor. Üzerinde <b>Ayarlar › Wi-Fi Kurulumu</b> ekranını açıp tekrar deneyin.</string>
+    <string name="error_no_listener">Kafa ünitesi dinlemiyor. Üzerinde <b>Ayarlar › Bağlantı</b> ekranını açıp tekrar deneyin.</string>
     <string name="error_connection">Kafa ünitesiyle Bluetooth bağlantısı koptu. Tekrar deneyin ya da adresi kafa ünitesine elle yazın.</string>
 
     <!-- Setup guide -->
     <string name="guide_title">Nasıl kurulur</string>
     <string name="guide_entry_desc">Adım adım, resimlerle</string>
-    <string name="guide_intro">Bunu bir kez, kafa ünitesi ile bu telefon yan yanayken yapın. Yaklaşık beş dakika sürer.</string>
+    <string name="guide_intro">Yalnız Android Auto kendiliğinden bağlanmazsa gerekir. Bunu bir kez, kafa ünitesi ile bu telefon yan yanayken yapın. Yaklaşık beş dakika sürer.</string>
     <string name="guide_back">Geri</string>
     <string name="guide_got_it">Anladım</string>
     <string name="guide_section_head_unit">Kafa ünitesinde</string>

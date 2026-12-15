@@ -162,6 +162,10 @@
     <string name="auto_start_screen_on_label">Spustit při zapnutí obrazovky</string>
     <string name="auto_start_screen_on_description">Otevřít aplikaci pokaždé, když se zapne obrazovka. Ideální pro autorádia, která se nikdy úplně nevypnou nebo používají rychlé spuštění, kde ostatní možnosti automatického spuštění nefungují. Nedoporučeno pro telefony nebo tablety.</string>
     <string name="select_bt_device">Vybrat Bluetooth zařízení</string>
+    <string name="bt_pair_title">Nejprve spárujte telefon</string>
+    <string name="bt_pair_message">Android Auto se spouští přes Bluetooth. Otevřete nastavení Bluetooth na tomto zařízení i v telefonu, spárujte je a pak znovu klepněte na Android Auto.</string>
+    <string name="bt_open_settings">Otevřít nastavení Bluetooth</string>
+    <string name="bt_pair_new_device">Spárovat nové zařízení</string>
     <string name="bt_device_not_set">Nenastaveno</string>
     <string name="bt_permission_denied_title">Vyžadováno oprávnění Bluetooth</string>
     <string name="bt_permission_denied_message">Pro výběr spárovaných zařízení je vyžadováno oprávnění Bluetooth. Povolte ho prosím v nastavení aplikace.</string>
@@ -623,7 +627,7 @@
     <string name="settings_hub_general_desc">Spouštěč, automatické spuštění, jazyk a údaje o vozidle</string>
     <string name="settings_hub_display_desc">Motiv, velikost rozhraní, tmavý režim, rozvržení obrazovky, jednotky a hodiny</string>
     <string name="settings_hub_audio_desc">Kde se přehrává zvuk Android Auto</string>
-    <string name="settings_hub_connection_desc">Nastavení Wi-Fi — adresa, kterou Android Auto potřebuje</string>
+    <string name="settings_hub_connection_desc">Nastavte zde, pokud se Android Auto nepřipojí samo</string>
     <string name="settings_hub_backup_desc">Export a import nastavení</string>
     <string name="settings_hub_advanced_desc">Pokročilá nastavení, diagnostika a reset</string>
     <string name="advanced_unlock_steps_left">Zbývající kroky k odemčení rozšířených nastavení: %1$d</string>

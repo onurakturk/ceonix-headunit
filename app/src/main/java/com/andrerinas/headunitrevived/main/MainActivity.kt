@@ -23,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.andrerinas.headunitrevived.App
 import com.andrerinas.headunitrevived.R
+import com.andrerinas.headunitrevived.connection.BssidAutoDetect
 import com.andrerinas.headunitrevived.aap.AapProjectionActivity
 import com.andrerinas.headunitrevived.aap.AapService
 import com.andrerinas.headunitrevived.app.BaseActivity
@@ -266,6 +267,7 @@ class MainActivity : BaseActivity() {
         }
 
         observeConnectionStateForOverlay()
+        observeBssidAutoDetect()
     }
 
     /**
@@ -349,6 +351,21 @@ class MainActivity : BaseActivity() {
      * projection activity will take over with its own overlay; Error/Disconnected =
      * failure — drop back to HomeFragment so the user can intervene).
      */
+    /**
+     * 1.4.4: the CEONIX Setup card waits until the IPv6 read has failed for a real group (see
+     * [SetupGuide.shouldOffer]). That happens in the background, often after the setup chain ran,
+     * so a fresh FAILED re-runs the chain; its own guards keep the card to Home and off a session.
+     */
+    private fun observeBssidAutoDetect() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                BssidAutoDetect.status.collect { status ->
+                    if (status == BssidAutoDetect.FAILED) checkSetupFlow()
+                }
+            }
+        }
+    }
+
     private fun observeConnectionStateForOverlay() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -940,6 +957,8 @@ class MainActivity : BaseActivity() {
      * connects without it — silently. The address comes from CEONIX Setup on the phone, and people
      * were not installing it, so the card comes back on each run until the address is there:
      *
+     *  - Since 1.4.4 only where the automatic IPv6 read failed too ([BssidAutoDetect.FAILED]):
+     *    elsewhere the address is found without Setup, and the card is never shown.
      *  - Skip counts; after [SetupGuide.MAX_SKIPS] the card stops for good.
      *  - Remind me later (or backing out) does not count.
      *  - Once a Static BSSID is stored, by the helper or by hand, it never shows again.

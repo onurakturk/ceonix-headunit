@@ -180,6 +180,10 @@
     <string name="auto_start_screen_on_label">Start bei Bildschirm an</string>
     <string name="auto_start_screen_on_description">Die App jedes Mal öffnen, wenn der Bildschirm eingeschaltet wird. Ideal für Autoradios, die nie vollständig herunterfahren oder Schnellstart-Modi verwenden, bei denen die anderen Autostart-Optionen nicht funktionieren. Nicht empfohlen für Telefone oder Tablets.</string>
     <string name="select_bt_device">Bluetooth-Gerät wählen</string>
+    <string name="bt_pair_title">Zuerst das Handy koppeln</string>
+    <string name="bt_pair_message">Android Auto startet über Bluetooth. Öffne auf diesem Gerät und auf deinem Handy die Bluetooth-Einstellungen, kopple beide und tippe dann erneut auf Android Auto.</string>
+    <string name="bt_open_settings">Bluetooth-Einstellungen öffnen</string>
+    <string name="bt_pair_new_device">Neues Gerät koppeln</string>
     <string name="bt_device_not_set">Nicht festgelegt</string>
     <string name="bt_permission_denied_title">Bluetooth-Berechtigung erforderlich</string>
     <string name="bt_permission_denied_message">Die Bluetooth-Berechtigung wird benötigt, um gekoppelte Geräte auszuwählen. Bitte in den App-Einstellungen erteilen.</string>
@@ -628,7 +632,7 @@
     <string name="settings_hub_general_desc">Launcher, Autostart, Sprache und Fahrzeugdaten</string>
     <string name="settings_hub_display_desc">Design, Oberflächengröße, dunkles Design, Bildschirmlayout, Einheiten und Uhrzeit</string>
     <string name="settings_hub_audio_desc">Wo der Android-Auto-Ton wiedergegeben wird</string>
-    <string name="settings_hub_connection_desc">WLAN-Einrichtung — die Adresse, die Android Auto braucht</string>
+    <string name="settings_hub_connection_desc">Hier einrichten, wenn sich Android Auto nicht von selbst verbindet</string>
     <string name="settings_hub_backup_desc">Einstellungen exportieren und importieren</string>
     <string name="settings_hub_advanced_desc">Experteneinstellungen, Diagnose und Zurücksetzen</string>
     <string name="advanced_unlock_steps_left">Noch %1$d Schritte bis zu den erweiterten Einstellungen</string>

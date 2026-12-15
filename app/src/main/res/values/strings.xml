@@ -218,6 +218,10 @@
     <string name="auto_start_screen_on_label">Start on screen on</string>
     <string name="auto_start_screen_on_description">Open the app every time the screen turns on. Ideal for head units that never fully shut down or use fast boot modes where the other auto-start options don\'t work. Not recommended for phones or tablets.</string>
     <string name="select_bt_device">Select Bluetooth Device</string>
+    <string name="bt_pair_title">Pair your phone first</string>
+    <string name="bt_pair_message">Android Auto starts over Bluetooth. Open the Bluetooth settings on this device and on your phone, pair the two, then press Android Auto again.</string>
+    <string name="bt_open_settings">Open Bluetooth settings</string>
+    <string name="bt_pair_new_device">Pair a new device</string>
     <string name="bt_device_not_set">Not set</string>
     <string name="auto_start_wifi_label">Auto-start on WiFi</string>
     <string name="auto_start_wifi_description">Automatically open CEONIX Headunit when connected to a specific WiFi SSID.</string>
@@ -372,7 +376,7 @@
     <string name="settings_hub_general_desc">Launcher, auto-start, language and vehicle info</string>
     <string name="settings_hub_display_desc">Theme, interface size, dark mode, screen layout, units and clock</string>
     <string name="settings_hub_audio_desc">Where Android Auto sound is played</string>
-    <string name="settings_hub_connection_desc">Wi-Fi Setup — the address Android Auto needs</string>
+    <string name="settings_hub_connection_desc">Set up here if Android Auto doesn\'t connect on its own</string>
     <string name="settings_hub_backup_desc">Export and import your settings</string>
     <string name="settings_hub_advanced_desc">Expert settings, diagnostics and reset</string>
     <string name="advanced_unlock_steps_left">Steps left to unlock Advanced settings: %1$d</string>

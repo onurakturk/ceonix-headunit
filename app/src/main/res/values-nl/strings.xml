@@ -161,6 +161,10 @@
     <string name="auto_start_screen_on_label">Starten bij scherm aan</string>
     <string name="auto_start_screen_on_description">De app openen telkens wanneer het scherm wordt ingeschakeld. Ideaal voor autoradio\'s die nooit volledig uitschakelen of snelle opstartmodi gebruiken waarbij de andere autostart-opties niet werken. Niet aanbevolen voor telefoons of tablets.</string>
     <string name="select_bt_device">Selecteer Bluetooth-apparaat</string>
+    <string name="bt_pair_title">Koppel eerst je telefoon</string>
+    <string name="bt_pair_message">Android Auto start via Bluetooth. Open de Bluetooth-instellingen op dit apparaat en op je telefoon, koppel ze en druk daarna opnieuw op Android Auto.</string>
+    <string name="bt_open_settings">Bluetooth-instellingen openen</string>
+    <string name="bt_pair_new_device">Nieuw apparaat koppelen</string>
     <string name="bt_device_not_set">Niet ingesteld</string>
     <string name="bt_permission_denied_title">Bluetooth-toestemming vereist</string>
     <string name="bt_permission_denied_message">Bluetooth-toestemming is nodig om gekoppelde apparaten te selecteren. Verleen deze in de app-instellingen.</string>
@@ -623,7 +627,7 @@
     <string name="settings_hub_general_desc">Launcher, automatisch starten, taal en voertuiginfo</string>
     <string name="settings_hub_display_desc">Thema, interfacegrootte, donkere modus, schermindeling, eenheden en klok</string>
     <string name="settings_hub_audio_desc">Waar het geluid van Android Auto wordt afgespeeld</string>
-    <string name="settings_hub_connection_desc">Wifi-instelling — het adres dat Android Auto nodig heeft</string>
+    <string name="settings_hub_connection_desc">Stel hier in als Android Auto niet vanzelf verbindt</string>
     <string name="settings_hub_backup_desc">Instellingen exporteren en importeren</string>
     <string name="settings_hub_advanced_desc">Geavanceerde instellingen, diagnose en resetten</string>
     <string name="advanced_unlock_steps_left">Nog %1$d stappen tot de geavanceerde instellingen</string>
