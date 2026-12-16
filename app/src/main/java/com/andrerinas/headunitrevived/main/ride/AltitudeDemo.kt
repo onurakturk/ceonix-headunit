@@ -5,7 +5,7 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /**
- * Debug builds only: a synthetic altitude profile for the dashboard demo (Developer › Debug ›
+ * A synthetic altitude profile for the dashboard demo (Developer › Debug ›
  * Dashboard demo), so the altitude figure and its trace can be judged on the bench.
  *
  * Screen-side only, like [RideDemo]: [com.andrerinas.headunitrevived.sensors.AltitudeTracker] is

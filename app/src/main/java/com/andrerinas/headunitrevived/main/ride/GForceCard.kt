@@ -86,7 +86,7 @@ class GForceCard : RideCard(ID, R.layout.item_ride_card_gforce) {
 
     override fun render(t: RideTelemetry) {
         val s = GForceEstimator.state.value
-        // Dashboard demo (debug builds): the synthetic ride stands in for the estimator on screen.
+        // Dashboard demo: the synthetic ride stands in for the estimator on screen.
         val currentG = if (t.demo) t.demoLongG else s.currentG
         val maxAccG = if (t.demo) t.demoMaxAccG else s.maxAccG
         val maxBrakeG = if (t.demo) t.demoMaxBrakeG else s.maxBrakeG

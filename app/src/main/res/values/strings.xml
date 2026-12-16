@@ -740,7 +740,7 @@ The Outfit, Saira Semi Condensed, Barlow and JetBrains Mono typefaces are licens
     <string name="drive_attitude_learning">Learning the mount — drive on, or long-press while level</string>
     <string name="drive_level_set">Level set</string>
     <string name="drive_demo" translatable="false">Dashboard demo</string>
-    <string name="drive_demo_description" translatable="false">Debug builds only. The Ride and Drive dashboards play a synthetic ride instead of measuring, to check how the gauges look and move. Nothing is stored.</string>
+    <string name="drive_demo_description" translatable="false">The Ride and Drive dashboards play a synthetic ride instead of measuring, to check how the gauges look and move. Nothing is stored.</string>
     <string name="drive_demo_badge" translatable="false">DEMO</string>
     <string name="drive_gforce_max_left">M. LEFT</string>
     <string name="drive_gforce_max_right">M. RIGHT</string>

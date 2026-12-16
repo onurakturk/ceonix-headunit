@@ -38,7 +38,7 @@ class RideTelemetry {
     var clock24h = true
 
     /**
-     * Debug builds only: the dashboard demo is running. Cards that would read an estimator read the
+     * The dashboard demo is running. Cards that would read an estimator read the
      * demo values below instead (see RideDemo); nothing is measured or stored.
      */
     var demo = false

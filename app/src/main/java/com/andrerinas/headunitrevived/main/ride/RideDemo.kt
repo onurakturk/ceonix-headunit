@@ -5,7 +5,7 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /**
- * Debug builds only: a synthetic ride for the Ride dashboard, driven by Developer › Debug ›
+ * A synthetic ride for the Ride dashboard, driven by Developer › Debug ›
  * Dashboard demo (the same switch that animates Drive). It exists so the gauges can be judged on
  * the bench.
  *

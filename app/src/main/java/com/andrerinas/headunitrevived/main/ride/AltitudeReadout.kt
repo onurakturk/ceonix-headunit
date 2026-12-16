@@ -58,7 +58,7 @@ class AltitudeReadout {
     }
 
     /**
-     * [demo]: the dashboard demo is running (debug builds). The figure and trace then come from
+     * [demo]: the dashboard demo is running. The figure and trace then come from
      * [AltitudeDemo] instead of [AltitudeTracker]; switching either way re-seeds the readout.
      */
     fun render(frameDtSec: Float, speedKmh: Float, imperial: Boolean, demo: Boolean = false) {

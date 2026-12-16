@@ -1390,19 +1390,21 @@ class SettingsFragment : Fragment() {
         // --- Debug Settings ---
         items.add(SettingItem.CategoryHeader("debug", R.string.category_debug))
 
-        // Debug builds only: animates the Drive dashboard with a synthetic drive so its gauges can
-        // be judged on the bench. Never shipped to Play users; the screen shows a DEMO badge.
+        // Animates the Ride and Drive dashboards with a synthetic ride so their gauges can be judged
+        // on the bench. In every build since 1.5.1 (it used to be debug-only): Advanced itself is
+        // hidden behind seven taps on Info › Version, and the screen shows a DEMO badge.
+        items.add(SettingItem.ToggleSettingEntry(
+            stableId = "driveDemo",
+            nameResId = R.string.drive_demo,
+            descriptionResId = R.string.drive_demo_description,
+            isChecked = settings.driveDemo,
+            onCheckedChanged = { isChecked ->
+                settings.driveDemo = isChecked
+                com.andrerinas.headunitrevived.sensors.DriveEstimator.setDemo(isChecked)
+            }
+        ))
+
         if (BuildConfig.DEBUG) {
-            items.add(SettingItem.ToggleSettingEntry(
-                stableId = "driveDemo",
-                nameResId = R.string.drive_demo,
-                descriptionResId = R.string.drive_demo_description,
-                isChecked = settings.driveDemo,
-                onCheckedChanged = { isChecked ->
-                    settings.driveDemo = isChecked
-                    com.andrerinas.headunitrevived.sensors.DriveEstimator.setDemo(isChecked)
-                }
-            ))
             items.add(SettingItem.ToggleSettingEntry(
                 stableId = "rideLockDemo",
                 nameResId = R.string.ride_lock_demo,

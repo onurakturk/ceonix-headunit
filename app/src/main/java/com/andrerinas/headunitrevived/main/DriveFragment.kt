@@ -230,7 +230,7 @@ class DriveFragment : Fragment() {
     }
 
     private fun render(dt: Float) {
-        // Demo (debug builds): the synthetic drive supplies the speed too, and the badge says so.
+        // Demo: the synthetic drive supplies the speed too, and the badge says so.
         val s = DriveEstimator.state.value
         if (s.demo != shownDemo) {
             shownDemo = s.demo

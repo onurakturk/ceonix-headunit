@@ -273,7 +273,7 @@ object DriveEstimator : SensorEventListener {
             maxRollRight = s.driveMaxRollRight / 10f
             loadFrame(s.driveLevelUp)
             heading = s.driveLastHeading
-            demo = s.driveDemo && com.andrerinas.headunitrevived.BuildConfig.DEBUG
+            demo = s.driveDemo
         } catch (_: Exception) {}
 
         sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
@@ -719,11 +719,11 @@ object DriveEstimator : SensorEventListener {
         ))
     }
 
-    // ===== demo (debug builds) =====
+    // ===== demo (Developer › Debug › Dashboard demo) =====
 
     /** Developer › Debug › Drive demo. Takes effect at once if the engine is running. */
     fun setDemo(on: Boolean) {
-        val enabled = on && com.andrerinas.headunitrevived.BuildConfig.DEBUG
+        val enabled = on
         if (enabled == demo) return
         demo = enabled
         AppLog.i("DriveEstimator: demo " + if (enabled) "on" else "off")

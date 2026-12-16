@@ -269,13 +269,12 @@ class RideFragment : Fragment() {
     }
 
     /**
-     * Debug builds only: Developer › Debug › Dashboard demo plays a synthetic ride here (and on
+     * Developer › Debug › Dashboard demo plays a synthetic ride here (and on
      * Drive). Read on resume like the units; turning it off hands the screen back to the real
      * estimator values at once.
      */
     private fun applyDemo() {
-        val on = com.andrerinas.headunitrevived.BuildConfig.DEBUG &&
-                App.provide(requireContext()).settings.driveDemo
+        val on = App.provide(requireContext()).settings.driveDemo
         if (on && rideDemo == null) rideDemo = RideDemo()
         if (!on && rideDemo != null) {
             rideDemo = null

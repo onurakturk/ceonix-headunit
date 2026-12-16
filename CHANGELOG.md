@@ -4,6 +4,12 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## 1.5.1 (2026-12-16)
+
+- Developer › Debug › Dashboard demo is available in every build, not only debug builds: the Ride
+  and Drive dashboards play a synthetic ride so the gauges can be checked on the bench. Advanced
+  stays hidden behind seven taps on Info › Version; nothing is stored while the demo runs.
+
 ## 1.5.0 (2026-12-15)
 
 - Android Auto sets itself up without CEONIX Setup on most head units: with no Static BSSID
