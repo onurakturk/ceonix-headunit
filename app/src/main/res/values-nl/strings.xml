@@ -301,18 +301,7 @@
     <string name="reset_usb_timeout">USB-apparaat niet gevonden. Controleer de verbinding.</string>
     <string name="notification_service_running">CEONIX Headunit is actief</string>
     <string name="notification_projection_active">Android Auto wordt geprojecteerd</string>
-    <string name="shortcut_connect_title">Verbinden</string>
-    <string name="shortcut_connect_desc">Verbinden met laatst bekende apparaat</string>
     <string name="shortcut_disconnect_title">Verbinding verbreken</string>
-    <string name="shortcut_disconnect_desc">Beëindig huidige sessie</string>
-    <string name="shortcut_exit_title">App afsluiten</string>
-    <string name="shortcut_exit_desc">Alle services stoppen und app sluiten</string>
-    <string name="shortcut_night_mode_auto_title">Modus: Auto</string>
-    <string name="shortcut_night_mode_auto_desc">Herstel automatische nachtmodus</string>
-    <string name="shortcut_night_mode_day_title">Modus: Dag</string>
-    <string name="shortcut_night_mode_day_desc">Forceer dagmodus</string>
-    <string name="shortcut_night_mode_night_title">Modus: Nacht</string>
-    <string name="shortcut_night_mode_night_desc">Forceer nachtmodus</string>
     <string name="fullscreen_none">Normaal (Alle balken zichtbaar)</string>
     <string name="fullscreen_immersive">Meislepende modus (Alle balken verborgen)</string>
     <string name="fullscreen_immersive_avoid_notch">Immersief (Notch vermijden)</string>
@@ -405,8 +394,6 @@
 
     <string name="not_supported_nativeaa">Native Draadloos lijkt niet ondersteund</string>
     <string name="not_supported_nativeaa_desc">Je apparaat ondersteunt mogelijk de vereiste Bluetooth- of Wi-Fi-functies voor Native Draadloos niet. Je kunt het toch proberen, maar als het mislukt, gebruik dan de \"Wireless Helper\"- of \"Auto (Headunit Server)\"-modus.</string>
-    <string name="shortcut_selfmode_title">Self Mode</string>
-    <string name="shortcut_selfmode_desc">Start Android Auto op dit apparaat</string>
     <string name="wait_for_wifi">Wacht op WiFi voor WiFi Direct</string>
     <string name="wait_for_wifi_description">Wacht bij het opstarten tot WiFi verbonden is voordat WiFi Direct wordt gestart. Handig als uw headunit een paar seconden nodig heeft om verbinding te maken met WiFi na het opstarten.</string>
     <string name="wait_for_wifi_timeout">WiFi wachttijd</string>

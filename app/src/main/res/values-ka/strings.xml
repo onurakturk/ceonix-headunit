@@ -355,20 +355,7 @@
     <string name="reset_usb_timeout">USB მოწყობილობა ვერ მოიძებნა. გთხოვთ, შეამოწმოთ კავშირი.</string>
     <string name="notification_service_running">CEONIX Headunit აქტიურია</string>
     <string name="notification_projection_active">Android Auto პროეცირებულია</string>
-    <string name="shortcut_connect_title">დაკავშირება</string>
-    <string name="shortcut_connect_desc">ავტო-კავშირი ბოლო ტელეფონთან</string>
-    <string name="shortcut_selfmode_title">Self Mode</string>
-    <string name="shortcut_selfmode_desc">Android Auto-ს გაშვება ამ მოწყობილობაზე</string>
     <string name="shortcut_disconnect_title">გათიშვა</string>
-    <string name="shortcut_disconnect_desc">მიმდინარე სესიის დასრულება</string>
-    <string name="shortcut_exit_title">აპიდან გასვლა</string>
-    <string name="shortcut_exit_desc">ყველა სერვისის შეჩერება და აპის დახურვა</string>
-    <string name="shortcut_night_mode_auto_title">რეჟიმი: ავტო</string>
-    <string name="shortcut_night_mode_auto_desc">ავტომატური ღამის რეჟიმის აღდგენა</string>
-    <string name="shortcut_night_mode_day_title">რეჟიმი: დღე</string>
-    <string name="shortcut_night_mode_day_desc">დღის რეჟიმის იძულება</string>
-    <string name="shortcut_night_mode_night_title">რეჟიმი: ღამე</string>
-    <string name="shortcut_night_mode_night_desc">ღამის რეჟიმის იძულება</string>
 
     <string name="show_navigation_notifications">ნავიგაციის შეტყობინებები</string>
     <string name="show_navigation_notifications_description">შეტყობინებებში მიმართულებების (\"X მეტრში მოუხვიეთ Y-ზე\") და მიმდინარე ქუჩის ჩვენება (გამართვისთვის)</string>

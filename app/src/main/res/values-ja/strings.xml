@@ -320,20 +320,7 @@
     <string name="reset_usb_timeout">USBデバイスが見つかりません。接続を確認してください。</string>
     <string name="notification_service_running">CEONIX Headunitが起動中</string>
     <string name="notification_projection_active">Android Autoを起動中</string>
-    <string name="shortcut_connect_title">接続</string>
-    <string name="shortcut_connect_desc">最後に認識されたデバイスに接続する</string>
-    <string name="shortcut_selfmode_title">セルフモード</string>
-    <string name="shortcut_selfmode_desc">このデバイスでAndroid Autoを開始</string>
     <string name="shortcut_disconnect_title">切断</string>
-    <string name="shortcut_disconnect_desc">現在のセッションを終了する</string>
-    <string name="shortcut_exit_title">アプリを閉じる</string>
-    <string name="shortcut_exit_desc">全てのサービスを停止し、アプリを閉じる</string>
-    <string name="shortcut_night_mode_auto_title">オートモード</string>
-    <string name="shortcut_night_mode_auto_desc">自動ナイトモードを復元</string>
-    <string name="shortcut_night_mode_day_title">日中モード</string>
-    <string name="shortcut_night_mode_day_desc">強制的に日中モードにする</string>
-    <string name="shortcut_night_mode_night_title">夜間モード</string>
-    <string name="shortcut_night_mode_night_desc">強制的に夜間モードにする</string>
 
     <!-- Navigation notifications (from any AA nav app) -->
     <string name="show_navigation_notifications">ナビゲーション通知</string>

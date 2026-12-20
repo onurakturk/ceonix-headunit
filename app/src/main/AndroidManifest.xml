@@ -128,10 +128,6 @@
                  app only showed up in the chooser for map links, and Play flagged the unverifiable
                  maps.google.com web links as broken deep links. -->
 
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-
             <!-- Deep Links -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

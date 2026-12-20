@@ -303,18 +303,7 @@
     <string name="wifi_disconnect_toast">Android Auto отключён: При беспроводном AA отключите \"Переключение между сетями\" или \"Ускорение сети\" в настройках Wi‑Fi телефона</string>
     <string name="notification_service_running">CEONIX Headunit запущен</string>
     <string name="notification_projection_active">Трансляция Android Auto активна</string>
-    <string name="shortcut_connect_title">Подключить</string>
-    <string name="shortcut_connect_desc">Подключиться к последнему устройству</string>
     <string name="shortcut_disconnect_title">Отключить</string>
-    <string name="shortcut_disconnect_desc">Завершить текущий сеанс</string>
-    <string name="shortcut_exit_title">Выйти из приложения</string>
-    <string name="shortcut_exit_desc">Остановить все службы и закрыть приложение</string>
-    <string name="shortcut_night_mode_auto_title">Режим: Авто</string>
-    <string name="shortcut_night_mode_auto_desc">Вернуть авто-переключение темы</string>
-    <string name="shortcut_night_mode_day_title">Режим: День</string>
-    <string name="shortcut_night_mode_day_desc">Принудительный дневной режим</string>
-    <string name="shortcut_night_mode_night_title">Режим: Ночь</string>
-    <string name="shortcut_night_mode_night_desc">Принудительный ночной режим</string>
     <string name="reset_usb_option">Сбросить USB-подключение</string>
     <string name="reset_usb_timeout">USB-устройство не найдено. Проверьте подключение.</string>
     <string name="fullscreen_none">Обычный (Все панели видны)</string>
@@ -412,8 +401,6 @@
 
     <string name="not_supported_nativeaa">Нативный беспроводной режим, похоже, не поддерживается</string>
     <string name="not_supported_nativeaa_desc">Ваше устройство может не поддерживать необходимые функции Bluetooth или Wi-Fi для нативного беспроводного режима. Вы можете попробовать в любом случае, но если не получится, используйте режим «Wireless Helper» или «Auto (Headunit Server)».</string>
-    <string name="shortcut_selfmode_title">Автономный режим</string>
-    <string name="shortcut_selfmode_desc">Запустить Android Auto на этом устройстве</string>
     <string name="wait_for_wifi">Ждать Wi‑Fi перед Wi‑Fi Direct</string>
     <string name="wait_for_wifi_description">При запуске ждать подключения Wi‑Fi перед запуском Wi‑Fi Direct. Полезно, если вашему головному устройству требуется несколько секунд для подключения к Wi‑Fi после включения.</string>
     <string name="wait_for_wifi_timeout">Тайм-аут ожидания Wi‑Fi</string>

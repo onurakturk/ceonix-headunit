@@ -35,16 +35,10 @@ internal class PitchRollModern(private val view: PitchRollGaugeView, private val
     private val dash = DashPathEffect(floatArrayOf(4f, 6f), 0f)
     private val rect = RectF()
 
-    private val sideBody: Path = PathParser.createPathFromPathData(
-        "M60 107 L60 93 Q60 90 61.5 88 L66 80 Q68 77 73 77 L118 77 Q125 77 131 81 L146 91 L167 94 " +
-            "Q175 95.5 175 101 L175 106 Q175 110 171 110 L63 110 Q60 110 60 107 Z")
-    private val sideWindows: Path = PathParser.createPathFromPathData(
-        "M66.5 89 L70 82.5 Q71 80.5 74 80.5 L98 80.5 L98 89 Z M101 80.5 L117 80.5 Q123 80.5 128 83.5 L137.5 89 L101 89 Z")
-    private val rearBody: Path = PathParser.createPathFromPathData(
-        "M241 111 L241 98 Q241 93 246 92 L258 90 L262 76 Q263.5 72 268 72 L302 72 Q306.5 72 308 76 " +
-            "L312 90 L324 92 Q329 93 329 98 L329 111 Q329 115 325 115 L245 115 Q241 115 241 111 Z")
-    private val rearWindow: Path = PathParser.createPathFromPathData(
-        "M264.5 88 L267 77.5 Q267.6 75.5 270 75.5 L300 75.5 Q302.4 75.5 303 77.5 L305.5 88 Z")
+    private val sideBody: Path get() = HatchbackPaths.sideBody
+    private val sideWindows: Path get() = HatchbackPaths.sideWindows
+    private val rearBody: Path get() = HatchbackPaths.rearBody
+    private val rearWindow: Path get() = HatchbackPaths.rearWindow
 
     fun draw(canvas: Canvas, w: Float, h: Float) {
         val u = min(w / CARD_W, h / CARD_H)
@@ -228,4 +222,28 @@ internal class PitchRollModern(private val view: PitchRollGaugeView, private val
         /** Where the drawn arcs end, in arc degrees either side of the horizon. */
         private const val ARC_END = 60f
     }
+}
+
+/**
+ * The hatchback figures from the handoff (assets/car_side_hatchback.svg, car_rear_hatchback.svg), in
+ * the handoff's 400 x 200 stage units: the side view around (115, 100) as drawn before its mirror,
+ * the rear view around (285, 100). Shared by every style's Pitch & Roll page - Material included,
+ * since 1.5.3 - so the car is the same on every theme. Never mutated, so one instance is enough.
+ */
+internal object HatchbackPaths {
+    val sideBody: Path = PathParser.createPathFromPathData(
+        "M60 107 L60 93 Q60 90 61.5 88 L66 80 Q68 77 73 77 L118 77 Q125 77 131 81 L146 91 L167 94 " +
+            "Q175 95.5 175 101 L175 106 Q175 110 171 110 L63 110 Q60 110 60 107 Z")
+    val sideWindows: Path = PathParser.createPathFromPathData(
+        "M66.5 89 L70 82.5 Q71 80.5 74 80.5 L98 80.5 L98 89 Z M101 80.5 L117 80.5 Q123 80.5 128 83.5 L137.5 89 L101 89 Z")
+    val rearBody: Path = PathParser.createPathFromPathData(
+        "M241 111 L241 98 Q241 93 246 92 L258 90 L262 76 Q263.5 72 268 72 L302 72 Q306.5 72 308 76 " +
+            "L312 90 L324 92 Q329 93 329 98 L329 111 Q329 115 325 115 L245 115 Q241 115 241 111 Z")
+    val rearWindow: Path = PathParser.createPathFromPathData(
+        "M264.5 88 L267 77.5 Q267.6 75.5 270 75.5 L300 75.5 Q302.4 75.5 303 77.5 L305.5 88 Z")
+
+    /** Pivots the figures rotate about, in the same stage units. */
+    const val SIDE_CX = 115f
+    const val REAR_CX = 285f
+    const val CY = 100f
 }

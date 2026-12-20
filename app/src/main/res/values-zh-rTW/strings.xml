@@ -301,18 +301,7 @@
     <string name="reset_usb_timeout">找不到 USB 裝置，請檢查連線。</string>
     <string name="notification_service_running">CEONIX Headunit 執行中</string>
     <string name="notification_projection_active">Android Auto 投射中</string>
-    <string name="shortcut_connect_title">連接</string>
-    <string name="shortcut_connect_desc">連接至上次使用的裝置</string>
     <string name="shortcut_disconnect_title">斷開連接</string>
-    <string name="shortcut_disconnect_desc">結束當前工作階段</string>
-    <string name="shortcut_exit_title">結束應用程式</string>
-    <string name="shortcut_exit_desc">停止所有服務並關閉應用程式</string>
-    <string name="shortcut_night_mode_auto_title">模式：自動</string>
-    <string name="shortcut_night_mode_auto_desc">恢復自動夜間模式</string>
-    <string name="shortcut_night_mode_day_title">模式：日間</string>
-    <string name="shortcut_night_mode_day_desc">強制日間模式</string>
-    <string name="shortcut_night_mode_night_title">模式：夜間</string>
-    <string name="shortcut_night_mode_night_desc">強制夜間模式</string>
     <string name="fullscreen_none">正常（顯示所有欄位）</string>
     <string name="fullscreen_immersive">沉浸模式（隱藏所有欄位）</string>
     <string name="fullscreen_immersive_avoid_notch">沈浸模式 (避開瀏海)</string>
@@ -405,8 +394,6 @@
 
     <string name="not_supported_nativeaa">似乎不支援原生無線連接</string>
     <string name="not_supported_nativeaa_desc">您的裝置可能不支援原生無線所需的藍牙或 Wi-Fi 功能。您可以嘗試連線，但如果失敗，請改用「Wireless Helper」或「Auto (主機伺服器)」模式。</string>
-    <string name="shortcut_selfmode_title">本機模式</string>
-    <string name="shortcut_selfmode_desc">在此裝置上啟動 Android Auto</string>
     <string name="wait_for_wifi">啟動 WiFi Direct 前等待 WiFi</string>
     <string name="wait_for_wifi_description">開機時，在啟動 WiFi Direct 之前等待 WiFi 連接。適用於主機開機後需要幾秒才能連上 WiFi 的情況。</string>
     <string name="wait_for_wifi_timeout">WiFi 等待逾時</string>

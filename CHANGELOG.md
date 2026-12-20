@@ -4,6 +4,16 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## 1.5.4 (2026-12-20)
+
+- Material style: the recorded maximums on the Lean and G-Force gauges (Ride) and on the G-Force and
+  Pitch & Roll gauges (Drive) are drawn in the brake orange the other styles use, and stay orange past
+  the warning threshold. Material's Pitch & Roll now draws the same hatchback as Soft Depth.
+- Instrument style: the Ride G-Force peak-hold frame is no longer clipped at the left edge.
+- The launcher app shortcuts (long-press on the icon: Connect, Self Mode, Disconnect, Exit App, and
+  three night-mode ones) are removed. The automation actions behind them are unchanged, so Tasker and
+  MacroDroid setups keep working.
+
 ## 1.5.1 (2026-12-16)
 
 - Developer › Debug › Dashboard demo is available in every build, not only debug builds: the Ride

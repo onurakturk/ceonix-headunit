@@ -302,18 +302,7 @@
     <string name="reset_usb_timeout">Dispositivo USB não encontrado. Verifique a conexão.</string>
     <string name="notification_service_running">CEONIX Headunit está em execução</string>
     <string name="notification_projection_active">Android Auto está projetado</string>
-    <string name="shortcut_connect_title">Conectar</string>
-    <string name="shortcut_connect_desc">Conectar ao último dispositivo conhecido</string>
     <string name="shortcut_disconnect_title">Desconectar</string>
-    <string name="shortcut_disconnect_desc">Encerrar sessão atual</string>
-    <string name="shortcut_exit_title">Sair do aplicativo</string>
-    <string name="shortcut_exit_desc">Parar todos os serviços e fechar o aplicativo</string>
-    <string name="shortcut_night_mode_auto_title">Modo: Auto</string>
-    <string name="shortcut_night_mode_auto_desc">Restaurar modo noturno automático</string>
-    <string name="shortcut_night_mode_day_title">Modo: Dia</string>
-    <string name="shortcut_night_mode_day_desc">Forçar modo dia</string>
-    <string name="shortcut_night_mode_night_title">Modo: Noite</string>
-    <string name="shortcut_night_mode_night_desc">Forçar modo noite</string>
     <string name="fullscreen_none">Normal (Barras visíveis)</string>
     <string name="fullscreen_immersive">Imersivo (Barras ocultas)</string>
     <string name="fullscreen_immersive_avoid_notch">Imersivo (Evitar Notch)</string>
@@ -406,8 +395,6 @@
 
     <string name="not_supported_nativeaa">O modo Sem Fio Nativo pode não ser compatível</string>
     <string name="not_supported_nativeaa_desc">Seu dispositivo pode não ser compatível com os recursos de Bluetooth ou Wi-Fi necessários para o modo Sem Fio Nativo. Você pode tentar de qualquer maneira, mas se falhar, use o modo \"Wireless Helper\" ou \"Auto (Headunit Server)\".</string>
-    <string name="shortcut_selfmode_title">Modo Próprio (Self Mode)</string>
-    <string name="shortcut_selfmode_desc">Iniciar Android Auto neste dispositivo</string>
     <string name="wait_for_wifi">Aguardar WiFi antes do WiFi Direct</string>
     <string name="wait_for_wifi_description">Ao iniciar, aguarda a conexão WiFi antes de iniciar o WiFi Direct. Útil se sua central multimídia demora alguns segundos para conectar ao WiFi após ligar.</string>
     <string name="wait_for_wifi_timeout">Tempo limite de espera WiFi</string>

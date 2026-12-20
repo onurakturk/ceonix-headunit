@@ -3,10 +3,8 @@ package com.andrerinas.headunitrevived.main.drive
 import com.andrerinas.headunitrevived.utils.themeColor
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.CornerPathEffect
 import android.graphics.DashPathEffect
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.util.AttributeSet
@@ -24,7 +22,7 @@ import kotlin.math.roundToInt
  * `design-assets/Pitch & Roll göstergesi tasarımı/design_handoff_pitch_roll_card`: two segmented
  * arcs (pitch on the left, roll on the right) of 9 blocks of 5 deg each way that thicken outward
  * and fill from 0 - the G-FORCE page's language - with red past the warning threshold and a small
- * gold marker outside the arc at each direction's maximum; a side-view car and a rear-view car
+ * brake-orange marker outside the arc at each direction's maximum; a side-view car and a rear-view car
  * tilting against a dashed horizon; and the readouts in the bottom corners, each label carrying
  * that side's maxima.
  *
@@ -32,12 +30,12 @@ import kotlin.math.roundToInt
  * (288, 206) - and scaled by the view height, so the same drawing fits every screen. Angles follow
  * the handoff too: clockwise from 12 o'clock.
  *
- * Two deliberate departures, both the user's call: the cars are minimal silhouettes rather than the
- * handoff's stacked boxes (the side view only has to make nose and tail obvious), and the title is
- * a TextView in the top-left like every other card, since the top-right holds the page dots.
+ * The cars are Soft Depth's hatchbacks ([HatchbackPaths], 1.5.3, user's call: the same car on every
+ * theme), and the title is a TextView in the top-left like every other card, since the top-right
+ * holds the page dots.
  * Colours come from the theme tokens, so the light theme keeps working.
  *
- * Dumb: the card feeds eased values every frame. Paths are rebuilt only on a size change.
+ * Dumb: the card feeds eased values every frame.
  */
 class PitchRollGaugeView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyle: Int = 0
@@ -111,13 +109,6 @@ class PitchRollGaugeView @JvmOverloads constructor(
     internal fun tallCardShift(cardH: Float, drawingH: Float): Float =
         if (largeScreen) ((cardH - drawingH) / 2f).coerceAtLeast(0f) else 0f
 
-    // Silhouettes in handoff units around their own centre; scaled when drawn.
-    private val sideBody = Path()
-    private val sideWindow = Path()
-    private val rearBody = Path()
-    private val rearWindow = Path()
-    private var builtFor = -1f
-
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
@@ -125,7 +116,6 @@ class PitchRollGaugeView @JvmOverloads constructor(
         val u = min(h / CARD_H, w / CARD_W)
         val cx = w / 2f
         val cy = CENTER_Y * u + tallCardShift(h, CARD_H * u)
-        if (u != builtFor) build(u)
 
         val gold = context.themeColor(R.attr.cx_primary)
         val warn = context.themeColor(R.attr.cx_warn)
@@ -133,6 +123,7 @@ class PitchRollGaugeView @JvmOverloads constructor(
         val onSurface = context.themeColor(R.attr.cx_on_surface)
         val variant = context.themeColor(R.attr.cx_on_surface_variant)
         val cardBg = context.themeColor(R.attr.cx_surface_container)
+        val brake = ContextCompat.getColor(context, R.color.tm_brake)
 
         val pc = pitch.coerceIn(-CLAMP, CLAMP)
         val rc = roll.coerceIn(-CLAMP, CLAMP)
@@ -158,11 +149,11 @@ class PitchRollGaugeView @JvmOverloads constructor(
         radial(canvas, cx, cy, 270f, 4f, 182f, 26f, u)
         radial(canvas, cx, cy, 90f, 4f, 182f, 26f, u)
 
-        // Maxima, just outside the arc: gold, or red once past the warning threshold.
-        maxMark(canvas, cx, cy, 270f, maxPitchUp, 1f, PITCH_WARN, gold, warn, u)
-        maxMark(canvas, cx, cy, 270f, maxPitchDown, -1f, PITCH_WARN, gold, warn, u)
-        maxMark(canvas, cx, cy, 90f, maxRollRight, 1f, ROLL_WARN, gold, warn, u)
-        maxMark(canvas, cx, cy, 90f, maxRollLeft, -1f, ROLL_WARN, gold, warn, u)
+        // Maxima, just outside the arc, in the brake orange every style uses for maxima.
+        maxMark(canvas, cx, cy, 270f, maxPitchUp, 1f, brake, u)
+        maxMark(canvas, cx, cy, 270f, maxPitchDown, -1f, brake, u)
+        maxMark(canvas, cx, cy, 90f, maxRollRight, 1f, brake, u)
+        maxMark(canvas, cx, cy, 90f, maxRollLeft, -1f, brake, u)
 
         // Flat ground, dashed, and the divider between the two halves.
         linePaint.color = outline
@@ -174,12 +165,10 @@ class PitchRollGaugeView @JvmOverloads constructor(
         linePaint.alpha = 60
         canvas.drawLine(cx, cy - 110f * u, cx, cy + 110f * u, linePaint)
 
-        // Cars, each muted until its own side has a reading.
-        cutPaint.color = cardBg
-        ringPaint.strokeWidth = 5f * u
-        carPaints(pitchReady, onSurface, variant, gold, outline)
+        // Cars: Soft Depth's hatchbacks (HatchbackPaths), each muted until its own side has a reading.
+        carPaints(pitchReady, gold, brake, cardBg)
         drawSideCar(canvas, cx - 78f * u, cy, if (pitchReady) pc else 0f, u)
-        carPaints(rollReady, onSurface, variant, gold, outline)
+        carPaints(rollReady, gold, brake, cardBg)
         drawRearCar(canvas, cx + 78f * u, cy, if (rollReady) rc else 0f, u)
 
         // Readouts: the value, then the label with this side's maxima beside it.
@@ -218,11 +207,10 @@ class PitchRollGaugeView @JvmOverloads constructor(
 
     /** The maximum for one direction ([sign] picks which side of [base]); hidden below half a degree. */
     private fun maxMark(
-        canvas: Canvas, cx: Float, cy: Float, base: Float, max: Float, sign: Float, warnAt: Float,
-        gold: Int, warn: Int, u: Float
+        canvas: Canvas, cx: Float, cy: Float, base: Float, max: Float, sign: Float, brake: Int, u: Float
     ) {
         if (max < 0.5f) return
-        markPaint.color = if (max >= warnAt) warn else gold
+        markPaint.color = brake
         markPaint.alpha = 255
         radial(canvas, cx, cy, base + sign * max.coerceAtMost(CLAMP), 4f, 196f, 12f, u)
     }
@@ -257,44 +245,66 @@ class PitchRollGaugeView @JvmOverloads constructor(
     private fun withAlpha(c: Int, a: Int) =
         android.graphics.Color.argb(a, android.graphics.Color.red(c), android.graphics.Color.green(c), android.graphics.Color.blue(c))
 
-    private fun carPaints(ready: Boolean, onSurface: Int, variant: Int, gold: Int, outline: Int) {
-        val bodyCol = if (ready) onSurface else variant
-        bodyPaint.color = bodyCol
-        bodyPaint.alpha = if (ready) 235 else 110
-        ringPaint.color = bodyCol
-        ringPaint.alpha = bodyPaint.alpha
-        lightPaint.color = gold
-        lightPaint.alpha = if (ready) 255 else 110
-        tyrePaint.color = outline
-        tyrePaint.alpha = if (ready) 200 else 90
+    /**
+     * Soft Depth's car colours: a solid grey body (sd_tick), dark tyres, and the window, plate and
+     * the ring around each wheel cut out in the card's own colour. Gold headlight, brake-orange tail
+     * lights. A side that is not ready yet is faded.
+     */
+    private fun carPaints(ready: Boolean, gold: Int, brake: Int, cardBg: Int) {
+        val a = if (ready) 255 else 110
+        bodyPaint.color = ContextCompat.getColor(context, R.color.sd_tick); bodyPaint.alpha = a
+        tyrePaint.color = ContextCompat.getColor(context, R.color.sd_car_wheel); tyrePaint.alpha = a
+        cutPaint.color = cardBg
+        ringPaint.color = cardBg
+        goldCol = withAlpha(gold, a)
+        brakeCol = withAlpha(brake, a)
+        lightPaint.color = goldCol
     }
 
-    /** Facing left: steep screen at the nose, long fastback to the tail, gold headlight in front. */
+    // The car's light colours for the side being drawn, alpha already applied by [carPaints].
+    private var goldCol = 0
+    private var brakeCol = 0
+
+    /**
+     * Soft Depth's hatchback in profile, nose left, rotated about its own pivot. The figure is in the
+     * handoff's 400 x 200 stage units, so it is scaled by [CAR_SCALE] to match this card's units.
+     */
     private fun drawSideCar(canvas: Canvas, x: Float, y: Float, deg: Float, u: Float) {
         canvas.save()
         canvas.translate(x, y)
         canvas.rotate(deg)           // clockwise: the car faces left, so nose up is clockwise
-        canvas.drawPath(sideBody, bodyPaint)
-        canvas.drawPath(sideWindow, cutPaint)
+        canvas.scale(CAR_SCALE * u, CAR_SCALE * u)
+        canvas.translate(HatchbackPaths.SIDE_CX, -HatchbackPaths.CY)
+        canvas.scale(-1f, 1f)        // the figure is drawn nose right; mirror it to face left
+        canvas.drawPath(HatchbackPaths.sideBody, bodyPaint)
+        canvas.drawPath(HatchbackPaths.sideWindows, cutPaint)
+        block.set(164f, 96.5f, 173f, 99.5f); canvas.drawRoundRect(block, 1.5f, 1.5f, lightPaint)   // headlight
+        lightPaint.color = brakeCol
+        block.set(59f, 91f, 62f, 99f); canvas.drawRoundRect(block, 1.5f, 1.5f, lightPaint)         // taillight
+        lightPaint.color = goldCol
+        ringPaint.strokeWidth = 3f
         for (wx in SIDE_WHEELS) {
-            canvas.drawCircle(wx * u, 15f * u, 14f * u, cutPaint)
-            canvas.drawCircle(wx * u, 15f * u, 10.5f * u, ringPaint)
+            canvas.drawCircle(wx, 110f, 9.5f, tyrePaint)
+            canvas.drawCircle(wx, 110f, 9.5f, ringPaint)
         }
-        canvas.drawRoundRect(-61f * u, -2f * u, -53f * u, 4f * u, 2f * u, 2f * u, lightPaint)
         canvas.restore()
     }
 
-    /** From behind: wide body, narrower roof, dark rear screen, gold tail lights, short tyres. */
+    /** Soft Depth's hatchback from behind: tyres, body, rear screen, brake-orange light bar, plate. */
     private fun drawRearCar(canvas: Canvas, x: Float, y: Float, deg: Float, u: Float) {
         canvas.save()
         canvas.translate(x, y)
         canvas.rotate(deg)           // clockwise: right side down
-        canvas.drawRoundRect(-44f * u, 18f * u, -28f * u, 32f * u, 4f * u, 4f * u, tyrePaint)
-        canvas.drawRoundRect(28f * u, 18f * u, 44f * u, 32f * u, 4f * u, 4f * u, tyrePaint)
-        canvas.drawPath(rearBody, bodyPaint)
-        canvas.drawPath(rearWindow, cutPaint)
-        canvas.drawRoundRect(-43f * u, -1f * u, -27f * u, 6f * u, 2f * u, 2f * u, lightPaint)
-        canvas.drawRoundRect(27f * u, -1f * u, 43f * u, 6f * u, 2f * u, 2f * u, lightPaint)
+        canvas.scale(CAR_SCALE * u, CAR_SCALE * u)
+        canvas.translate(-HatchbackPaths.REAR_CX, -HatchbackPaths.CY)
+        block.set(246f, 110f, 259f, 120f); canvas.drawRoundRect(block, 2.5f, 2.5f, tyrePaint)
+        block.set(311f, 110f, 324f, 120f); canvas.drawRoundRect(block, 2.5f, 2.5f, tyrePaint)
+        canvas.drawPath(HatchbackPaths.rearBody, bodyPaint)
+        canvas.drawPath(HatchbackPaths.rearWindow, cutPaint)
+        lightPaint.color = brakeCol
+        block.set(246f, 96f, 324f, 99f); canvas.drawRoundRect(block, 1.5f, 1.5f, lightPaint)       // light bar
+        lightPaint.color = goldCol
+        block.set(275f, 103f, 295f, 110f); canvas.drawRoundRect(block, 1.5f, 1.5f, cutPaint)       // plate
         canvas.restore()
     }
 
@@ -342,32 +352,6 @@ class PitchRollGaugeView @JvmOverloads constructor(
         canvas.drawText(value, vx, valueBaseline, valuePaint)
     }
 
-    private fun build(u: Float) {
-        builtFor = u
-        val round = CornerPathEffect(6f * u)
-        bodyPaint.pathEffect = round
-        cutPaint.pathEffect = CornerPathEffect(4f * u)
-
-        sideBody.reset()
-        poly(sideBody, u, -60f, 15f, -60f, 1f, -55f, -4f, -28f, -8f, -12f, -27f, 14f, -27f,
-            48f, -10f, 60f, -8f, 60f, 15f)
-        sideWindow.reset()
-        poly(sideWindow, u, -9f, -22f, 12f, -22f, 37f, -11f, -19f, -11f)
-
-        rearBody.reset()
-        poly(rearBody, u, -48f, 22f, -48f, -1f, -42f, -8f, -36f, -8f, -28f, -32f, 28f, -32f,
-            36f, -8f, 42f, -8f, 48f, -1f, 48f, 22f)
-        rearWindow.reset()
-        poly(rearWindow, u, -25f, -26f, 25f, -26f, 30f, -13f, -30f, -13f)
-    }
-
-    private fun poly(path: Path, u: Float, vararg xy: Float) {
-        path.moveTo(xy[0] * u, xy[1] * u)
-        var i = 2
-        while (i < xy.size) { path.lineTo(xy[i] * u, xy[i + 1] * u); i += 2 }
-        path.close()
-    }
-
     private var dashFor = -1f
     private var dashEffect: DashPathEffect? = null
     private fun dash(u: Float): DashPathEffect {
@@ -394,6 +378,13 @@ class PitchRollGaugeView @JvmOverloads constructor(
 
         /** Blocks per direction, 5 deg each, to the 45 deg clamp. */
         private const val SEGMENTS = 9
-        private val SIDE_WHEELS = floatArrayOf(-36f, 36f)
+        /** Soft Depth's wheel centres along the figure (stage units). */
+        private val SIDE_WHEELS = floatArrayOf(82f, 151f)
+
+        /**
+         * Stage units (HatchbackPaths, 400 x 200) to this card's units (576 x 432): keeps the cars
+         * the size the old Material silhouettes were, clear of the arcs and the divider.
+         */
+        private const val CAR_SCALE = 1.1f
     }
 }

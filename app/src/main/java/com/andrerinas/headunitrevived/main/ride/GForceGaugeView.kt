@@ -136,9 +136,10 @@ class GForceGaugeView @JvmOverloads constructor(
             canvas.drawRoundRect(rect, corner, corner, fillPaint)
         }
 
-        // Recorded maxima, pinned across the bar. Same idea as the lean gauge's max markers, and
-        // the same amber, so the two gauges speak one language.
-        markerPaint.color = amber
+        // Recorded maxima, pinned across the bar, in the brake orange the other styles use for
+        // their max markers (tm_brake, not Material's own sunset tone), so every theme marks a
+        // maximum the same way. Same colour as the lean gauge's markers.
+        markerPaint.color = ContextCompat.getColor(context, R.color.tm_brake)
         markerPaint.strokeWidth = dp(2.5f)
         val overhang = dp(3f)
         if (maxAcc > 0f) drawMarker(canvas, mid - dirSign * (maxAcc / MAX_G).coerceAtMost(1f) * span, barLeft, barW, overhang)
@@ -281,7 +282,11 @@ class GForceGaugeView @JvmOverloads constructor(
             if (k < 1) continue
             val i = if (upperSide) 10 - k else 9 + k
             val y = i * step + (if (upperSide) 0f else gapZero)
-            rect.set(0f, y, colW, y + segH)
+            // Inset by half the stroke: a stroke is centred on the rect edge, so an outline drawn
+            // on the segment's own bounds lost its left half (and the top one its upper half)
+            // against the view edge.
+            val hs = markerPaint.strokeWidth / 2f
+            rect.set(hs, y + hs, colW - hs, y + segH - hs)
             canvas.drawRoundRect(rect, dp(1.5f), dp(1.5f), markerPaint)
         }
         val x = colW + dp(8f)

@@ -307,8 +307,8 @@ class LeanGaugeView @JvmOverloads constructor(
         buildArc(90f, cur, r, cx, cy)
         canvas.drawPath(path, fillPaint)
 
-        // Max-lean markers (amber, only when recorded).
-        tickPaint.color = amber
+        // Max-lean markers (only when recorded), in the brake orange every other style uses.
+        tickPaint.color = ContextCompat.getColor(context, R.color.tm_brake)
         tickPaint.strokeWidth = 4f * scale
         if (maxRight > 0) drawMarker(canvas, thetaOf(maxRight.toFloat()), r, scale, cx, cy)
         if (maxLeft > 0) drawMarker(canvas, thetaOf(-maxLeft.toFloat()), r, scale, cx, cy)

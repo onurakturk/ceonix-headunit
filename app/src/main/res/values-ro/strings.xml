@@ -318,18 +318,7 @@
     <string name="reset_usb_timeout">Dispozitivul USB nu a fost găsit. Verifică conexiunea.</string>
     <string name="notification_service_running">CEONIX Headunit rulează</string>
     <string name="notification_projection_active">Android Auto este proiectat</string>
-    <string name="shortcut_connect_title">Conectare</string>
-    <string name="shortcut_connect_desc">Conectează ultimul dispozitiv știut</string>
     <string name="shortcut_disconnect_title">Deconectare</string>
-    <string name="shortcut_disconnect_desc">Oprește sesiunea curentă</string>
-    <string name="shortcut_exit_title">Închide aplicația</string>
-    <string name="shortcut_exit_desc">Opriți toate serviciile și închideți aplicația</string>
-    <string name="shortcut_night_mode_auto_title">Mod: Auto</string>
-    <string name="shortcut_night_mode_auto_desc">Revino la modul de noapte automat</string>
-    <string name="shortcut_night_mode_day_title">Mod: Zi</string>
-    <string name="shortcut_night_mode_day_desc">Forțează modul de zi</string>
-    <string name="shortcut_night_mode_night_title">Mod: Noapte</string>
-    <string name="shortcut_night_mode_night_desc">Forțează modul de noapte</string>
 
     <!-- Navigation notifications -->
     <string name="show_navigation_notifications">Notificări de navigare</string>
@@ -406,8 +395,6 @@
 
     <string name="not_supported_nativeaa">Conexiunea Wireless Nativă pare să nu fie suportată</string>
     <string name="not_supported_nativeaa_desc">Este posibil ca dispozitivul tău să nu suporte funcțiile Bluetooth sau Wi-Fi necesare pentru Wireless Nativ. Poți încerca oricum, dar dacă nu reușești, te rugăm să folosești modul „Wireless Helper” sau „Auto (Headunit Server)”.</string>
-    <string name="shortcut_selfmode_title">Mod Self</string>
-    <string name="shortcut_selfmode_desc">Pornește Android Auto pe acest dispozitiv</string>
     <string name="wait_for_wifi">Așteaptă WiFi înainte de WiFi Direct</string>
     <string name="wait_for_wifi_description">La pornire, așteaptă conectarea WiFi înainte de a porni WiFi Direct. Util dacă headunit-ul tău are nevoie de câteva secunde pentru a se conecta la WiFi după pornire.</string>
     <string name="wait_for_wifi_timeout">Limita de așteptare WiFi</string>

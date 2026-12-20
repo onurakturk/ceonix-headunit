@@ -302,18 +302,7 @@
     <string name="reset_usb_timeout">USB-пристрій не знайдено. Перевірте підключення.</string>
     <string name="notification_service_running">CEONIX Headunit запущено</string>
     <string name="notification_projection_active">Трансляція Android Auto активна</string>
-    <string name="shortcut_connect_title">Підключити</string>
-    <string name="shortcut_connect_desc">Підключитися до останнього пристрою</string>
     <string name="shortcut_disconnect_title">Відключити</string>
-    <string name="shortcut_disconnect_desc">Завершити поточний сеанс</string>
-    <string name="shortcut_exit_title">Вийти з програми</string>
-    <string name="shortcut_exit_desc">Зупинити всі служби та закрити програму</string>
-    <string name="shortcut_night_mode_auto_title">Режим: Авто</string>
-    <string name="shortcut_night_mode_auto_desc">Повернути авто-перемикання теми</string>
-    <string name="shortcut_night_mode_day_title">Режим: День</string>
-    <string name="shortcut_night_mode_day_desc">Примусовий денний режим</string>
-    <string name="shortcut_night_mode_night_title">Режим: Ніч</string>
-    <string name="shortcut_night_mode_night_desc">Примусовий нічний режим</string>
     <string name="fullscreen_none">Звичайний (Усі панелі видимі)</string>
     <string name="fullscreen_immersive">Повне занурення (Усі панелі приховані)</string>
     <string name="fullscreen_immersive_avoid_notch">Іммерсивний (Уникати вирізу)</string>
@@ -406,8 +395,6 @@
 
     <string name="not_supported_nativeaa">Нативний бездротовий режим, схоже, не підтримується</string>
     <string name="not_supported_nativeaa_desc">Ваш пристрій може не підтримувати необхідні функції Bluetooth або Wi-Fi для нативного бездротового режиму. Ви можете спробувати в будь-якому випадку, але якщо не вдасться, використовуйте режим «Wireless Helper» або «Auto (Headunit Server)».</string>
-    <string name="shortcut_selfmode_title">Self Mode</string>
-    <string name="shortcut_selfmode_desc">Запустити Android Auto на цьому пристрої</string>
     <string name="wait_for_wifi">Чекати WiFi перед WiFi Direct</string>
     <string name="wait_for_wifi_description">При запуску чекати підключення WiFi перед запуском WiFi Direct. Корисно, якщо вашому головному пристрою потрібно кілька секунд для підключення до WiFi після увімкнення.</string>
     <string name="wait_for_wifi_timeout">Тайм-аут очікування WiFi</string>

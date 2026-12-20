@@ -480,20 +480,7 @@ The Outfit, Saira Semi Condensed, Barlow and JetBrains Mono typefaces are licens
     <string name="reset_usb_timeout">USB device not found. Please check connection.</string>
     <string name="notification_service_running">CEONIX Headunit is running</string>
     <string name="notification_projection_active">Android Auto is projected</string>
-    <string name="shortcut_connect_title">Connect</string>
-    <string name="shortcut_connect_desc">Auto-connect to last phone</string>
-    <string name="shortcut_selfmode_title">Self Mode</string>
-    <string name="shortcut_selfmode_desc">Start Android Auto on this device</string>
     <string name="shortcut_disconnect_title">Disconnect</string>
-    <string name="shortcut_disconnect_desc">End current session</string>
-    <string name="shortcut_exit_title">Exit App</string>
-    <string name="shortcut_exit_desc">Stop all services and close the app</string>
-    <string name="shortcut_night_mode_auto_title">Mode: Auto</string>
-    <string name="shortcut_night_mode_auto_desc">Restore automatic night mode</string>
-    <string name="shortcut_night_mode_day_title">Mode: Day</string>
-    <string name="shortcut_night_mode_day_desc">Force day mode</string>
-    <string name="shortcut_night_mode_night_title">Mode: Night</string>
-    <string name="shortcut_night_mode_night_desc">Force night mode</string>
 
     <!-- Navigation notifications (from any AA nav app) -->
     <string name="show_navigation_notifications">Navigation notifications</string>

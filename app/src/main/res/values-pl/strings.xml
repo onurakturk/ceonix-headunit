@@ -302,18 +302,7 @@
     <string name="reset_usb_timeout">Nie znaleziono urządzenia USB. Sprawdź połączenie.</string>
     <string name="notification_service_running">CEONIX Headunit działa</string>
     <string name="notification_projection_active">Android Auto jest wyświetlane</string>
-    <string name="shortcut_connect_title">Połącz</string>
-    <string name="shortcut_connect_desc">Połącz z ostatnim urządzeniem</string>
     <string name="shortcut_disconnect_title">Rozłącz</string>
-    <string name="shortcut_disconnect_desc">Zakończ bieżącą sesję</string>
-    <string name="shortcut_exit_title">Zamknij aplikację</string>
-    <string name="shortcut_exit_desc">Zatrzymaj wszystkie usługi i zamknij aplikację</string>
-    <string name="shortcut_night_mode_auto_title">Tryb: Auto</string>
-    <string name="shortcut_night_mode_auto_desc">Przywróć automatyczny tryb nocny</string>
-    <string name="shortcut_night_mode_day_title">Tryb: Dzień</string>
-    <string name="shortcut_night_mode_day_desc">Wymuś tryb dzienny</string>
-    <string name="shortcut_night_mode_night_title">Tryb: Noc</string>
-    <string name="shortcut_night_mode_night_desc">Wymuś tryb nocny</string>
     <string name="fullscreen_none">Normalny (Wszystkie paski widoczne)</string>
     <string name="fullscreen_immersive">Pełny ekran (Wszystkie paski ukryte)</string>
     <string name="fullscreen_immersive_avoid_notch">Immersyjny (Unikaj Notch)</string>
@@ -406,8 +395,6 @@
 
     <string name="not_supported_nativeaa">Natywna łączność bezprzewodowa wydaje się nieobsługiwana</string>
     <string name="not_supported_nativeaa_desc">Twoje urządzenie może nie obsługiwać wymaganych funkcji Bluetooth lub Wi-Fi dla natywnej łączności bezprzewodowej. Możesz spróbować mimo to, ale jeśli się nie uda, użyj trybu „Wireless Helper” lub „Auto (Headunit Server)”.</string>
-    <string name="shortcut_selfmode_title">Tryb własny (Self Mode)</string>
-    <string name="shortcut_selfmode_desc">Uruchom Android Auto na tym urządzeniu</string>
     <string name="wait_for_wifi">Czekaj na WiFi przed WiFi Direct</string>
     <string name="wait_for_wifi_description">Przy uruchomieniu czeka na połączenie WiFi przed uruchomieniem WiFi Direct. Przydatne, jeśli Twoje headunit potrzebuje kilku sekund na połączenie z WiFi po włączeniu.</string>
     <string name="wait_for_wifi_timeout">Limit czasu oczekiwania na WiFi</string>

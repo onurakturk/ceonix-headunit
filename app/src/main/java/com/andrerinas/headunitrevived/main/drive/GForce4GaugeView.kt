@@ -168,8 +168,8 @@ class GForce4GaugeView @JvmOverloads constructor(
             canvas.drawRoundRect(cx - c1, cy - th, cx - c0, cy + th, r, r, fill)
         }
 
-        // Maxima: a short gold bar across each arm.
-        fill.color = gold
+        // Maxima: a short bar across each arm, in the brake orange every style uses for maxima.
+        fill.color = ContextCompat.getColor(context, R.color.tm_brake)
         fill.alpha = 255
         val mh = 14f * u; val mt = 1.5f * u; val mr = 2f * u
         if (maxBrake > 0f) { val d = clampArm(maxBrake) / FULL_G * SCALE * u; canvas.drawRoundRect(cx - mh, cy - d - mt, cx + mh, cy - d + mt, mr, mr, fill) }

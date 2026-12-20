@@ -329,20 +329,7 @@
     <string name="reset_usb_timeout">USB cihazı bulunamadı. Lütfen bağlantıyı kontrol edin.</string>
     <string name="notification_service_running">CEONIX Headunit çalışıyor</string>
     <string name="notification_projection_active">Android Auto yansıtılıyor</string>
-    <string name="shortcut_connect_title">Bağlan</string>
-    <string name="shortcut_connect_desc">Son telefona otomatik bağlan</string>
-    <string name="shortcut_selfmode_title">Dahili Mod</string>
-    <string name="shortcut_selfmode_desc">Android Auto\'yu bu cihazda başlat</string>
     <string name="shortcut_disconnect_title">Bağlantıyı Kes</string>
-    <string name="shortcut_disconnect_desc">Mevcut oturumu sonlandır</string>
-    <string name="shortcut_exit_title">Uygulamadan Çık</string>
-    <string name="shortcut_exit_desc">Tüm servisleri durdur ve uygulamayı kapat</string>
-    <string name="shortcut_night_mode_auto_title">Mod: Otomatik</string>
-    <string name="shortcut_night_mode_auto_desc">Otomatik gece modunu geri yükle</string>
-    <string name="shortcut_night_mode_day_title">Mod: Gündüz</string>
-    <string name="shortcut_night_mode_day_desc">Gündüz moduna zorla</string>
-    <string name="shortcut_night_mode_night_title">Mod: Gece</string>
-    <string name="shortcut_night_mode_night_desc">Gece moduna zorla</string>
 
     <string name="show_navigation_notifications">Navigasyon bildirimleri</string>
     <string name="show_navigation_notifications_description">Bildirimlerde \"X metre sonra Y yap\" ve mevcut caddeyi göster (hata ayıklama için)</string>

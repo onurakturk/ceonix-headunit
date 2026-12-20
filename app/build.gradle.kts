@@ -97,8 +97,8 @@ android {
         applicationId = "com.ceonix.headunit"
         minSdk = 16
         targetSdk = 36
-        versionCode = 226
-        versionName = "1.5.1"
+        versionCode = 229
+        versionName = "1.5.4"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
@@ -120,8 +120,7 @@ android {
         create("playstore") {
             dimension = "distribution"
             minSdk = 21
-            // The Play build uses the plain id from defaultConfig (com.ceonix.headunit). Its own copy
-            // of res/xml/shortcuts.xml carries that id; keep the two shortcut files in step.
+            // The Play build uses the plain id from defaultConfig (com.ceonix.headunit).
         }
         create("github") {
             dimension = "distribution"

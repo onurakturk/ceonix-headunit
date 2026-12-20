@@ -325,20 +325,7 @@
     <string name="reset_usb_timeout">Không tìm thấy thiết bị USB. Vui lòng kiểm tra kết nối.</string>
     <string name="notification_service_running">CEONIX Headunit đang chạy</string>
     <string name="notification_projection_active">Android Auto đang chiếu</string>
-    <string name="shortcut_connect_title">Kết nối</string>
-    <string name="shortcut_connect_desc">Tự kết nối điện thoại lần trước</string>
-    <string name="shortcut_selfmode_title">Chế độ độc lập</string>
-    <string name="shortcut_selfmode_desc">Khởi động Android Auto trên máy này</string>
     <string name="shortcut_disconnect_title">Ngắt kết nối</string>
-    <string name="shortcut_disconnect_desc">Kết thúc phiên hiện tại</string>
-    <string name="shortcut_exit_title">Thoát ứng dụng</string>
-    <string name="shortcut_exit_desc">Dừng mọi dịch vụ và đóng ứng dụng</string>
-    <string name="shortcut_night_mode_auto_title">Chế độ: Tự động</string>
-    <string name="shortcut_night_mode_auto_desc">Khôi phục chế độ tối tự động</string>
-    <string name="shortcut_night_mode_day_title">Chế độ: Ban ngày</string>
-    <string name="shortcut_night_mode_day_desc">Ép chế độ ban ngày</string>
-    <string name="shortcut_night_mode_night_title">Chế độ: Ban đêm</string>
-    <string name="shortcut_night_mode_night_desc">Ép chế độ ban đêm</string>
 
     <!-- Navigation notifications (from any AA nav app) -->
     <string name="show_navigation_notifications">Thông báo điều hướng</string>
