@@ -718,4 +718,5 @@
     <string name="ride_lock_hold">長按以解鎖</string>
     <string name="glove_mode">手套模式</string>
     <string name="glove_mode_description">放大騎行畫面底部的按鈕</string>
+    <string name="aa_connected_hint">Android Auto 已連線</string>
 </resources>

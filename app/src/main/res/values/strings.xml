@@ -781,4 +781,5 @@ The Outfit, Saira Semi Condensed, Barlow and JetBrains Mono typefaces are licens
     <string name="ride_lock_demo_description" translatable="false">Debug builds only. Pretends to move at 40 km/h so the screen lock can be tried on the bench (set the delay under Display first). Switching it off reads as standing still: the lock opens after 60 seconds. Nothing is stored.</string>
     <string name="glove_mode">Glove mode</string>
     <string name="glove_mode_description">Larger buttons at the bottom of the Ride screen</string>
+    <string name="aa_connected_hint">Android Auto Connected</string>
 </resources>

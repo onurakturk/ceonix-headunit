@@ -705,4 +705,5 @@
     <string name="ride_lock_hold">განსაბლოკად დააჭირეთ და გეჭიროთ</string>
     <string name="glove_mode">ხელთათმანის რეჟიმი</string>
     <string name="glove_mode_description">უფრო დიდი ღილაკები მართვა ეკრანის ქვედა ნაწილში</string>
+    <string name="aa_connected_hint">Android Auto დაკავშირდა</string>
 </resources>

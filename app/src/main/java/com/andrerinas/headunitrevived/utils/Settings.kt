@@ -304,6 +304,16 @@ class Settings(private val context: Context) {
         get() = prefs.getInt("exit-hint-shows", 0)
         set(value) { prefs.edit().putInt("exit-hint-shows", value).apply() }
 
+    // "Android Auto connected" bubble on Ride/Drive (main/AaConnectedHint, 1.5.6). Device state, not in the backup.
+    var aaConnectedHintShows: Int
+        get() = prefs.getInt("aa-connected-hint-shows", 0)
+        set(value) { prefs.edit().putInt("aa-connected-hint-shows", value).apply() }
+
+    /** Set the first time the rider taps the gold Android Auto button on Ride/Drive: they know it, no more bubble. */
+    var aaConnectedHintLearned: Boolean
+        get() = prefs.getBoolean("aa-connected-hint-learned", false)
+        set(value) { prefs.edit().putBoolean("aa-connected-hint-learned", value).apply() }
+
     /** Set the first time the rider opens the Exit menu: they know the way, no more card. */
     var exitMenuOpened: Boolean
         get() = prefs.getBoolean("exit-menu-opened", false)

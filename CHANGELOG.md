@@ -4,7 +4,18 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
-## 1.5.4 (2026-12-20)
+## 1.5.7 (2026-12-20)
+
+- Ride and Drive: when Android Auto connects in the background while one of these screens is open,
+  the Android Auto quick action turns gold and a small bubble ("Android Auto connected") points at it
+  for 10 seconds. A tap anywhere closes it. It stops once the rider has tapped the gold button on Ride
+  or Drive, and appears at most five times otherwise.
+
+## 1.5.5 (2026-12-20)
+
+Same code as 1.5.4, which was built but never published (its version code was used up by a deleted
+upload draft).
+
 
 - Material style: the recorded maximums on the Lean and G-Force gauges (Ride) and on the G-Force and
   Pitch & Roll gauges (Drive) are drawn in the brake orange the other styles use, and stay orange past

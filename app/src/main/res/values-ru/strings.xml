@@ -717,4 +717,5 @@
     <string name="ride_lock_hold">Удерживайте для разблокировки</string>
     <string name="glove_mode">Режим перчаток</string>
     <string name="glove_mode_description">Увеличенные кнопки внизу экрана Поездка</string>
+    <string name="aa_connected_hint">Android Auto подключён</string>
 </resources>

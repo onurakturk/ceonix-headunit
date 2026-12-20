@@ -719,4 +719,5 @@
     <string name="ride_lock_hold">Przytrzymaj, aby odblokować</string>
     <string name="glove_mode">Tryb rękawiczek</string>
     <string name="glove_mode_description">Większe przyciski na dole ekranu Jazda</string>
+    <string name="aa_connected_hint">Android Auto połączono</string>
 </resources>

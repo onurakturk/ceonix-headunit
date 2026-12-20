@@ -73,6 +73,7 @@ class DriveFragment : Fragment() {
     private lateinit var tvCardinal: TextView
     private lateinit var headingArrow: HeadingArrowView
     private lateinit var quickAndroidAuto: ImageView
+    private val aaHint by lazy { AaConnectedHint(requireContext()) }
     private lateinit var tvDemo: View
     /** Instrument only: the 0-200 bar under the speed (absent from the other layouts). */
     private var speedBar: View? = null
@@ -174,6 +175,7 @@ class DriveFragment : Fragment() {
         }
         ChipStyler.paint(quickAndroidAuto, active = commManager.isConnected, glyph = icon, idleBg = background)
         quickAndroidAuto.alpha = alpha
+        aaHint.onConnectionState(quickAndroidAuto, commManager.isConnected, isResumed)
     }
 
     override fun onResume() {
@@ -202,6 +204,7 @@ class DriveFragment : Fragment() {
 
     override fun onPause() {
         super.onPause()
+        aaHint.dismiss()
         statusBar.stop()
         DriveEstimator.release(OWNER)
         driveCards.stop()
@@ -210,6 +213,7 @@ class DriveFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        aaHint.reset()
         driveCards.detach()
         altitude.unbind()
         super.onDestroyView()
@@ -327,6 +331,7 @@ class DriveFragment : Fragment() {
 
     private fun launchAndroidAuto() {
         if (commManager.isConnected) {
+            aaHint.markLearned()
             startActivity(Intent(requireContext(), AapProjectionActivity::class.java)
                 .putExtra(AapProjectionActivity.EXTRA_FOCUS, true))
             return

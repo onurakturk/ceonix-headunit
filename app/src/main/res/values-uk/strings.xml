@@ -719,4 +719,5 @@
     <string name="ride_lock_hold">Утримуйте, щоб розблокувати</string>
     <string name="glove_mode">Режим рукавичок</string>
     <string name="glove_mode_description">Більші кнопки внизу екрана Поїздка</string>
+    <string name="aa_connected_hint">Android Auto підключено</string>
 </resources>

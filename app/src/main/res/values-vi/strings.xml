@@ -724,4 +724,5 @@
     <string name="ride_lock_hold">Giữ để mở khóa</string>
     <string name="glove_mode">Chế độ găng tay</string>
     <string name="glove_mode_description">Nút lớn hơn ở cuối màn hình Lái xe</string>
+    <string name="aa_connected_hint">Đã kết nối Android Auto</string>
 </resources>

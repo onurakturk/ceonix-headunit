@@ -725,4 +725,5 @@
     <string name="ride_lock_hold">길게 눌러 잠금 해제</string>
     <string name="glove_mode">장갑 모드</string>
     <string name="glove_mode_description">주행 화면 하단의 버튼을 크게 표시합니다</string>
+    <string name="aa_connected_hint">Android Auto 연결됨</string>
 </resources>

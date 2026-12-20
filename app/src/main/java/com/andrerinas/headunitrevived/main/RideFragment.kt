@@ -89,6 +89,7 @@ class RideFragment : Fragment() {
     private lateinit var tvMaxLeft: TextView
     private lateinit var tvMaxRight: TextView
     private lateinit var quickAndroidAuto: ImageView
+    private val aaHint by lazy { AaConnectedHint(requireContext()) }
 
     /** The pageable third slot (sunset, and whatever else lands there later). */
     private lateinit var rideCards: RideCardsController
@@ -236,6 +237,7 @@ class RideFragment : Fragment() {
         }
         ChipStyler.paint(quickAndroidAuto, active = commManager.isConnected, glyph = icon, idleBg = background)
         quickAndroidAuto.alpha = alpha
+        aaHint.onConnectionState(quickAndroidAuto, commManager.isConnected, isResumed)
     }
 
     override fun onResume() {
@@ -291,6 +293,7 @@ class RideFragment : Fragment() {
 
     override fun onPause() {
         super.onPause()
+        aaHint.dismiss()
         statusBar.stop()
         LeanEstimator.release("ride")
         rideCards.stop()
@@ -305,6 +308,7 @@ class RideFragment : Fragment() {
      * or each toggle would leave one holding a dead view tree.
      */
     override fun onDestroyView() {
+        aaHint.reset()
         rideCards.detach()
         super.onDestroyView()
     }
@@ -489,6 +493,7 @@ class RideFragment : Fragment() {
 
     private fun launchAndroidAuto() {
         if (commManager.isConnected) {
+            aaHint.markLearned()
             openProjection()
             return
         }
