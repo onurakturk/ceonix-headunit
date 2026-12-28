@@ -1,0 +1,5 @@
+# Text files are stored with LF, so the Gradle wrapper also runs on Linux and macOS.
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
