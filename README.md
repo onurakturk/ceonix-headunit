@@ -11,6 +11,10 @@ This repository holds the source code; what changed in each version is in the
 [changelog](CHANGELOG.md).
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.ceonix.headunit"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="240"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/navigation.png" alt="Android Auto navigation projected from the phone" width="49%">
   <img src="docs/images/home.png" alt="CEONIX Headunit home screen" width="49%">
 </p>
@@ -144,4 +148,4 @@ CEONIX Headunit is distributed under the **GNU Affero General Public License v3*
 [COPYRIGHT.txt](COPYRIGHT.txt).
 
 Android Auto is a trademark of Google LLC. CEONIX Headunit is not affiliated with or endorsed by
-Google.
+Google. Google Play and the Google Play logo are trademarks of Google LLC.
