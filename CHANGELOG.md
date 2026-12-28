@@ -4,6 +4,11 @@ CEONIX Headunit is a fork of [headunit-revived](https://github.com/andreknieriem
 taken from its 3.1.1 release. This file lists only the changes made in CEONIX Headunit and
 CEONIX Setup. For the history before the fork, see the upstream project.
 
+## 1.5.8 (2026-12-21)
+
+- Dark mode, Automatic (Sensor): a daylit room can now switch to the light theme. The light thresholds
+  follow the screen brightness instead of being fixed.
+
 ## 1.5.7 (2026-12-20)
 
 - Ride and Drive: when Android Auto connects in the background while one of these screens is open,

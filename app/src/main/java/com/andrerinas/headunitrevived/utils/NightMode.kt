@@ -41,7 +41,7 @@ class NightMode(private val settings: Settings, val hasGPSLocation: Boolean) {
                     isNight
                 }
                 Settings.NightMode.LIGHT_SENSOR -> {
-                    if (currentLux >= 0) currentLux < AmbientLightDecider.DARK_BELOW_LUX else false
+                    if (currentLux >= 0) currentLux < AmbientLightDecider.darkBelowLux(currentBrightness) else false
                 }
                 Settings.NightMode.SCREEN_BRIGHTNESS -> {
                     if (currentBrightness >= 0) currentBrightness < settings.nightModeThresholdBrightness else false
@@ -72,7 +72,7 @@ class NightMode(private val settings: Settings, val hasGPSLocation: Boolean) {
                 val endM = settings.nightModeManualEnd % 60
                 "NightMode: Manual (%02d:%02d - %02d:%02d)".format(startH, startM, endH, endM)
             }
-            Settings.NightMode.LIGHT_SENSOR -> "NightMode: Sensor ($currentLux lux; night below ${AmbientLightDecider.DARK_BELOW_LUX}, day above ${AmbientLightDecider.LIGHT_ABOVE_LUX})"
+            Settings.NightMode.LIGHT_SENSOR -> "NightMode: Sensor ($currentLux lux; night below ${AmbientLightDecider.darkBelowLux(currentBrightness)}, day above ${AmbientLightDecider.lightAboveLux(currentBrightness)})"
             Settings.NightMode.SCREEN_BRIGHTNESS -> "NightMode: Brightness ($currentBrightness < ${settings.nightModeThresholdBrightness})"
             Settings.NightMode.CAR_SIGNAL -> "NightMode: Car ILL+ signal"
             Settings.NightMode.SYSTEM -> "NightMode: System (${if (isSystemNight()) "dark" else "light"})"

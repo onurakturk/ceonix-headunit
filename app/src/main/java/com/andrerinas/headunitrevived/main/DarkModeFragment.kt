@@ -226,7 +226,7 @@ class DarkModeFragment : Fragment(), SensorEventListener {
         ))
 
         // App theme sub-options: threshold slider for Screen Brightness. Automatic (Sensor) has
-        // fixed thresholds since v1.3.59 (AmbientLightDecider), so it offers none.
+        // its own thresholds since v1.3.59 (AmbientLightDecider), so it offers none.
         if (settings.appTheme == Settings.AppTheme.SCREEN_BRIGHTNESS) {
             val isSensor = settings.appTheme == Settings.AppTheme.LIGHT_SENSOR
             val currentValue = if (isSensor) settings.appThemeThresholdLux else settings.appThemeThresholdBrightness

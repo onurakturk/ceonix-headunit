@@ -40,7 +40,7 @@ class AppThemeManager(
 
     private val handler = Handler(Looper.getMainLooper())
 
-    // Automatic (Sensor): fixed thresholds + hold time, see AmbientLightDecider. The re-check
+    // Automatic (Sensor): brightness-aware thresholds + hold time, see AmbientLightDecider. The re-check
     // runnable covers readings that stop changing (an on-change sensor in a steady tunnel).
     private val lightDecider = AmbientLightDecider()
     private val lightCheckRunnable = Runnable { evaluateLight() }
@@ -250,9 +250,11 @@ class AppThemeManager(
         handler.removeCallbacks(lightCheckRunnable)
         if (currentLux < 0) return
         val now = SystemClock.elapsedRealtime()
-        val changed = lightDecider.evaluate(currentLux, now)
+        currentBrightness = readBrightness()
+        nightModeCalculator.currentBrightness = currentBrightness
+        val changed = lightDecider.evaluate(currentLux, now, currentBrightness)
         if (changed != null) {
-            AppLog.i("THEME: app theme -> ${if (changed) "dark" else "light"} (sensor, lux=$currentLux)")
+            AppLog.i("THEME: app theme -> ${if (changed) "dark" else "light"} (sensor, lux=$currentLux, brightness=$currentBrightness)")
         }
         val decided = changed ?: lightDecider.isNight
         if (decided != null && lastEmittedNight != decided) {
